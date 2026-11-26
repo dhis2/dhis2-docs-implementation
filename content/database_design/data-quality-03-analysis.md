@@ -14,7 +14,7 @@ Three important data quality metrics require dedicated metadata to be configured
 
 * *Data element completeness (%)*: the proportion of expected values for a data element that have actually been reported.
 * *Facilities consistently reporting (%)*: the proportion of facilities reporting a data element every month over the last year, out of those reporting at all (counting only facilities with an established reporting history).
-* *Outlier metrics (%)*: the proportion of reported values that are statistical outliers, and the value excluding outliers as a percentage of the total value.
+* *Outlier metrics*: the proportion of reported values that are statistical outliers, the value excluding outliers as a percentage of the total value, and the outlying values themselves.
 
 From DHIS2 2.41, indicator expressions support the `subExpression()` function with multiple data elements and `periodOffset()` inside the expression. A subExpression is evaluated *per organisation unit and period at the level where data is registered*, before the result is aggregated over time and up the organisation unit hierarchy. With this, plain indicators can answer per-facility questions ("did this facility report this month?", "did it report in all of the last 12 months?", "is its value above its outlier threshold?") directly at analytics query time. Earlier versions of this guide instead relied on chains of [predictors](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/metadata-metadata-management-app.html#mm_manage_predictor) and intermediate data elements for these calculations. This is no longer necessary or recommended (see the note on legacy configurations at the end of this section).
 
@@ -24,10 +24,11 @@ With this approach, the metadata needed per assessed data element is:
 |---|---|---|
 | Data element completeness (%) | 100 × (organisation units reporting a value) / (expected reports) | 1 indicator |
 | Facilities consistently reporting (%) | 100 × (facilities reporting in *all* of the last 12 months) / (facilities with reporting history reporting in *any* of them) | 1 indicator |
-| Values that are outliers (%) | 100 × (values above the outlier threshold) / (values that can be assessed) | 2 indicators, 1 predictor, 1 data element (shared) |
+| Values that are outliers (%) | 100 × (values above the outlier threshold) / (values that can be assessed) | 3 indicators, 1 predictor, 1 data element (shared) |
 | Excluding outliers (%) | 100 × (sum of non-outlier values) / (sum of assessable values) | (shared with the previous row) |
+| Outlier values | The reported value when it is above the outlier threshold, blank otherwise | (shared with the previous rows) |
 
-In total: 4 indicators, 1 predictor and 1 data element per assessed variable. Only the *outlier threshold* is a stored value written by a predictor, because its calculation (median/MAD or mean/SD over a 12-month window) cannot be expressed in an indicator. The completeness and consistency indicators work as soon as analytics has run. You do not need to schedule anything for them, and there are no stored intermediate values that can go stale.
+In total: 5 indicators, 1 predictor and 1 data element per assessed variable. Only the *outlier threshold* is a stored value written by a predictor, because its calculation (median/MAD or mean/SD over a 12-month window) cannot be expressed in an indicator. The completeness and consistency indicators work as soon as analytics has run. You do not need to schedule anything for them, and there are no stored intermediate values that can go stale.
 
 The metrics follow one common rule for missing data:
 
@@ -35,17 +36,15 @@ The metrics follow one common rule for missing data:
 >
 > For example, a facility that cannot be assessed for outliers (no reported value, or no threshold yet) shows no value rather than a misleading 0% or 100%, and facilities in their first year of reporting are not counted in the consistency metric.
 
-### Data Quality Configuration Helper Tool
+### Data Quality Configuration Tool
 
-The following sections document the expressions for each metric in full, and you can configure them by hand in the Metadata Management app. However, the recommended way to set up these metrics is the [Data Quality Configuration Helper Tool](https://github.com/dhis2-utils/tool-dq-helper). From a single form, the tool generates, previews, and imports the complete set of metadata for a chosen data element (or one of its disaggregations), with consistent naming, descriptions, and metadata groups. It checks for naming conflicts before it creates anything. It also tracks what it has created, so that you can later review, edit (outlier threshold), or remove configurations cleanly.
+The following sections document the expressions for each metric in full, and you can configure them by hand in the Metadata Management app. However, the recommended way to set up these metrics is the [Data Quality Configuration Tool](https://github.com/dhis2-utils/tool-dq-helper), a DHIS2 app. As with any tool that creates metadata in bulk, try it on a development instance before you use it in production. From a single form, the tool generates, previews, and imports the complete set of metadata for a chosen data element (or one of its disaggregations), with consistent naming, descriptions, and metadata groups. It checks for naming conflicts before it creates anything. It also tracks what it has created, so that you can later review, edit (outlier threshold), or remove configurations cleanly.
 
 ![Add new configuration](resources/images/dq_tool_addnew.png)
 
-![Preview of the generated metadata](resources/images/dq_tool_preview.png)
-
 ![Existing configurations](resources/images/dq_tool_configuration.png)
 
-Refer to the tool's user manual for step-by-step instructions. This guide focuses on the *principles and expressions* behind the metrics, which apply whether the tool generates the metadata or you configure it manually.
+For installation and step-by-step instructions, see the [user documentation of the Data Quality Configuration Tool](https://github.com/dhis2-utils/tool-dq-helper/blob/main/docs/user/tool-dq-helper.md). This guide focuses on the *principles and expressions* behind the metrics, which apply whether the tool generates the metadata or you configure it manually.
 
 ### Practical considerations
 
@@ -58,7 +57,7 @@ Refer to the tool's user manual for step-by-step instructions. This guide focuse
 
 > **Note**
 >
-> This note is about legacy predictor-based configurations. Earlier versions of this guide (and of the configuration tool) implemented these metrics with chains of up to 8 predictors and 8 intermediate data elements per variable. Existing configurations of this kind keep working on DHIS2 2.41-2.42 and produce the same aggregated values, so there is no urgency to migrate. However, on DHIS2 2.43 (as of 2.43.1, not yet fixed), predictors configured with organisation units providing data set to "at selected level(s) only" (`SELECTED`) silently stop producing values. This affects most predictors generated under the old guidance. A tell-tale sign is threshold and consistency values that stop appearing for new periods after an upgrade. The workaround is to change the affected predictors to include descendants (`DESCENDANTS`). The more durable fix is to remove the old configuration and re-create it with the Data Quality Configuration Helper Tool.
+> This note is about legacy predictor-based configurations. Earlier versions of this guide (and of the configuration tool) implemented these metrics with chains of up to 8 predictors and 8 intermediate data elements per variable. Existing configurations of this kind keep working on DHIS2 2.41-2.42 and produce the same aggregated values, so there is no urgency to migrate. However, on DHIS2 2.43 (as of 2.43.1, not yet fixed), predictors configured with organisation units providing data set to "at selected level(s) only" (`SELECTED`) silently stop producing values. This affects most predictors generated under the old guidance. A tell-tale sign is consistency and outlier values that stop appearing for new periods after an upgrade, while the outlier thresholds continue. (Configurations created with the old version of the tool already used `DESCENDANTS` for the threshold predictor, but not for the other predictors.) The workaround is to change the affected predictors to include descendants (`DESCENDANTS`). The more durable fix is to remove the old configuration and re-create it with the Data Quality Configuration Tool.
 
 ## Completeness and timeliness
 
@@ -163,7 +162,7 @@ Often, one or more of these conditions are _not_ met, which means that it is nec
 * How to analyze the proportion of facilities that _consistently report_ data element values over a time period
 * How to analyze completeness of an individual data element
 
-Both are among the [configured data quality metrics](#configured-data-quality-metrics): they require one indicator per assessed data element, which you can generate with the Data Quality Configuration Helper Tool or configure manually as described here. Make visualizations using the indicators and share them with users. Organize the metadata in groups (the configuration tool does this automatically). \[PLACEHOLDER: link to demo instance with updated DQ configuration\]
+Both are among the [configured data quality metrics](#configured-data-quality-metrics): they require one indicator per assessed data element, which you can generate with the Data Quality Configuration Tool or configure manually as described here. Make visualizations using the indicators and share them with users. Organize the metadata in groups (the configuration tool does this automatically). \[TODO: link to demo instance with updated DQ configuration\]
 
 #### Orgunits consistently reporting
 
@@ -282,7 +281,7 @@ The following table shows the numerator expressions for each approach. A key pro
 | Disaggregated: all category option combos must have a value | `subExpression( if( isNotNull(#{TWWbtMMWD51.JKuWbG5bWAu}) && isNotNull(#{TWWbtMMWD51.UIQxmxgioxH}), 1, 0))` |
 | Disaggregated: counting each category option combo with a value | `subExpression( if(isNotNull(#{TWWbtMMWD51.JKuWbG5bWAu}),1,0) + if(isNotNull(#{TWWbtMMWD51.UIQxmxgioxH}),1,0))`. Adjust the denominator accordingly, for example expected reports × number of category option combos: `R{tQc4Gv2Jwco.EXPECTED_REPORTS} * 2` |
 
-The Data Quality Configuration Helper Tool supports the first three approaches directly (for the disaggregated cases, you choose between a proxy category option combo and "any disaggregation counts").
+The Data Quality Configuration Tool supports the first three approaches directly (for the disaggregated cases, you choose between a proxy category option combo and "any disaggregation counts").
 
 #### Configuring the denominator: expected values
 
@@ -439,7 +438,9 @@ Click the info icon in the **Details** column to see the name and description of
 
 You can also download the violations (file icons in the top right corner) as a reference list for following up on values over time.
 
-Validation rule analysis provides a *snapshot* of the current issues. To monitor validation rule violations over time (how many there are, whether some geographical areas have more than others, and whether the situation is improving), you can use the [Data Quality Workbench](https://github.com/dhis2/tool-dq-workbench). It is a server-side tool that routinely counts violations (and outliers, see [statistical outliers in time series](#statistical-outliers-in-time-series)) by period and organisation unit through the DHIS2 API, and stores the counts in designated data elements. This makes violation trends available for visualizations and data quality dashboards, which is not otherwise possible with validation rules. The tool counts violations per *validation rule group*, and stores the counts against the period of each violation. For this reason, the groups used for monitoring should not mix data elements collected with different period types.
+Validation rule analysis provides a *snapshot* of the current issues. To monitor validation rule violations over time (how many there are, whether some geographical areas have more than others, and whether the situation is improving), you can use the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench). Its `dq-monitor` command, scheduled on a server, routinely counts violations (and outliers, see [statistical outliers in time series](#statistical-outliers-in-time-series)) by period and organisation unit through the DHIS2 API, and stores the counts in designated data elements. This makes violation trends available for visualizations and data quality dashboards, which is not otherwise possible with validation rules. The tool counts violations per *validation rule group*, and stores the counts against the period of each violation. For this reason, the groups used for monitoring should not mix data elements collected with different period types.
+
+By default, the tool stores each count at the organisation unit where the violation occurred. On DHIS2 2.43 and later, DHIS2 rejects the whole import if any of these organisation units is not assigned to the data set of the count data elements, or is closed for the period. Assign that data set to all the organisation units that are monitored, or set an *aggregation level* for the validation rule stage, so that the counts are stored at a higher level, for example the district.
 
 ## Consistency over time
 
@@ -468,17 +469,19 @@ DHIS2 offers several complementary ways of working with outliers in time series:
 * Configured outlier metrics (indicators and a threshold, described in the following section) that can be placed on dashboards, used in visualizations alongside other data, and combined with other DHIS2 functionality such as validation rule notifications. These require configuration per variable, and are part of the [configured data quality metrics](#configured-data-quality-metrics).
 * The outlier table visualization type in Data Visualizer (from DHIS2 2.41), which lists outlier values on a dashboard without any prior configuration.
 * Outlier detection in the Data Quality app, for ad-hoc bulk analysis of whole data sets with a choice of statistical methods.
-* The [Data Quality Workbench](https://github.com/dhis2/tool-dq-workbench), an external tool that routinely *counts* outliers (and validation rule violations) by period and organisation unit and stores the counts in designated data elements. It counts outliers per data set using a choice of methods (modified z-score, z-score, or min-max violations, plus detection of invalid numeric values). This makes trends in the *number* of outliers available on dashboards for whole data sets. It complements the configured metrics, which give proportions and impact for selected core variables.
+* The [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench), an external tool that routinely *counts* outliers (and validation rule violations) by period and organisation unit and stores the counts in designated data elements. It counts outliers per data set using a choice of methods (modified z-score, z-score, or min-max violations, plus detection of invalid numeric values). This makes trends in the *number* of outliers available on dashboards for whole data sets. It complements the configured metrics, which give proportions and impact for selected core variables. Outlier counts are stored at the facility where each outlier occurs; there is no aggregation level for outlier stages. On DHIS2 2.43 and later, assign the data set of the count data elements to every facility that is monitored. Otherwise DHIS2 rejects the whole import, including counts from other stages that use the same data set.
 
 The configured outlier metrics flag values *above* the threshold (the typical data entry error for count data), while the outlier table and the Data Quality app flag deviation in either direction.
 
 #### Configured outlier metrics
 
-The configured outlier metrics are based on a stored, per-facility *outlier threshold*: a data element computed monthly by a predictor from the facility's previous reported data (in this guide, we use data from the previous 12 months). Values above the threshold are considered outliers. Two indicators then compare reported values against the threshold at analytics query time:
+The configured outlier metrics are based on a stored, per-facility *outlier threshold*: a data element computed monthly by a predictor from the facility's previous reported data (in this guide, we use data from the previous 12 months). Values above the threshold are considered outliers. Three indicators then compare reported values against the threshold at analytics query time:
 
 *Values that are outliers (%)*: of the values that can be assessed, how many are outliers. A metric of data quality that can be used for geographical comparisons or trends over time.
 
 *Excluding outliers (%)*: the sum of non-outlier values as a percentage of all assessable values. A metric of the *significance* of the outliers: how much of the total reported value comes from suspect values. A value of 100% means outliers have no impact on the total.
+
+*Outlier values*: the reported value itself when it is above the threshold, and blank otherwise. In a pivot table by facility and month, it lists only the outlying values. Aggregated, it gives the sum of the outlying values.
 
 The threshold data element itself is also directly useful in visualizations, for example to chart a facility's reported values against its threshold, and you can use it in validation rules or notifications.
 
@@ -535,7 +538,7 @@ The predictor must be [scheduled](data-quality-04-implementation.md) to run, typ
 
 ##### Configuring the outlier indicators
 
-Both indicators have indicator type Percentage (factor 100) and should not be annualized. With `#{DE}` as the assessed data element and `#{THR}` as the threshold data element:
+The two percentage indicators have indicator type Percentage (factor 100). The *Outlier values* indicator needs an indicator type with factor 1 (for example "Number"); with factor 100, every value is multiplied by 100. None of the indicators should be annualized. With `#{DE}` as the assessed data element and `#{THR}` as the threshold data element:
 
 **Values that are outliers (%)**
 
@@ -551,9 +554,18 @@ Numerator:   subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} <=
 Denominator: subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), #{DE}, 0))
 ```
 
+**Outlier values**
+
+```
+Numerator:   subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} > #{THR}, #{DE}, 0), 0))
+Denominator: subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} > #{THR}, 1, 0), 0)).aggregationType(MAX)
+```
+
+The denominator is 1 for an outlier and 0 otherwise, so every facility-month that is not an outlier shows no value (a zero denominator gives no value). The `.aggregationType(MAX)` keeps the denominator at 1 when values are aggregated over facilities or months. Without it, the denominator becomes the number of outliers, and districts show the *average* outlying value instead of the sum.
+
 The `isNotNull(...) && isNotNull(...)` guards implement the blank-vs-zero rule: a facility-month is *assessable* only if the facility both reported a value and has a threshold (that is, has reporting history). A facility's very first months of reporting, before any threshold exists, are blank rather than being flagged 100% outlier. Facilities that did not report at all are not counted as "non-outliers" in the denominator. These guards are required: inside a subExpression, DHIS2 otherwise substitutes 0 for missing values in comparisons, which would silently produce misleading results. (A facility showing 100% outliers in its very first month of reporting is the tell-tale sign of missing guards: the absent threshold is compared as 0, so any value is "above" it.) As with the consistency indicator, use these indicators in monthly layouts only.
 
-As with the other configured metrics, the Data Quality Configuration Helper Tool generates the threshold data element, predictor, and both indicators (for the data element total or one specific disaggregation), and lets you edit the threshold factor *k* later.
+As with the other configured metrics, the Data Quality Configuration Tool generates the threshold data element, predictor, and all three indicators (for the data element total or one specific disaggregation), and lets you edit the threshold factor *k* later.
 
 #### DHIS2 outlier analysis
 

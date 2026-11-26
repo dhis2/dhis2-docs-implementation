@@ -322,15 +322,21 @@ The [DHIS2 API](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-versio
 
 #### Generating min-max values with the DQ Workbench
 
-The recommended way to generate min-max values is the [Data Quality Workbench](https://github.com/dhis2/tool-dq-workbench). This server-side tool has several data quality monitoring functions, and it can generate and routinely update min-max values through the DHIS2 API. It is designed to address the main shortcomings of the built-in min-max generation functionality:
+The recommended way to generate min-max values is the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench). This tool has several data quality monitoring functions. It has two parts: a web interface where you set up the configuration, and a command (`dq-monitor`) that a system administrator schedules on a server for routine monitoring. You generate min-max values from the web interface: when you run a min-max stage, the tool calculates the ranges and saves them through the DHIS2 API. Min-max stages are not part of the scheduled `dq-monitor` run, so run them again when you want to update the ranges, for example once a year. The tool is designed to address the main shortcomings of the built-in min-max generation functionality:
 
 * It lets you set different parameters according to the median values that organisation units report. For example, min-max for small facilities can be based on the previous highest values rather than standard deviations, while larger facilities can have a stricter statistical threshold.
 
-* It lets you set a minimum completeness of historical data for a combination of data element and organisation unit before it generates min-max values for it, so that ranges are not based on sparse data.
+* It lets you set a minimum completeness of historical data for a combination of data element and organisation unit before it generates min-max values for it, so that ranges are not based on sparse data. For combinations below the threshold, it either generates no range, or uses fixed fallback values that you define (the missing data minimum and maximum).
 
-* It supports several statistical methods that suit health data better than the built-in mean ± SD approach: previous maximum, z-score, median absolute deviation (MAD), interquartile range (IQR), and Box-Cox transformation (which normalizes the data before setting thresholds, to work better with data that is not normally distributed).
+* It supports several statistical methods that suit health data better than the built-in mean ± SD approach: previous maximum, z-score, median absolute deviation (MAD), interquartile range (IQR), Box-Cox transformation (which normalizes the data before setting thresholds, to work better with data that is not normally distributed), and a constant value.
 
-The [GitHub repository](https://github.com/dhis2/tool-dq-workbench) has detailed documentation on installation (Windows installer or Docker) and configuration. As with any bulk generation of min-max values, review the generated ranges in a test environment before you apply them to a production system.
+The [Data Quality Workbench documentation](https://dhis2-utils.github.io/tool-dq-workbench/) describes installation (Windows installer or Docker for the web interface, and a Python environment for scheduled runs on a server) and configuration.
+
+> **Warning**
+>
+> The web interface has no login. Run it only on your own computer or on a trusted network, and stop it when you are done.
+
+As with any bulk generation of min-max values, review the generated ranges in a test environment before you apply them to a production system.
 
 #### Review min/max values in data entry
 
