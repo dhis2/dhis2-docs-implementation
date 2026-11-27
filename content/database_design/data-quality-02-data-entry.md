@@ -317,7 +317,7 @@ In _some_ cases this function can work well enough to use. This requires enough 
 
 #### Custom generation of min-max values
 
-The [DHIS2 API](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/maintenance.html#webapi_min_max_data_elements) lets you save and remove min-max values. You can therefore generate the min-max values outside DHIS2 with other tools, and then import them through the API. The API has bulk endpoints (`/api/minMaxDataElements/upsert` and `/api/minMaxDataElements/delete`) that take many values in one request, as JSON or CSV. These endpoints are available in DHIS2 2.41 and later. On older versions, the API lets you save or delete only one value at a time (for one combination of data element, category option combination, and organisation unit).
+The [DHIS2 API](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/maintenance.html#webapi_min_max_data_elements) lets you save and remove min-max values. You can therefore generate the min-max values outside DHIS2 with other tools, and then import them through the API. The API has bulk endpoints (`/api/minMaxDataElements/upsert` and `/api/minMaxDataElements/delete`) that take many values in one request, as JSON or CSV. These endpoints are available in DHIS2 v41 and later. On older versions, the API lets you save or delete only one value at a time (for one combination of data element, category option combination, and organisation unit).
 
 
 #### Generating min-max values with the DQ Workbench
@@ -346,7 +346,7 @@ Users do not need to do anything to review min-max values in the Data Entry app.
 
 The Data Entry app does not show a warning message, and **Run validation** does not list min-max violations. Explain the yellow highlight to data entry staff during training.
 
-In the previous Data entry app (DHIS2 2.41 and earlier), a pop-up window with a warning message appears, and DHIS2 highlights the cell in dark orange. When you mark the data set as complete or click **Run validation**, that app also lists the min-max violations, in a similar way to validation rule violations.
+In the previous Data entry app (DHIS2 v41 and earlier), a pop-up window with a warning message appears, and DHIS2 highlights the cell in dark orange. When you mark the data set as complete or click **Run validation**, that app also lists the min-max violations, in a similar way to validation rule violations.
 
 ![Min-max warning in the previous Data entry app](resources/images/dq_image91.png){ .center width=60% }
 

@@ -1,6 +1,6 @@
 # Data quality
 
-Good data quality is a prerequisite for using health data for decision making, and DHIS2 has a wide range of functionality for preventing, detecting, and assessing data quality issues. This chapter covers both the principles behind data quality work in DHIS2 and the practical configuration and implementation of data quality functionality. The guidance assumes DHIS2 version 2.41 or later.
+Good data quality is a prerequisite for using health data for decision making, and DHIS2 has a wide range of functionality for preventing, detecting, and assessing data quality issues. This chapter covers both the principles behind data quality work in DHIS2 and the practical configuration and implementation of data quality functionality. The guidance assumes DHIS2 v41 or later.
 
 The functionality can be thought of in four complementary roles: *preventing* errors from entering the system (well-designed data collection tools, validation rules, and min-max thresholds at data entry), *identifying* issues in data already reported (completeness, consistency, and outlier analysis), *monitoring* data quality over time (dashboards with configured metrics, and stored counts of outliers and validation rule violations), and *fixing* issues in a controlled way (SOPs and supervision).
 
