@@ -138,11 +138,11 @@ In the Data Entry app, click **Run validation** in the bottom bar at any time. V
 
 ![Data Entry app bottom bar](resources/images/dq_de_bottom_bar.png){ .center width=95% }
 
-The following example uses the rule "ANC 2 cannot be higher than ANC 1". The user typed 400 instead of 4 for ANC 2nd visit (outreach):
+The following example uses the rule "Early breastfeeding at BCG (fixed) cannot be higher than BCG doses given (fixed)". The children whose caregivers are asked about early breastfeeding when the child gets BCG are a subset of the children who get BCG, so the left side can never be higher than the right side. The user typed 100 instead of 10 for early breastfeeding at BCG (fixed, under 1 year). The form is filtered on "BCG" to show both rows:
 
-![Wrong value for ANC 2nd visit](resources/images/dq_de_wrong_value.png){ .center width=55% }
+![Wrong value for early breastfeeding at BCG](resources/images/dq_de_wrong_value.png){ .center width=80% }
 
-The results show in the **Validation** panel on the right side of the app. The **Alert summary** shows the number of **High**, **Medium**, and **Low** priority violations. Each violation shows the instruction, then the left side and its value, the operator, and the right side and its value. The rule compares the totals of fixed and outreach visits, so the values in the panel (415 and 22) are larger than the values in the outreach cells.
+The results show in the **Validation** panel on the right side of the app. The **Alert summary** shows the number of **High**, **Medium**, and **Low** priority violations. Each violation shows the instruction, then the left side and its value, the operator, and the right side and its value.
 
 ![Validation panel with one alert](resources/images/dq_de_validation_violation.png){ .center width=30% }
 
