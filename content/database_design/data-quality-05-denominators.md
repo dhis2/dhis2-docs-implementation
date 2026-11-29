@@ -7,9 +7,16 @@ The quality of denominators is a critical part of data quality to assess. While 
 - The reliability of routine coverages depends upon the reliability of denominators
 - As coverage rises, estimates are increasingly sensitive to errors in denominators
 
-An an example, see the effect that 10% error in target population estimates has on estimated coverage
+For example, the following table shows the effect of a 10% error in the target population estimate on the estimated coverage. In every district the true target population is 100, and the estimate is between 90 and 110. The higher the coverage, the wider the range of the estimated coverage.
 
-![Effect of a 10% error in the target population on coverage](resources/images/dq_denominator_estimates.png){ .center width=65% }
+| District | True target population | Estimated target population | Recorded doses | Estimated coverage (%) |
+|---|---|---|---|---|
+| 1 | 100 | 90–110 | 10 | 9–11 |
+| 2 | 100 | 90–110 | 20 | 18–22 |
+| 3 | 100 | 90–110 | 50 | 45–56 |
+| 4 | 100 | 90–110 | 80 | 73–89 |
+| 5 | 100 | 90–110 | 90 | 82–100 |
+| 6 | 100 | 90–110 | 95 | 86–105 |
 
 For more background on denominators and how they can be assessed, please refer to the following resources:
 

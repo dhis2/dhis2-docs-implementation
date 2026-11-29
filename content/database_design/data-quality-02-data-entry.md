@@ -146,7 +146,7 @@ The results show in the **Validation** panel on the right side of the app. The *
 
 ![Validation panel with one alert](resources/images/dq_de_validation_violation.png){ .center width=30% }
 
-Data entry staff should review the values for each of the rules that have been viaolated and correct them where possible. When all issues are corrected, click **Run validation again**. The panel shows that there are no validation alerts.
+Data entry staff should review the values for each of the rules that have been violated and correct them where possible. When all issues are corrected, click **Run validation again**. The panel shows that there are no validation alerts.
 
 ![Validation panel after the correction](resources/images/dq_de_validation_passed.png){ .center width=30% }
 
@@ -259,7 +259,7 @@ For data sets disaggregated with an attribute category combination, the min-max 
 You can set min-max values manually in the data entry app, or use methods that calculate minimum and maximum values from historical data with statistical methods. This guide does not recommend using the built-in DHIS2 tool to generate min-max values. For the reasons, see [Limitations with min/max values](#limitations-with-minmax-values).
 
 
-You can view and _edit_ the min-max values in the Data Entry app. You can list values that *violate* the min-max thresholds in bulk with the Data Quality app, as described in [Review min-max values in the Data Quality app](#review-min-max-values-in-the-data-quality-app).
+You can view and _edit_ the min-max values in the Data Entry app. You can list values that *violate* the min-max thresholds in bulk with the Data Quality app, as described in [Review min-max values in the Data Quality app](data-quality-03-analysis.md#review-min-max-values-in-the-data-quality-app).
 
 #### Viewing and configuring min/max values in the data entry app
 
@@ -351,24 +351,3 @@ In the previous Data entry app (DHIS2 v41 and earlier), a pop-up window with a w
 ![Min-max warning in the previous Data entry app](resources/images/dq_image91.png){ .center width=60% }
 
 ![Min-max violation in the previous Data entry app](resources/images/dq_image51.png){ .center width=90% }
-
-#### Review min-max values in the Data Quality app
-
-You can review min-max values in bulk with **Outlier detection** in the Data Quality app. **Min-max values** is one of the options in the **Algorithm** menu.
-
-![Min-max outlier detection in the Data Quality app](resources/images/dq_image110.png)
-
-
-To analyze values outside the min-max thresholds:
-
-1. Choose one or more data sets to analyze.
-2. Choose one or more organisation units.
-3. Set the start and end date.
-4. Choose **Min-max values** as the **Algorithm**.
-5. Click **Start**.
-
-The result is a list that shows the data element, period, and organisation unit where a value outside the min and max thresholds was reported.
-
-![Outlier detection results](resources/images/dq_image87.png)
-
-The **Value** column is the reported data value. **Deviation** is how far the number is above the max threshold or below the min threshold, and the **Min** and **Max** columns show the min-max thresholds for the data element and organisation unit. The table is sorted by deviation, because the violations with the highest deviation have the biggest impact on the overall data. **Follow-up** lets you mark data values for follow-up, so that you can review them later with the [Follow-up analysis](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/collecting-data/data-quality.html?h=follow-up+anal+master+use#about-follow-up-analysis) function.
