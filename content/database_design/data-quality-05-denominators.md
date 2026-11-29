@@ -200,7 +200,7 @@ In order to make an indicator using data from the previous year in DHIS2 do the 
 - Create your new indicator
 - The indicator type is percentage (x 100)
 - Create the numerator formula as follows:
-  - #{DEUID} - #{DEUID}.periodOffset(-1)
+  - `#{DEUID} - #{DEUID}.periodOffset(-1)`
 - The denominator is : #{DEUID}
 
 Here is an example of the numerator configuration:

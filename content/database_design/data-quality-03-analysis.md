@@ -13,12 +13,12 @@ Some of this functionality works without any configuration beyond the data sets 
 Three important data quality metrics require dedicated metadata to be configured for each variable (data element) you want to assess:
 
 * *Data element completeness (%)*: the proportion of expected values for a data element that have actually been reported.
-* *Facilities consistently reporting (%)*: the proportion of facilities reporting a data element every month over the last year, out of those reporting at all (counting only facilities with an established reporting history).
-* *Outlier metrics*: the proportion of reported values that are statistical outliers, the value excluding outliers as a percentage of the total value, and the outlying values themselves.
+* *Facilities consistently reporting (%)*: the proportion of facilities reporting a data element every month over a defined set of periods (such as 12 months), out of those reporting in any month of the same periods.
+* *Outlier metrics*: the proportion of reported values that are statistical outliers, the value excluding outliers as a percentage of the total value, and the outlier values themselves.
 
 From DHIS2 v41, indicator expressions support the `subExpression()` function with multiple data elements and `periodOffset()` inside the expression. A subExpression is evaluated *per organisation unit where data is registered, and per period of the analytics query*, before the result is aggregated up the organisation unit hierarchy. With this, plain indicators can answer per-facility questions ("did this facility report this month?", "did it report in all of the last 12 months?", "is its value above its outlier threshold?") directly at analytics query time. Earlier versions of this guide instead relied on chains of [predictors](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/metadata-metadata-management-app.html#mm_manage_predictor) and intermediate data elements for these calculations. This is no longer necessary or recommended (see the note on legacy configurations at the end of this section).
 
-With this approach, the metadata needed per assessed data element is:
+For an aggregate data element collected in DHIS2, we can therefore define these data quality metrics and use them for analysis of data quality:
 
 | Metric | What it measures | Metadata needed |
 |---|---|---|
@@ -28,13 +28,14 @@ With this approach, the metadata needed per assessed data element is:
 | Excluding outliers (%) | 100 × (sum of non-outlier values) / (sum of assessable values) | (shared with the previous row) |
 | Outlier values | The reported value when it is above the outlier threshold, blank otherwise | (shared with the previous rows) |
 
-In total: 5 indicators, 1 predictor and 1 data element per assessed variable. Only the *outlier threshold* is a stored value written by a predictor, because its calculation (median/MAD or mean/SD over a 12-month window) cannot be expressed in an indicator. The completeness and consistency indicators work as soon as analytics has run. You do not need to schedule anything for them, and there are no stored intermediate values that can go stale.
+This adds up to 5 indicators, 1 predictor and 1 data element per assessed data element. Only the *outlier threshold* is a stored value written by a predictor, because its calculation (median/MAD or mean/SD over a 12-month window) cannot be expressed in an indicator directly. The completeness and consistency indicators can be configured directly as indicators. 
 
-The metrics follow one common rule for missing data:
+The configuration of these indicators as described in this document have a common approach for presenting missing data:
 
-> Blank when the metric's required inputs are missing; 0 only when the metric is computed and genuinely zero.
->
-> For example, a facility that cannot be assessed for outliers (no reported value, or no threshold yet) shows no value rather than a misleading 0% or 100%, and facilities in their first year of reporting are not counted in the consistency metric.
+* Blank when the metric's required inputs are missing
+* 0 only when the metric is computed and genuinely zero
+
+For example, a facility that cannot be assessed for outliers (no reported value, or no threshold yet) shows no value rather than a misleading 0% or 100%, and facilities in their first year of reporting are not counted in the consistency metric.
 
 ### Data Quality Configuration Tool
 
@@ -51,9 +52,9 @@ For installation and step-by-step instructions, see the [user documentation of t
 * Scheduling: only the outlier threshold predictor needs a scheduled job. A single *predictor* job covers the threshold predictor(s). Run it nightly in a job queue before the analytics job. There are no ordering dependencies between predictors. The completeness and consistency indicators require only the normal analytics job. See the [scheduling section](data-quality-04-implementation.md) for details.
 * Monthly data: the expressions documented here are designed for *monthly* data elements. Because a subExpression is evaluated per period of the *query*, it works on quarterly or yearly totals in a quarterly or yearly layout: the 12-month windows become "last 12 quarters/years", and a quarterly total is compared with the monthly outlier threshold. The results are wrong values, not blanks. To prevent this, the denominators that contain a subExpression are multiplied by `if([days] <= 31, 1, 0)`. `[days]` is the number of days in the query period, so the denominator is 0 in any period longer than a month, and DHIS2 shows no value. Keep `[days]` outside the subExpression: inside it, the condition is never true. The completeness indicator counts values with `.aggregationType(COUNT)` instead, which is correct in every period. The [Data Quality Configuration Tool](#data-quality-configuration-tool) also supports quarterly data sets, with windows and a guard (`if([days] <= 92, 1, 0)`) adapted to quarters.
 * Zero values: the indicators read the *analytics tables*, which by default do not include stored zero values for data elements with aggregation type Sum. As a result, `isNotNull(...)` counts facilities reporting a *non-zero* value. For most variables this makes no difference, because facilities either report a positive number or report nothing. But for variables where reporting zero is normal and meaningful (stock-outs, notifiable diseases, HIV cascade variables), all the configured metrics silently shrink to the non-zero-reporting population. See the zero value discussion under [data element completeness](#calculating-data-element-completeness) for the two ways to handle such variables.
-* Choose variables deliberately: even though the configuration burden is now modest, each assessed variable still adds metadata to the system. Configure the metrics for core indicators, as discussed in the [implementation section](data-quality-04-implementation.md).
-* Analytics backend: on instances running the Doris analytics backend, subExpression indicators need DHIS2 2.42.7.1, 2.43.3 or later. Earlier versions generate PostgreSQL-specific SQL for them, and the indicators fail ([DHIS2-21793](https://dhis2.atlassian.net/browse/DHIS2-21793)). On 2.42.7.1 with Doris, the configured metrics gave the same values as with PostgreSQL.
-* Performance: measured on a national hierarchy with 8,783 facilities and three years of monthly data, completeness and the outlier indicators answer in under a second at national and province level for 12 months. The consistency indicator takes 5 to 10 seconds per chart, because it looks back 24 months for every facility. Facility-level pivot tables over 12 months take 9 to 20 seconds for the outlier and consistency indicators. Prefer one month, or one district, for facility-level tables.
+* Choose variables deliberately: even though the configuration burden is now modest if using the configuration tool, each assessed variable still adds metadata to the system. Configure the metrics for core indicators, as discussed in the [implementation section](data-quality-04-implementation.md).
+* Analytics backend: on instances running the Doris analytics backend, subExpression indicators need DHIS2 2.42.7.1, 2.43.3 or later. Earlier versions generate PostgreSQL-specific SQL for them, and the indicators fail ([DHIS2-21793](https://dhis2.atlassian.net/browse/DHIS2-21793)). 
+* Performance: measured on a national hierarchy with 8000 facilities and three years of monthly data, completeness and the outlier indicators answer in under a second at national and province level for 12 months. The consistency indicator takes 5 to 10 seconds per chart, because it looks back 24 months for every facility. Facility-level pivot tables over 12 months take 9 to 20 seconds for the outlier and consistency indicators. Prefer one month, or one district, for facility-level tables. Using Doris as analytics database cut these load times drastically. 
 
 > **Note**
 >
@@ -66,8 +67,6 @@ For installation and step-by-step instructions, see the [user documentation of t
 The built-in functionality for completeness and timeliness in DHIS2, for example in the Data Visualizer, Reports, and Maps apps, refers to *data set reporting rates*. However, you can also configure DHIS2 to assess the proportion of facilities that are _consistently reporting_, as well as the *completeness of individual data elements*.
 
 ### Data set completeness and timeliness
-
-The completeness reports also show which organisation units in an area are reporting on time, and the percentage of timely reporting facilities in a given area.
 
 You can review data set completeness and timeliness in the Reports app as well as in the core visualization apps (Data Visualizer and Maps). In the core visualization apps, you can review completeness and timeliness in more detail across multiple organisation units and periods.
 
@@ -143,7 +142,7 @@ Make sure that the data set is *not* assigned to any organisation units that are
 
 #### Configuring data set timeliness
 
-You also configure timeliness in the data set form in the Metadata Management app. The **Number of days after period to qualify for on time submission** field is in the **Validation and limitations** section.
+You also configure the threshold for timely reporting in the data set form in the Metadata Management app. The **Number of days after period to qualify for on time submission** field is in the **Validation and limitations** section.
 
 ![Data set timeliness setting](resources/images/dq_mm_dataset_timely_days.png){ .center width=60% }
 
@@ -162,7 +161,7 @@ Often, one or more of these conditions are _not_ met, which means that it is nec
 * How to analyze the proportion of facilities that _consistently report_ data element values over a time period
 * How to analyze completeness of an individual data element
 
-Both are among the [configured data quality metrics](#configured-data-quality-metrics): they require one indicator per assessed data element, which you can generate with the Data Quality Configuration Tool or configure manually as described here. Make visualizations using the indicators and share them with users. Organize the metadata in groups (the configuration tool does this automatically). \[TODO: link to demo instance with updated DQ configuration\]
+Both are among the [configured data quality metrics](#configured-data-quality-metrics): they require one indicator per assessed data element, which you can generate with the Data Quality Configuration Tool or configure manually as described here. 
 
 #### Orgunits consistently reporting
 
@@ -170,7 +169,7 @@ Assessing the proportion of facilities that _consistently report_ over a time pe
 
 This guide defines facilities consistently reporting as: 100 × (facilities reporting *every* period within a time period) / (facilities reporting in *any* period within that time period).
 
-In principle, you can do this check based on the overall data set reporting or on a data element within the data set. This guide shows the latter, because you can assess this at the data set level by looking at the annual data set reporting rate for individual facilities.
+In principle, you can do this check based on the overall data set reporting or on a data element within the data set. This guide shows the latter, because you can assess this at the data set level by looking at the annual data set reporting rate for individual facilities without any configuration.
 
 The metric is a single indicator. Using ANC 1 (first antenatal care visit), collected monthly, as an example:
 
@@ -228,7 +227,7 @@ subExpression(
 * if([days] <= 31, 1, 0)
 ```
 
-Each `if(isNotNull(#{DE_UID}.periodOffset(-n)), 1, 0)` term contributes 1 if the facility has a value *n* months before the reporting period. The two windows overlap at month -12: a facility that started reporting exactly 12 months ago and has reported every month since satisfies both the numerator and the history condition, so the numerator can never exceed the denominator. The subExpression is evaluated per facility, so the indicator counts facilities. A data element referenced inside a subExpression refers to the facility's total across all disaggregations, so the same expression works for disaggregated and non-disaggregated data elements alike. The last line is the period guard described in the [overview](#configured-data-quality-metrics): the indicator shows no value in periods longer than a month.
+Each `if(isNotNull(#{DE_UID}.periodOffset(-n)), 1, 0)` term contributes 1 if the facility has a value *n* months before the reporting period. The two windows overlap at month -12: a facility that started reporting exactly 12 months ago and has reported every month since satisfies both the numerator and the history condition, so the numerator can never exceed the denominator. The subExpression is evaluated per facility, so the indicator counts facilities. A data element referenced inside a subExpression refers to the facility's total across all disaggregations, so the same expression works for disaggregated and non-disaggregated data elements alike. The last line is the period guard described in the [overview](#configured-data-quality-metrics): the indicator shows no value in periods longer than a month since those numbers would be wrong.
 
 How to interpret the values, following the blank-vs-zero rule:
 
@@ -256,9 +255,9 @@ For data elements where zero values *are* stored (**Store zero data values** ena
 
 For such data elements, there are two options:
 
-1. Ensure zero values are included in analytics. Enable the **Include zero data values in analytics tables** system setting, in addition to **Store zero data values** on the data element. All the configured metrics then count zero-reporting facilities correctly, with no additional metadata. The setting is *global*: it applies to every data element that stores zeros, it increases the size of the analytics tables (assess the volume of stored zeros before enabling it on a large instance), it requires an analytics table rebuild to take effect, and it can change the value of any other indicator that distinguishes zero from blank.
+1. Ensure zero values are included in analytics. Enable the **Include zero data values in analytics tables** system setting, in addition to **Store zero data values** on the data element. All the configured metrics then count zero-reporting facilities correctly, with no additional metadata. The setting is *global*: it applies to every data element that stores zeros, it increases the size of the analytics tables (assess the volume of stored zeros before enabling it on a large instance), it requires an analytics table rebuild to take effect, and it can change the value of any other indicator that distinguishes zero from blank. Because the cost for analytics generation, queries and storage size can increase dramatically if doing this for quite limited benefit, it is generally not recommended.
 
-2. Keep a predictor for the completeness numerator (the approach used before v41). Predictors read stored data values directly, so zeros are counted. Create an output data element and a predictor with the generator `if( isNotNull(#{DE_UID}), 1, 0)`, period type matching the data, the data collection level as organisation unit level (including descendants), and all sample counts set to 0. Use the output data element as the completeness numerator. This is local to the variable (two extra objects, and the predictor must be included in the scheduled predictor job). However, the *consistency and outlier metrics* for the variable still see only the non-zero reporters. State this in their descriptions, or use option 1 instead.
+2. Keep a predictor for the completeness numerator (the approach used before v41). Predictors read stored data values directly, so zeros are counted. Create an output data element and a predictor with the generator `if( isNotNull(#{DE_UID}), 1, 0)`, period type matching the data, the data collection level as organisation unit level (including descendants), and all sample counts set to 0. Use the output data element as the completeness numerator. This is local to the variable (two extra objects, and the predictor must be included in the scheduled predictor job). It still requires the data entry staff to captures zeros.  However, the *consistency and outlier metrics* for the variable still see only the non-zero reporters. State this in their descriptions, or use option 1 instead.
 
 A quick way to check whether a variable is affected: compare the completeness numerator's value for a recent month against the number of facilities with a stored value for that month (for example from the old configuration's stored completeness count, or a count of data values through the API). Any material gap means stored zeros are being excluded.
 
@@ -272,7 +271,7 @@ For data elements with disaggregations, you must decide what "reported" means. F
 
 The same consideration applies when data sets are disaggregated with an [attribute option combination](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/understanding-the-data-model/additional-data-dimensions.html), though this is less common.
 
-The following table shows the numerator expressions for each approach. Where there is at most one value per facility and period, `.aggregationType(COUNT)` counts the values directly. This is correct in any period: in a quarter, it counts the facility-months with a value. The other approaches need a subExpression. A key property to be aware of: *a data element referenced inside a subExpression without a category option combination refers to the facility's total across all disaggregations*. As a result, a plain `isNotNull(#{DE})` test counts facilities reporting *any* disaggregation. Because a subExpression is evaluated per query period, multiply the denominator of these approaches by the period guard, `if([days] <= 31, 1, 0)`.
+The following table shows the numerator expressions for each approach. Where there is at most one value per facility and period (do category disaggregation), `.aggregationType(COUNT)` counts the values directly. This is correct in any period: in a quarter, it counts the facility-months with a value. The other approaches need a subExpression. A key property to be aware of: *a data element referenced inside a subExpression without a category option combination refers to the facility's total across all disaggregations*. As a result, a plain `isNotNull(#{DE})` test counts facilities reporting *any* disaggregation. Because a subExpression is evaluated per query period, multiply the denominator of these approaches by the period guard, `if([days] <= 31, 1, 0)`.
 
 | Approach | Numerator expression (example UIDs) |
 |---|---|
@@ -311,7 +310,7 @@ The main limitation is that it assumes the data set assignment is correct and ke
 
 ##### Option 2: count of organisation units for which the data set has been received
 
-Identical to option 1, but using *actual reports* (`R{tQc4Gv2Jwco.ACTUAL_REPORTS}`) instead of expected reports. This gives an indicator that assesses the completeness of the data element *among the organisation units that reported*, that is, how often a particular data element is filled in within the forms that are actually submitted. The same multiple-data-set caution as for option 1 applies.
+Identical to option 1, but using *actual reports* (`R{tQc4Gv2Jwco.ACTUAL_REPORTS}`) instead of expected reports. This gives an indicator that assesses the completeness of the data element *among the organisation units that indicated that they reported*, that is, how often a particular data element is filled in within the forms that are actually submitted. The same multiple-data-set caution as for option 1 applies.
 
 ##### Option 3: count of reported values of another data element
 
@@ -319,7 +318,7 @@ Use the count of values reported for another data element as the expected values
 
 * _A data element in the same data set_ that is always (or most often) reported. For example, in a maternal health data set, more facilities will likely report "ANC 1st visits" than "Assisted deliveries", so ANC 1 is a reasonable estimate of the number of facilities that submitted the form.
 * _The denominator of a core indicator._ If the data element being assessed is the numerator of a key performance indicator with routinely reported data in the denominator, using the count of denominator values is recommended, because it directly indicates the consistency of data used for that indicator. Example: for "Suspected cases tested for malaria (%)" = 100 × (malaria tested cases / suspected cases), assess the completeness of "malaria tested cases" against the count of "suspected cases" values.
-* _A closely related data element._ For example, for inpatient malaria cases under 5, the count of inpatient malaria cases 5+, inpatient malaria deaths, or outpatient malaria cases.
+* _A closely related data element._ For example, for inpatient malaria cases under 5, the count of inpatient malaria cases 5+, or outpatient malaria cases.
 
 The expression is the same isNotNull-count as for the numerator, applied to the comparison data element:
 
@@ -465,7 +464,7 @@ To create the chart in Data Visualizer:
 
 ### Statistical outliers in time series
 
-*Extreme outliers* are values that are highly suspicious and need to be double checked for accuracy, because they differ substantially from the values normally reported by a facility. If extreme outliers are found to be actual incorrect values, edit them following local procedures for editing data values. Outliers *in the time dimension* (a facility reporting a value far from its own history) complement the [scatter plots](#scatter-plots-in-data-visualizer), which identify organisation units that are outliers relative to other organisation units in a single period.
+*Outliers* are values that are suspicious and need to be double checked for accuracy, because they differ substantially from the values normally reported by a facility. If extreme outliers are found to be actual incorrect values, edit them following local procedures for editing data values. Outliers *in the time dimension* (a facility reporting a value far from its own history) complement the [scatter plots](#scatter-plots-in-data-visualizer), which identify organisation units that are outliers relative to other organisation units in a single period.
 
 DHIS2 offers several complementary ways of working with outliers in time series:
 
@@ -537,7 +536,7 @@ The predictor writes to this data element:
    if(count(#{DE_UID}) >= 6, avg(#{DE_UID}) + (3.0 * stddevPop(#{DE_UID})), 0)
    ```
 
-   The `if(count(#{DE_UID}) >= 6, ..., 0)` wrapper writes a threshold only when at least 6 of the previous 12 months have a value. A threshold from fewer months rests on a handful of reports and flags many normal values: in one test on demo data, 22 % of the values were flagged with fewer than 6 months of history, against 4 % with 6 or more. The 0 is not stored, because the threshold data element does not store zero values, so the facility shows no outlier value until it has enough history.
+   The `if(count(#{DE_UID}) >= 6, ..., 0)` wrapper writes a threshold only when at least 6 of the previous 12 months have a value. A threshold from fewer months rests on a handful of reports and flags many normal values: in one test, 22 % of the values were flagged with fewer than 6 months of history, against 4 % with 6 or more. The 0 is not stored, because the threshold data element does not store zero values, so the facility shows no outlier value until it has enough history.
 
 5. Set the *sequential sample count* to 12 (the previous 12 months are used to calculate the threshold), and annual sample count and sequential skip count to 0.
 
@@ -545,7 +544,7 @@ The predictor must be [scheduled](data-quality-04-implementation.md) to run, typ
 
 ##### Configuring the outlier indicators
 
-The two percentage indicators have indicator type Percentage (factor 100). The *Outlier values* indicator needs an indicator type with factor 1 (for example "Number"); with factor 100, every value is multiplied by 100. None of the indicators should be annualized. With `#{DE}` as the assessed data element and `#{THR}` as the threshold data element:
+The two percentage indicators have indicator type Percentage (factor 100). The *Outlier values* indicator needs an indicator type with factor 1 (for example "Number"). None of the indicators should be annualized. With `#{DE}` as the assessed data element and `#{THR}` as the threshold data element:
 
 **Values that are outliers (%)**
 
@@ -576,7 +575,7 @@ As with the other configured metrics, the Data Quality Configuration Tool genera
 
 #### DHIS2 outlier analysis
 
-It is not realistic to configure outlier metrics for every data element. With outlier analysis in the Data Quality app, you can analyze whole data sets for outliers without prior configuration. This makes it a useful complement to the configured metrics.
+It is not realistic to configure outlier metrics for every data element. With outlier analysis in the Data Quality app, you can analyze whole data sets for outliers without prior configuration (but not put the results on a dashboard). This makes it a useful complement to the configured metrics.
 
 To run outlier analysis, open the **Data Quality** app and click **Analyze** under **Outlier detection**. Start by choosing the key parameters for the analysis:
 
@@ -599,7 +598,7 @@ Next, set the statistical method and parameters:
 
 Optionally, change the advanced options:
 
-* Data start and end date: limits what data is used for calculating the mean/median and standard deviations. The statistics need a certain number of periods to be meaningful.
+* Data start and end date: limits what data is used for calculating the mean/median and standard deviations. The statistics need a certain number of periods to be meaningful, but including data that is many years old might make the statistics less relevant to the current situation and also slows down the analysis.
 * Sort by:
   * Absolute deviation from median/mean (default): the outliers with the biggest impact on the aggregated result are shown first.
   * Z-score / modified z-score: "how extreme" the outlier is. A small value from a small facility can rank above a much larger value from a big facility if it is further from its own mean/median.
@@ -610,7 +609,7 @@ Click **Start** to run the analysis. The resulting table lists the detected outl
 
 #### Outlier tables
 
-The outlier table is a visualization type available from DHIS2 v41. It is partly meant to replicate and expand on the outlier table functionality that was previously available in the WHO Data Quality Tool. It analyzes the selected data for outliers at query time, without any configuration, and you can save it on dashboards like any other visualization. 
+The outlier table is a visualization type available from DHIS2 v41. It serves many of the same functions as the outlier analysis of the Data Quality. It analyzes the selected data for outliers at query time, without any configuration, and you can save it on dashboards like any other visualization. 
 
 > Note: this feature requires the "outlier data" analytics process to be run, which is currently disabled by default as it can almost double aggregate analytics processing times. 
 
@@ -634,13 +633,13 @@ The columns of the table:
 8. Median absolute deviation: the average distance of values from the median, describing how spread out the series is
 9. Min / Max: the stored min-max thresholds for the combination, where set
 
-Under the table options, you can adjust the maximum number of results (up to 500) and the display style. In the **Outliers** tab, you can adjust the detection method and threshold factor. By default, the table uses the *modified z-score* with a threshold factor of 3. The z-score (standard score) method uses the mean rather than the median and is less robust.
+Under the table options, you can adjust the maximum number of results and the display style. In the **Outliers** tab, you can adjust the detection method and threshold factor. By default, the table uses the *modified z-score* with a threshold factor of 3. The z-score (standard score) method uses the mean rather than the median and is less robust as discussed previously.
 
 ![Outlier table options](resources/images/dq_outlier_outliers.png){ .center width=80% }
 
 ## WHO Data Quality Tool
 
-The WHO Data Quality Tool is an application that has been available in the [DHIS2 App Hub](https://apps.dhis2.org/) since around 2016, supporting a range of data quality analysis based on the WHO Data Quality Review framework. At the time of its release, most of this functionality was not available in core DHIS2 applications. That is no longer the case, and the WHO Data Quality Tool is not being updated for new DHIS2 versions. It should not be part of new DHIS2 implementations, and existing implementations should plan to transition to the equivalent core functionality:
+The WHO Data Quality Tool is an application that has been available in the [DHIS2 App Hub](https://apps.dhis2.org/) since 2016, supporting a range of data quality analysis based on the WHO Data Quality Review framework. At the time of its release, most of this functionality was not available in core DHIS2 applications. That is no longer the case, and the WHO Data Quality Tool is not being updated for new DHIS2 versions. It should not be part of new DHIS2 implementations, and existing implementations should plan to transition to the equivalent core functionality:
 
 * Completeness, timeliness, and data element completeness: core visualization apps and the [configured data quality metrics](#configured-data-quality-metrics)
 * Outlier analysis: the outlier table visualization, the Data Quality app, and the configured outlier metrics

@@ -166,7 +166,7 @@ The data quality metrics and analytics that can be provided as automated analysi
 
 ## Minimum standards for data quality
 
-DHIS2 has a wide range of functionality for ensuring and assessing data quality. However, much of this requires configuration by the national DHIS2 core team, and it must be made available for end users. Beyond the DHIS2 configuration, the training provided to end users of DHIS2 must include data quality functionality. There must also be SOPs for staff at all levels that clearly state their role in ensuring that data is of good quality. This section outlines what the HISP Centre considers a minimum of configuration and implementation standards for ensuring data quality.
+DHIS2 has a wide range of functionality for ensuring and assessing data quality. However, much of this requires configuration by the national DHIS2 core team, and it must be made available for end users. Training provided to end users of DHIS2 must include data quality functionality. There must also be SOPs for staff at all levels that clearly state their role in ensuring that data is of good quality. This section outlines what the HISP Centre considers a minimum of configuration and implementation standards for ensuring data quality.
 
 ### Data entry configuration
 
@@ -253,8 +253,6 @@ You schedule predictors in the [Scheduler app](https://docs.dhis2.org/en/use/use
 If you use validation rule notifications, add the *monitoring* job that evaluates validation rules to the end of the queue.
 
 The analytics table job also has an outlier step. By default, after it updates the aggregate analytics tables, the job also generates the outlier data that the [outlier tables](data-quality-03-analysis.md#outlier-tables) in Data Visualizer use. (Outlier detection in the Data Quality app reads the raw data values and does not depend on this step.) On large databases, this step can take roughly as long as the update of the aggregate analytics tables. Include it in the nightly job only when the aggregate analytics update is fast enough that the job still finishes before users start work. Otherwise, skip outliers in the nightly job (with the **Skip outliers** parameter of the analytics table job) and run a separate analytics job with outliers less often, for example once a week.
-
-Test the jobs on a development server with a copy of the production database, to learn how long each job takes, and schedule them accordingly.
 
 If the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench) is used for monitoring, it is scheduled *outside* DHIS2 (typically as a nightly cron job on the server where it is installed, running its `dq-monitor` command). Like the predictor job, its output consists of data values that only become visible in analytics after the next analytics table update, so its runs should also be timed to finish before the analytics job.
 

@@ -5,7 +5,7 @@ As much as possible, data quality issues should be detected and addressed as ear
 
 ## Design of data entry
 
-Design of the data collection forms is an often overlooked element of good data quality. Design of paper-based data collection tools and forms is beyond the scope of this document, but well-designed paper-based forms that are easy for data collection staff to fill out are an important factor in improving data quality. Forms that are extremely complex can be difficult to fill out on paper, which can lead to transcription errors on the original paper form. These errors can then carry over into the digital form (that is, DHIS2) when electronic data entry takes place.
+Design of the data collection forms is an often overlooked element of good data quality. Design of paper-based data collection tools and forms is beyond the scope of this document, but well-designed paper-based forms that are easy for data collection staff to fill out are an important factor in improving data quality. Complex forms can be difficult to fill out on paper, which can lead to transcription errors on the original paper form. These errors can then carry over into the digital form (that is, DHIS2) when electronic data entry takes place.
 
 [Data entry forms](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/metadata-metadata-management-app.html#mm_manage_data_set) in DHIS2 can either be auto-generated (default or section forms) or have a custom design (custom forms). DHIS2 implementers can use HTML and JavaScript to create complex custom forms that closely mimic the layout and design of a paper form. DHIS2 generates section forms automatically. They consist of sections of data that share a common type of disaggregation. Section forms are generally easier to maintain and work well on mobile devices such as Android. Use section forms when possible. However, section forms might not match the design of paper forms. This can make data entry harder and make mistakes in the transcription process more likely.
 
@@ -146,11 +146,11 @@ The results show in the **Validation** panel on the right side of the app. The *
 
 ![Validation panel with one alert](resources/images/dq_de_validation_violation.png){ .center width=30% }
 
-Review the values for each of these rules, and correct them where you can before you continue with other work in DHIS2. In the example, the error is obvious, so correct the value to 4. When you have corrected all the errors that validation found for this data set, period, and organisation unit, click **Run validation again**. The panel shows that there are no validation alerts.
+Data entry staff should review the values for each of the rules that have been viaolated and correct them where possible. When all issues are corrected, click **Run validation again**. The panel shows that there are no validation alerts.
 
 ![Validation panel after the correction](resources/images/dq_de_validation_passed.png){ .center width=30% }
 
-Ideally, create validation rules before you train staff on data entry for a program. You can then include validation violations and how to correct them in the training. During training, make sure that all data sets pass validation, where possible, before submission.
+Ideally, create validation rules before you train staff on data entry for a program. You can then include validation violations and how to correct them in the training.
 
 
 #### Review validation rule violations in data entry (DHIS2 v41 and earlier)
@@ -174,7 +174,7 @@ Validation rule notifications let you create messages that DHIS2 sends when a va
 
 ![Validation notification email](resources/images/dq_image4.png){ .center width=65% }
 
-When you create and use validation rule notifications, take care that recipients do not ignore the messages. Keep the number of notifications low, so that users do not receive too many messages. Experience shows that when users receive too many messages, they tend to ignore them, and real problems are not fixed. In general, create notifications only for priority areas of correction, and send them only to the users who need to see them. You can find other violations through routine data quality review procedures.
+When you create and use validation rule notifications, take care that recipients do not ignore the messages. Keep the number of notifications low, so that users do not receive too many messages. When users receive too many messages they might start ignoring them, and real problems are not seen and fixed. In general, create notifications only for priority areas of correction, and send them only to the users who need to see them. You can find other violations through routine data quality review procedures.
 
 Validation rule notifications use user groups to define the recipients. To learn how to create a user group in DHIS2, see the [documentation on user groups](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/users-roles-and-groups.html#mgt_usergroup).
 
@@ -228,13 +228,13 @@ The following example is from a school census in an education management informa
 
 Each data element in the list is referenced without a category option combination, so DHIS2 uses the total of all its disaggregations.
 
-Compared with [min-max values](#min-max-values), this approach has some advantages. One rule covers a whole form, it does not need historical data for each organisation unit, and it works for yearly data with few data points. The limit is the same for all organisation units, so set it well above what the largest organisation unit reports. The rule also does not tell the user which table has the wrong value, because the left side shows only the largest total. Use the instruction to tell the user how to find it.
+Compared with [min-max values](#min-max-values), the advantage of this approach to setting a max value is that one rule covers a whole form, it does not need historical data for each organisation unit, and it works for yearly data with few data points. The limit is the same for all organisation units, so set it well above what the largest organisation unit reports. The rule also does not tell the user which table has the wrong value, because the left side shows only the largest total. Use the instruction to tell the user how to find it.
 
 ### Recommendation on validation rules configuration
 
 Validation rules help prevent data entry errors. But if they are not configured in an appropriate way, they can also be a source of error by nudging users to “fix” mistakes.
 
-In some cases, you might want to create validation rules for checks that are _most often_ real data quality problems, but that DHIS2 can flag falsely. An example of this is the comparison between women making their first (ANC1) and fourth antenatal care visit (ANC4). Across the whole population, the number of ANC1 visits should be greater than or equal to the number of ANC4 visits. Every woman making a fourth visit has also made the first visit, but inevitably some women do not come to their fourth appointment. So ANC4 should always be less than or equal to ANC1. However, this is _not appropriate as a validation rule_, because ANC visits are spread over several months, and women can make different visits in different health facilities. For example, a health facility can have 100 ANC 1 visits and 74 ANC 4 visits in a year (ANC 1 ≥ ANC 4), but in one month there could be 9 women making their 4th visit and only 8 making their first visit (ANC 1 &lt; ANC 4). This is not a data quality problem, but a validation rule comparing ANC1 and ANC4 would record it as one.
+In some cases, you might be tempted to create validation rules for checks that are either _most often_ real data quality problems or that are data quality problems when analysed for a larger population and reporting period than each individual reported value. An example of this is the comparison between women making their first (ANC1) and fourth antenatal care visit (ANC4). Across the whole population, the number of ANC1 visits must be greater than or equal to the number of ANC4 visits. Every woman making a fourth visit has also made the first visit, but inevitably some women do not come to their fourth appointment. So ANC4 should always be less than or equal to ANC1. However, this is _not appropriate as a validation rule_, because ANC visits are spread over several months, and women can make different visits in different health facilities. For example, a health facility can have 100 ANC 1 visits and 74 ANC 4 visits in a year (ANC 1 ≥ ANC 4), but in one month there could be 9 women making their 4th visit and only 8 making their first visit (ANC 1 &lt; ANC 4). This is not a data quality problem, but a validation rule comparing ANC1 and ANC4 would flag it as one.
 
 Do _not_ create validation rules in these cases. The validation rule warning can confuse the data entry user, and in the worst case they might edit the data to meet the validation rule criteria. If you _do_ create this type of validation rule, it show have low priority and the message to users should clearly say that they should examine the warning, but that it might not be an actual data quality problem in all cases.
 
