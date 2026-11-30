@@ -244,7 +244,7 @@ For the data quality functionality described here to work as intended, certain u
 The [configured data quality metrics](data-quality-03-analysis.md#configured-data-quality-metrics) use predictors that store an outlier threshold and per-facility flags (outliers, consistency, and "reported"). The outlier predictor reads the threshold of the same period, so the thresholds must be calculated first. Three scheduled jobs are therefore involved:
 
 1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days, so that each run recalculates the thresholds of the last 12 months.
-2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to a separate predictor group. Set the relative start to -92 days (3 months) for monthly data sets. For quarterly data sets, the window must include the last complete quarter: use -183 days.
+2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start to -92 days (3 months) for monthly data sets. For quarterly data sets, the window must include the last complete quarter: use -183 days.
 3. The *analytics tables update* job, which must run *after* both predictor jobs, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
 
 You can change these windows to match how late data arrive in your country. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)).
@@ -265,16 +265,17 @@ If the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench
 
 #### Calculate values for past periods
 
-A new configuration has no stored flags for past periods. This is also true for a configuration that the Data Quality Configuration Tool has updated from an earlier version. Until you run the predictors for past periods, the outlier and consistency metrics (and completeness based on a "reported" flag) show no value or a partial value for past months, quarters and years. The nightly jobs fill only their own window.
+A new configuration has no stored flags for past periods. This is also true for a configuration that the Data Quality Configuration Tool has updated with **Update configuration**. Until you run the predictors for past periods, the outlier and consistency metrics (and completeness based on a "reported" flag) show no value or a partial value for past months, quarters and years. The nightly jobs fill only their own window.
 
 > **Warning**
 >
 > A long one-off predictor run can overload a national server. Do not run several years in one run.
 
 1. Run the threshold predictor group for one year, at a time when few users work on the server (for example at night or at the weekend).
-2. When it is finished, run the flags predictor group for the same year.
-3. Do steps 1 and 2 again for each earlier year, as far back as you need annual figures.
-4. Run the analytics table job.
+2. Check the number of predictions that the run reports. If it is 0 or much lower than expected, find the cause before you continue.
+3. Run the flags predictor group for the same year, and check the number of predictions again.
+4. Do steps 1 to 3 again for each earlier year, as far back as you need annual figures.
+5. Run the analytics table job.
 
 You can run a predictor group for a date range in the Data Administration app, or with the API: `POST /api/predictorGroups/{id}/run?startDate=...&endDate=...`.
 
