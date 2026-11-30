@@ -4,7 +4,9 @@
 
 This very simple Tracker program is very similar to the biomedical equipment lifecycle management solution but customized for cold chain equipment and considers the World Health Organization PQS (Program Quality Standards) appliance catalogue as well as the WHO PQS standard for Global asset identification.
 
-In addition it offers a solution for creating and maintaining a dedicated catalogue of (selected) prequalified equipment which serves as a template for registering and enrolling new cold chain appliances. This allows "copying" the template of any specific prequalified appliance and adding device specific attributes such as the serial number or manufacturing date.
+The supplementary PQS plugin allows to fetch data on all current PQS pre-qualified cold chain appliances directly from the World Health Organization website when enrolling new equipment. The same PQS plugin can also be used to build a local copy of the WHO PQS catalogue as a refernce.
+
+The supplementary Cold Chain Data Import app allows connecting either a Fridge-tag temperature data logger or any EMS (Equipment Monitoring System) compliant cold chain appliance to a notebook computer with a simple USB-cable and downloading all data directly into the "Cold chain equipment life cycle management" Tracker program.
 
 For purposes of demonstration a few specifications of a few refrigerators and freezers from the WHO PQS catalogue are configured but the same approach can be used for any other type of health care equipment.
 
