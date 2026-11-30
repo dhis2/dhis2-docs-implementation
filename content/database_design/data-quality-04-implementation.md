@@ -22,7 +22,7 @@ Two limitations apply to what can be put on data quality dashboards through DHIS
 
 #### Selecting core indicators
 
-The more in-depth data quality metrics in DHIS2 require additional metadata for every core variable that you want to assess. The amount of metadata per variable is modest (five indicators, one predictor, and one data element; see the [configured data quality metrics](data-quality-03-analysis.md#configured-data-quality-metrics)), and the [Data Quality Configuration Tool](data-quality-03-analysis.md#data-quality-configuration-tool) automates its creation. Nonetheless, each assessed variable adds objects that must be maintained, and dashboards built on the metrics must be kept reviewable. Such metrics should therefore be configured for a deliberately selected set of core indicators. The [WHO DQA toolkit](https://www.who.int/data/data-collection-tools/health-service-data/data-quality-assurance-dqa) provides a list of core indicators for certain health programs. Together with the core indicators defined in national M&E plans, this list is a good starting point for which variables to prioritize. This also means that dashboards can give an overview of data quality issues and more in-depth information for certain key variables, but users must still be [trained](#minimum-standards-for-data-quality) in how to use other data quality functionality. There should also be [SOPs](#sop-for-data-quality) outlining what data quality-related activities they should perform routinely.
+The more in-depth data quality metrics in DHIS2 require additional metadata for every core variable that you want to assess. The amount of metadata per variable is modest (five indicators, four or five predictors, and four or five data elements; see the [configured data quality metrics](data-quality-03-analysis.md#configured-data-quality-metrics)), and the [Data Quality Configuration Tool](data-quality-03-analysis.md#data-quality-configuration-tool) automates its creation. Nonetheless, each assessed variable adds objects that must be maintained, and dashboards built on the metrics must be kept reviewable. Such metrics should therefore be configured for a deliberately selected set of core indicators. The [WHO DQA toolkit](https://www.who.int/data/data-collection-tools/health-service-data/data-quality-assurance-dqa) provides a list of core indicators for certain health programs. Together with the core indicators defined in national M&E plans, this list is a good starting point for which variables to prioritize. This also means that dashboards can give an overview of data quality issues and more in-depth information for certain key variables, but users must still be [trained](#minimum-standards-for-data-quality) in how to use other data quality functionality. There should also be [SOPs](#sop-for-data-quality) outlining what data quality-related activities they should perform routinely.
 
 #### Operational or analytical focus
 
@@ -241,12 +241,15 @@ For the data quality functionality described here to work as intended, certain u
 
 ### Scheduling
 
-Of the [configured data quality metrics](data-quality-03-analysis.md), only the outlier metrics rely on a predictor (calculating the outlier threshold); the completeness and consistency indicators are computed directly by analytics and need no additional scheduling. Two scheduled jobs are therefore involved:
+The [configured data quality metrics](data-quality-03-analysis.md#configured-data-quality-metrics) use predictors that store an outlier threshold and per-facility flags (outliers, consistency, and "reported"). The outlier predictor reads the threshold of the same period, so the thresholds must be calculated first. Three scheduled jobs are therefore involved:
 
-1. A *predictor* job covering the outlier threshold predictors (or the predictor group they belong to; the Data Quality Configuration Tool maintains the group **DQ - Data quality predictors (thresholds)** for this). The threshold predictors are independent of each other, so there are no ordering constraints between them.
-2. The *analytics tables update* job, which must run *after* the predictor job for newly predicted thresholds to become visible in analytics (and for the indicator values that depend on them to update).
+1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days, so that each run recalculates the thresholds of the last 12 months.
+2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to a separate predictor group. Set the relative start to -92 days (3 months) for monthly data sets. For quarterly data sets, the window must include the last complete quarter: use -183 days.
+3. The *analytics tables update* job, which must run *after* both predictor jobs, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
 
-You schedule predictors in the [Scheduler app](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/maintaining-the-system/scheduling.html#scheduling). To make sure that the analytics job starts only after the predictor job is finished, put both jobs in a *job queue*. A job queue runs its jobs in a fixed order: it starts the first job at the scheduled time, and starts each of the next jobs when the previous one is finished. A typical queue runs at night and contains the predictor job first and the analytics table job after it, so that the thresholds for the new month are in place in analytics the next morning. To create a queue, click **New queue** in the Scheduler app, and add the jobs to **Jobs in this queue** in the order they must run.
+You can change these windows to match how late data arrive in your country. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)).
+
+You schedule predictors in the [Scheduler app](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/maintaining-the-system/scheduling.html#scheduling). To make sure that each job starts only after the previous job is finished, put the jobs in a *job queue*. A job queue runs its jobs in a fixed order: it starts the first job at the scheduled time, and starts each of the next jobs when the previous one is finished. A typical queue runs at night and contains the threshold job first, the flags job second and the analytics table job last, so that the thresholds and flags for the new month are in place in analytics the next morning. To create a queue, click **New queue** in the Scheduler app, and add the jobs to **Jobs in this queue** in the order they must run.
 
 ![Job queue in the Scheduler app](resources/images/dq_scheduler_queue_form.png){ .center width=65% }
 
@@ -254,11 +257,26 @@ If you use validation rule notifications, add the *monitoring* job that evaluate
 
 The analytics table job also has an outlier step. By default, after it updates the aggregate analytics tables, the job also generates the outlier data that the [outlier tables](data-quality-03-analysis.md#outlier-tables) in Data Visualizer use. (Outlier detection in the Data Quality app reads the raw data values and does not depend on this step.) On large databases, this step can take roughly as long as the update of the aggregate analytics tables. Include it in the nightly job only when the aggregate analytics update is fast enough that the job still finishes before users start work. Otherwise, skip outliers in the nightly job (with the **Skip outliers** parameter of the analytics table job) and run a separate analytics job with outliers less often, for example once a week.
 
-If the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench) is used for monitoring, it is scheduled *outside* DHIS2 (typically as a nightly cron job on the server where it is installed, running its `dq-monitor` command). Like the predictor job, its output consists of data values that only become visible in analytics after the next analytics table update, so its runs should also be timed to finish before the analytics job.
+If the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench) is used for monitoring, it is scheduled *outside* DHIS2 (typically as a nightly cron job on the server where it is installed, running its `dq-monitor` command). Like the predictor jobs, its output consists of data values that only become visible in analytics after the next analytics table update, so its runs should also be timed to finish before the analytics job.
 
 > **Note**
 >
-> Legacy predictor-based configurations (see the [analysis section](data-quality-03-analysis.md)) additionally require the comparison predictors to run *after* the threshold predictors, that is, an ordered chain of predictor jobs. If such configurations are still in use, put all the jobs in one job queue: the threshold predictor job first, the remaining predictor jobs after it, and the analytics job last.
+> Legacy predictor-based configurations (see the note in the [analysis section](data-quality-03-analysis.md#practical-considerations)) need the same order: the threshold predictors first, the other predictors after them, and the analytics job last. Put all the jobs in one job queue.
+
+#### Calculate values for past periods
+
+A new configuration has no stored flags for past periods. This is also true for a configuration that the Data Quality Configuration Tool has updated from an earlier version. Until you run the predictors for past periods, the outlier and consistency metrics (and completeness based on a "reported" flag) show no value or a partial value for past months, quarters and years. The nightly jobs fill only their own window.
+
+> **Warning**
+>
+> A long one-off predictor run can overload a national server. Do not run several years in one run.
+
+1. Run the threshold predictor group for one year, at a time when few users work on the server (for example at night or at the weekend).
+2. When it is finished, run the flags predictor group for the same year.
+3. Do steps 1 and 2 again for each earlier year, as far back as you need annual figures.
+4. Run the analytics table job.
+
+You can run a predictor group for a date range in the Data Administration app, or with the API: `POST /api/predictorGroups/{id}/run?startDate=...&endDate=...`.
 
 ### Email and SMS notifications settings
 

@@ -13,29 +13,52 @@ Some of this functionality works without any configuration beyond the data sets 
 Three important data quality metrics require dedicated metadata to be configured for each variable (data element) you want to assess:
 
 * *Data element completeness (%)*: the proportion of expected values for a data element that have actually been reported.
-* *Facilities consistently reporting (%)*: the proportion of facilities reporting a data element every month over a defined set of periods (such as 12 months), out of those reporting in any month of the same periods. Facilities with less than a year of reporting history are not counted.
+* *Facilities consistently reporting (%)*: the proportion of facilities reporting a data element every month over a defined set of periods (such as 12 months), out of those reporting in any month of the same periods.
 * *Outlier metrics*: the proportion of reported values that are statistical outliers, the value excluding outliers as a percentage of the total value, and the outlier values themselves.
 
-From DHIS2 v41, indicator expressions support the `subExpression()` function with multiple data elements and `periodOffset()` inside the expression. A subExpression is evaluated *per organisation unit where data is registered, and per period of the analytics query*, before the result is aggregated up the organisation unit hierarchy. With this, plain indicators can answer per-facility questions ("did this facility report this month?", "did it report in all of the last 12 months?", "is its value above its outlier threshold?") directly at analytics query time. Earlier versions of this guide instead relied on chains of [predictors](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/metadata-metadata-management-app.html#mm_manage_predictor) and intermediate data elements for these calculations. This is no longer necessary or recommended (see the note on legacy configurations at the end of this section).
+Several of these metrics depend on a condition per facility and period: did this facility report this month, did it report in all of the last 12 months, is its value above its outlier threshold? Analytics cannot evaluate such a condition for each facility and then add up the results correctly in quarters and years. For this reason, [predictors](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/configuring-the-system/metadata-metadata-management-app.html#mm_manage_predictor) evaluate the condition for each facility and period, and store the result as a data value (a *flag*). The indicators then count or sum the stored flags in analytics, like any other data. Because each flag belongs to one facility and one period, the metrics add up correctly in any longer period.
 
-For an aggregate data element collected in DHIS2, we can therefore define these data quality metrics and use them for analysis of data quality:
+For an aggregate data element collected in DHIS2, you can therefore define these data quality metrics and use them for analysis of data quality:
 
 | Metric | What it measures | Metadata needed |
 |---|---|---|
 | Data element completeness (%) | 100 × (values reported) / (expected reports) | 1 indicator |
-| Facilities consistently reporting (%) | 100 × (facilities reporting in *all* of the last 12 months) / (facilities with reporting history reporting in *any* of them) | 1 indicator |
-| Values that are outliers (%) | 100 × (values above the outlier threshold) / (values that can be assessed) | 3 indicators, 1 predictor, 1 data element (shared) |
-| Excluding outliers (%) | 100 × (sum of non-outlier values) / (sum of assessable values) | (shared with the previous row) |
+| Facilities consistently reporting (%) | 100 × (facilities reporting in *all* of the last 12 months) / (facilities reporting in *any* of them) | 1 indicator, 2 predictors, 2 data elements |
+| Values that are outliers (%) | 100 × (values above the outlier threshold) / (values reported) | 3 indicators, 2 predictors, 2 data elements (shared) |
+| Excluding outliers (%) | 100 × (sum of non-outlier values) / (sum of values reported) | (shared with the previous row) |
 | Outlier values | The reported value when it is above the outlier threshold, blank otherwise | (shared with the previous rows) |
 
-This adds up to 5 indicators, 1 predictor and 1 data element per assessed data element. Only the *outlier threshold* is a stored value written by a predictor, because its calculation (median/MAD or mean/SD over a 12-month window) cannot be expressed in an indicator directly. The completeness and consistency indicators can be configured directly as indicators. 
+This adds up to 5 indicators, 4 predictors and 4 data elements per assessed data element. If "reported" means that the facility reported *any* disaggregation of the data element, or if one disaggregation is used as a proxy for completeness, one more predictor and data element store a "reported" flag (see [disaggregations](#configuring-the-numerator-values-received)).
 
-The configuration of these indicators as described in this document have a common approach for presenting missing data:
+The following placeholders are used in the expressions in this guide:
 
-* Blank when the metric's required inputs are missing
-* 0 only when the metric is computed and genuinely zero
+| Placeholder | Object | Predictor generator (stored value) |
+|---|---|---|
+| `DE` | The assessed data element. To assess one disaggregation, use `DE.COC` (data element and category option combination). | (reported data) |
+| `THR` | Outlier threshold | Median/MAD or mean/SD of the previous 12 months (see [configuring the threshold predictor](#configuring-the-threshold-predictor)) |
+| `OUTLIERS` | Outlier values | `if(isNotNull(#{THR}) && #{DE} > #{THR}, #{DE}, 0)` |
+| `CONS_ALL` | Reported in all of the last 12 months | `if(sum(if(isNotNull(#{DE}), 1, 0)) == 12, 1, 0)` |
+| `CONS_ANY` | Reported in any of the last 12 months | `if(isNotNull(sum(#{DE})), 1, 0)` |
+| `REPORTED` | Facility reported a value (any disaggregation) | `if(isNotNull(#{DE}), 1, 0)` |
 
-For example, a facility that cannot be assessed for outliers (no reported value, or no threshold yet) shows no value rather than a misleading 0% or 100%, and facilities in their first year of reporting are not counted in the consistency metric.
+Each object except `DE` is a data element with a predictor that writes to it. In expressions, write `#{THR}` and so on, with the UID of the data element.
+
+All the predictors use these settings:
+
+* *Period type*: the period type of the data set (Monthly or Quarterly).
+* *Organisation unit levels*: the level at which data is collected (typically Facility). *Organisation units providing data*: include the level's descendants (`DESCENDANTS`). At the data collection level, this gives the same result as "at selected level(s) only" (`SELECTED`), but `SELECTED` writes no values on DHIS2 v43 ([DHIS2-21966](https://dhis2.atlassian.net/browse/DHIS2-21966)).
+* *Annual sample count* and *sequential skip count*: 0. The *sequential sample count* is 12 for the threshold and the two consistency predictors (previous 12 months), and 0 for the outlier and "reported" predictors (the current month only).
+* *Missing value strategy*: **Skip if all values are missing**. The modified Z-score threshold is the exception (see [configuring the threshold predictor](#configuring-the-threshold-predictor)).
+* *Output category option combination*: default.
+
+The output data elements are aggregate data elements with value type Number (the threshold: Positive or zero integer), aggregation type Sum, and the default category combination. Do not store zero values (**Store zero data values** off): a predictor result of 0 is then not stored, so a flag exists only where the condition is true. The output data elements do not have to be in a data set.
+
+The indicators in this guide have a common approach for presenting missing data:
+
+* Blank when the metric has no denominator (for example, no expected reports or no reported values)
+* 0 when the denominator has a value and nothing is stored for the numerator. The numerators use `firstNonNull(..., 0)` for this.
+
+For example, a facility that did not report shows no value for the outlier metrics rather than a misleading 0% or 100%. A facility that reported, but has no threshold yet (its first months of reporting), counts as reported with no outlier. A facility that reported in some of the last 12 months, but not in all, counts as not consistent. This includes facilities in their first year of reporting.
 
 ### Data Quality Configuration Tool
 
@@ -49,16 +72,31 @@ For installation and step-by-step instructions, see the [user documentation of t
 
 ### Practical considerations
 
-* Scheduling: only the outlier threshold predictor needs a scheduled job. A single *predictor* job covers the threshold predictor(s). Run it nightly in a job queue before the analytics job. There are no ordering dependencies between predictors. The completeness and consistency indicators require only the normal analytics job. See the [scheduling section](data-quality-04-implementation.md) for details.
-* Period types: the expressions in this guide are for *monthly* data, and the indicators show values per month. In quarters, years and other longer periods, the consistency and outlier indicators are blank, because a value calculated per facility for a whole quarter or year would be wrong. Completeness still shows a correct value in longer periods, except when any disaggregation counts as reported. In visualizations of these indicators, use months as the period. The [Data Quality Configuration Tool](#data-quality-configuration-tool) also supports quarterly data sets: the indicators then show values per quarter and are blank in longer periods. Weekly and other period types are not supported.
-* Zero values: the indicators read the *analytics tables*, which by default do not include stored zero values for data elements with aggregation type Sum. As a result, `isNotNull(...)` counts facilities reporting a *non-zero* value. For most variables this makes no difference, because facilities either report a positive number or report nothing. But for variables where reporting zero is normal and meaningful (stock-outs, notifiable diseases, HIV cascade variables), all the configured metrics silently shrink to the non-zero-reporting population. See the zero value discussion under [data element completeness](#calculating-data-element-completeness) for the two ways to handle such variables.
-* Choose variables deliberately: even though the configuration burden is now modest if using the configuration tool, each assessed variable still adds metadata to the system. Configure the metrics for core indicators, as discussed in the [implementation section](data-quality-04-implementation.md).
-* Analytics backend: on instances running the Doris analytics backend, subExpression indicators need DHIS2 2.42.7.1, 2.43.3 or later. Earlier versions generate PostgreSQL-specific SQL for them, and the indicators fail ([DHIS2-21793](https://dhis2.atlassian.net/browse/DHIS2-21793)). 
-* Performance: measured on a national hierarchy with 8000 facilities and three years of monthly data, completeness and the outlier indicators answer in under a second at national and province level for 12 months. The consistency indicator takes 5 to 10 seconds per chart, because it looks back 24 months for every facility. Facility-level pivot tables over 12 months take 9 to 20 seconds for the outlier and consistency indicators. Prefer one month, or one district, for facility-level tables. Using Doris as analytics database cut these load times drastically. 
+* Scheduling: the predictors must run before the analytics job, and the threshold predictors must run before the other predictors, because the outlier predictor reads the threshold of the same period. Use two predictor groups (thresholds, then flags) in a nightly job queue before the analytics job. See the [scheduling section](data-quality-04-implementation.md#scheduling) for details, and for how to calculate the flags for past periods.
+* Period types: the expressions in this guide are for *monthly* data. The [Data Quality Configuration Tool](#data-quality-configuration-tool) also supports quarterly data sets: the threshold then uses the previous 8 quarters, and consistency uses the last 4 quarters. Weekly and other period types are not supported.
+* Longer periods: in a quarter, a year or another period that is longer than the period type of the data, completeness, values that are outliers (%) and consistency show the pooled share of facility-periods. For example, the consistency of a year is the share of facility-months, among the facilities that reported in any of the previous 12 months, where the facility had reported in all 12. *Outlier values* shows the sum of the outlier values in the period.
+* Zero values: a reported 0 can count as reported only if the data element stores zero values. If it does not, a facility that reports 0 counts as not reported in all the metrics. If it does, the predictors count the 0, because they read the stored data values directly: the consistency flags and the `REPORTED` flag include the facility. The expressions that count values in analytics (`.aggregationType(COUNT)`) count the 0 only if the system setting **Include zero data values in analytics tables** is also on. For most variables this makes no difference, because facilities either report a positive number or report nothing. But for variables where reporting zero is normal and meaningful (stock-outs, notifiable diseases, HIV cascade variables), the configured metrics shrink to the non-zero-reporting population without any visible sign. See the zero value discussion under [data element completeness](#calculating-data-element-completeness) for the two ways to handle such variables.
+* Stored values outside the job window: late or edited data change the thresholds and the consistency flags of the following 12 months. The nightly flags job recalculates only the last few months (see [scheduling](data-quality-04-implementation.md#scheduling)). Stored outlier and consistency flags for older periods can therefore disagree with the current data and thresholds. If figures for older periods matter, for example in an annual review, run the predictors again for those periods. When a run gives 0 or no value where a value was stored before, DHIS2 deletes the stored value, and analytics no longer counts it.
+* Storage: each configuration stores about 4 to 5 values per facility and period with data. The "reported in any" flag continues for 12 months after the last report of a facility.
+* Attribute option combinations: if the data set has an attribute combination (for example implementing partner), the predictors run for each attribute option combination, and the stored values keep it. The flags are therefore calculated for each option, and the outlier threshold of each option comes from the data of that option only. The total across options is the pooled share of facility-option-periods. Expected reports also count each organisation unit once for each attribute option assigned to it, so completeness stays consistent. DHIS2 counts expected reports for an option only at the organisation units that its category options are assigned to directly. If data are reported for an option at an organisation unit without expected reports for it, completeness can be above 100%.
+* Choose variables deliberately: even though the configuration burden is modest if using the configuration tool, each assessed variable still adds metadata and stored values to the system. Configure the metrics for core indicators, as discussed in the [implementation section](data-quality-04-implementation.md).
 
 > **Note**
 >
-> This note is about legacy predictor-based configurations. Earlier versions of this guide (and of the configuration tool) implemented these metrics with chains of up to 8 predictors and 8 intermediate data elements per variable. Existing configurations of this kind keep working on DHIS2 v41 and v42 and produce the same aggregated values, so there is no urgency to migrate. However, on DHIS2 v43, predictors configured with organisation units providing data set to "at selected level(s) only" (`SELECTED`) silently stop producing values ([DHIS2-21966](https://dhis2.atlassian.net/browse/DHIS2-21966)). The problem is still present in 2.43.2.1. This affects most predictors generated under the old guidance. A tell-tale sign is consistency and outlier values that stop appearing for new periods after an upgrade, while the outlier thresholds continue. (Configurations created with the old version of the tool already used `DESCENDANTS` for the threshold predictor, but not for the other predictors.) To check whether an instance is affected, compare the newest period with values from these predictors against the date of the upgrade: values written before the upgrade remain, but nothing new is added. The workaround is to change the affected predictors to include descendants (`DESCENDANTS`). The more durable fix is to remove the old configuration and re-create it with the Data Quality Configuration Tool.
+> This note is about configurations made with earlier guidance or earlier versions of the Data Quality Configuration Tool.
+>
+> *Configurations from before tool version 1.0.* Earlier versions of this guide (and of the configuration tool) implemented these metrics with chains of up to 8 predictors and 8 intermediate data elements per variable. The method in this guide is close to these configurations: the "outliers", "reported in all", "reported in any" and (for disaggregated totals) "any disaggregation" predictors match the `OUTLIERS`, `CONS_ALL`, `CONS_ANY` and `REPORTED` predictors. Old configurations often have two defects:
+>
+> * Predictors with organisation units providing data set to "at selected level(s) only" (`SELECTED`) stop producing values on DHIS2 v43 ([DHIS2-21966](https://dhis2.atlassian.net/browse/DHIS2-21966)). After an upgrade, the outlier thresholds continue, but consistency, the outlier counts and disaggregated completeness stop for new periods. Values written before the upgrade remain. Change the predictors to include descendants (`DESCENDANTS`).
+> * The outlier generator `if(#{DE} > #{THR}, #{DE}, 0)` has no `isNotNull(#{THR})` check. In a predictor, a missing threshold counts as 0, so every value in the first months of a facility, before it has a threshold, is stored as an outlier. Add the check as in the `OUTLIERS` generator.
+>
+> You can adopt the existing objects by hand, which keeps their stored history: correct the two defects, point the indicators at the predictors with the expressions in this guide, and then remove the intermediate objects that nothing uses any more. Stored outliers from before the change still follow the old threshold method, until you run the predictors again for those periods. The Data Quality Configuration Tool does not convert these configurations. For the steps, see the [user documentation of the Data Quality Configuration Tool](https://github.com/dhis2-utils/tool-dq-helper/blob/main/docs/user/tool-dq-helper.md).
+>
+> *Configurations made with tool versions 1.0 to 1.1.* These versions calculated the metrics at query time. In periods longer than the period type of the data set, most of the metrics showed wrong values (1.0) or no value (1.1). On the **Configuration** tab of the tool, **Update** converts them to the method in this guide. The indicators keep their names and UIDs. After the update, [calculate the flags for past periods](data-quality-04-implementation.md#calculate-values-for-past-periods). The monthly values also change a little:
+>
+> * Consistency counts facilities in their first year of reporting as not consistent. Before, they had no value.
+> * Values that are outliers (%) and excluding outliers (%) include the values of facilities that have no threshold yet. This makes the share of outliers a little lower where facilities are new.
+> * The indicators show 0% instead of no value where the denominator has a value and nothing is stored for the numerator.
 
 ## Completeness and timeliness
 
@@ -161,7 +199,7 @@ Often, one or more of these conditions are _not_ met, which means that it is nec
 * How to analyze the proportion of facilities that _consistently report_ data element values over a time period
 * How to analyze completeness of an individual data element
 
-Both are among the [configured data quality metrics](#configured-data-quality-metrics): they require one indicator per assessed data element, which you can generate with the Data Quality Configuration Tool or configure manually as described here. 
+Both are among the [configured data quality metrics](#configured-data-quality-metrics). You can generate the metadata with the Data Quality Configuration Tool or configure it manually as described here.
 
 #### Orgunits consistently reporting
 
@@ -171,69 +209,32 @@ This guide defines facilities consistently reporting as: 100 × (facilities repo
 
 In principle, you can do this check based on the overall data set reporting or on a data element within the data set. This guide shows the latter, because you can assess this at the data set level by looking at the annual data set reporting rate for individual facilities without any configuration.
 
-The metric is a single indicator. Using ANC 1 (first antenatal care visit), collected monthly, as an example:
+The metric uses two stored flags, `CONS_ALL` and `CONS_ANY`, and one indicator. Using ANC 1 (first antenatal care visit), collected monthly, as an example:
 
-* Name, short name, code and description according to local naming conventions, for example "ANC 1 - facilities consistently reporting last 12 months (%)"
+* Create the two output data elements and predictors, with the [common predictor settings](#configured-data-quality-metrics) and a sequential sample count of 12:
+
+  ```
+  CONS_ALL (reported in all of the last 12 months):  if(sum(if(isNotNull(#{DE}), 1, 0)) == 12, 1, 0)
+  CONS_ANY (reported in any of the last 12 months):  if(isNotNull(sum(#{DE})), 1, 0)
+  ```
+
+* Name, short name, code and description of the indicator according to local naming conventions, for example "ANC 1 - facilities consistently reporting last 12 months (%)"
 * The indicator should not be annualized, and the indicator type should be Percentage (factor = 100)
-* Numerator: facilities that reported in *all* of the previous 12 months (replace `DE_UID` with the data element UID):
+* Numerator and denominator:
 
 ```
-subExpression(
-    if( if(isNotNull(#{DE_UID}.periodOffset(-1)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-2)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-3)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-4)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-5)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-6)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-7)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-8)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-9)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-10)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-11)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-12)), 1, 0) == 12,
-    1, 0))
+Numerator:   firstNonNull(#{CONS_ALL}, 0)
+Denominator: #{CONS_ANY}
 ```
 
-* Denominator: facilities that reported in *any* of the previous 12 months, *and* that have a reporting history (at least one value in months -12 to -24). In the following expression, the first sum is the history condition (offsets -12 to -24), and the second is "reported in any of the last 12 months" (offsets -1 to -12):
+The predictors read the 12 months before the period they write to, for each facility. `CONS_ALL` stores 1 if the facility has a value in all 12 months, and `CONS_ANY` stores 1 if it has a value in at least one of them. A facility that has `CONS_ALL` also has `CONS_ANY`, so the numerator can never exceed the denominator. If `DE` has disaggregations, `#{DE}` in a predictor is the total of the facility across all disaggregations, so the same generators work for disaggregated and non-disaggregated data elements. For quarterly data, use `== 4` and a sequential sample count of 4.
 
-```
-subExpression(
-    if( if(isNotNull(#{DE_UID}.periodOffset(-12)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-13)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-14)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-15)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-16)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-17)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-18)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-19)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-20)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-21)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-22)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-23)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-24)), 1, 0) > 0
-     && if(isNotNull(#{DE_UID}.periodOffset(-1)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-2)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-3)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-4)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-5)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-6)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-7)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-8)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-9)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-10)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-11)), 1, 0)
-      + if(isNotNull(#{DE_UID}.periodOffset(-12)), 1, 0) > 0,
-    1, 0))
-* if([days] <= 31, 1, 0)
-```
-
-Each `if(isNotNull(#{DE_UID}.periodOffset(-n)), 1, 0)` term contributes 1 if the facility has a value *n* months before the reporting period. The two windows overlap at month -12: a facility that started reporting exactly 12 months ago and has reported every month since satisfies both the numerator and the history condition, so the numerator can never exceed the denominator. The subExpression is evaluated per facility, so the indicator counts facilities. A data element referenced inside a subExpression refers to the facility's total across all disaggregations, so the same expression works for disaggregated and non-disaggregated data elements alike. The last line is the *period guard*. A subExpression is evaluated for each period of the query, so in a quarterly or yearly layout the 12-month windows would become 12 quarters or 12 years, and the result would be wrong. `[days]` is the number of days in the query period, so the guard makes the denominator 0 in any period longer than a month, and DHIS2 shows no value instead of a wrong one. Keep `[days]` outside the subExpression: inside it, the condition is never true. For quarterly data, use `if([days] <= 92, 1, 0)`.
-
-How to interpret the values, following the blank-vs-zero rule:
+How to interpret the values:
 
 * A facility that reported in all of the last 12 months counts 100%; one that reported in only some of them counts 0% towards the aggregated percentage.
-* A facility with *no* reporting history 12-24 months back (for example, newly opened or newly reporting) is excluded entirely. It shows a blank rather than dragging down the aggregated consistency during its first year.
-* A facility with history but no reports at all in the last 12 months is also excluded (it is no longer an active reporter, which is better assessed with the completeness metrics).
+* A facility in its first year of reporting (for example, newly opened or newly reporting) counts as not consistent, because it has not reported in all of the last 12 months.
+* A facility with no reports at all in the last 12 months is not counted (it is no longer an active reporter, which is better assessed with the completeness metrics).
+* In a quarter or a year, the value is the share of facility-months that are consistent, among the facility-months with `CONS_ANY`.
 
 #### Calculating data element completeness
 
@@ -251,15 +252,17 @@ The numerator is the count of values reported for the data element (or a specifi
 
 In general, do _not_ store zero values for data elements unless there is a clear reason to do so. This has implications for data element completeness: where zeros are not stored, you cannot tell apart facilities that have 0 to report and facilities that have not reported. One option is to enable zero value storage for the specific data elements being assessed. This is difficult in practice, because data entry users must then know for which fields a 0 is expected. A more practical option is to focus data element completeness on data elements where all or almost all facilities are expected to have a value > 0 to report. Be explicit in the descriptions of the indicator and visualizations that 100% completeness is not necessarily expected.
 
-For data elements where zero values *are* stored (**Store zero data values** enabled) and the aggregation type is **Sum**, there is an additional factor that is often missed. Stored zeros do not reach the *analytics tables* unless the system setting **Include zero data values in analytics tables** (**System Settings** > **Analytics**) is also enabled. This setting is off by default, to limit analytics table size. Because the configured metrics are indicators that read analytics, the completeness numerator then counts *non-zero* values only. A facility that reports 0 then looks the same as a facility that did not report. Completeness can drop dramatically. The other metrics change without any visible sign: a facility that reports 0 in some months does not count as consistently reporting, and outlier metrics skip the months with 0. Their values still look plausible, which makes the problem hard to spot. (Data elements with an average aggregation type are not affected; their zeros are always included in analytics. Predictors are also not affected, because they read the stored data values directly.)
+For data elements where zero values *are* stored (**Store zero data values** enabled) and the aggregation type is **Sum**, there is an additional factor that is often missed. Stored zeros do not reach the *analytics tables* unless the system setting **Include zero data values in analytics tables** (**System Settings** > **Analytics**) is also enabled. This setting is off by default, to limit analytics table size. The configured indicators read analytics, so the expressions that count values (`.aggregationType(COUNT)`) then count *non-zero* values only. A facility that reports 0 then looks the same as a facility that did not report. Completeness can drop dramatically. The outlier metrics change without any visible sign: values that are outliers (%) skips the months with 0. Their values still look plausible, which makes the problem hard to spot. (Data elements with an average aggregation type are not affected; their zeros are always included in analytics. The predictors are also not affected, because they read the stored data values directly. The consistency metric therefore counts a facility that reports 0.)
+<!-- VERIFY: predictors counting stored zeros is dhis2-core behaviour, not tested with the stored-flag configuration. -->
 
 For such data elements, there are two options:
 
 1. Ensure zero values are included in analytics. Enable the **Include zero data values in analytics tables** system setting, in addition to **Store zero data values** on the data element. All the configured metrics then count zero-reporting facilities correctly, with no additional metadata. The setting is *global*: it applies to every data element that stores zeros, it increases the size of the analytics tables (assess the volume of stored zeros before enabling it on a large instance), it requires an analytics table rebuild to take effect, and it can change the value of any other indicator that distinguishes zero from blank. Because the cost for analytics generation, queries and storage size can increase dramatically if doing this for quite limited benefit, it is generally not recommended.
 
-2. Keep a predictor for the completeness numerator (the approach used before v41). Predictors read stored data values directly, so zeros are counted. Create an output data element and a predictor with the generator `if( isNotNull(#{DE_UID}), 1, 0)`, period type matching the data, the data collection level as organisation unit level (including descendants), and all sample counts set to 0. Use the output data element as the completeness numerator. This is local to the variable (two extra objects, and the predictor must be included in the scheduled predictor job). It still requires data entry staff to enter the zeros. However, the *consistency and outlier metrics* for the variable still see only the non-zero reporters. State this in their descriptions, or use option 1 instead.
+2. Use the stored `REPORTED` flag instead of `COUNT`, as for [any disaggregation](#configuring-the-numerator-values-received). Predictors read stored data values directly, so zeros are counted. Create the output data element and the predictor with the generator `if(isNotNull(#{DE}), 1, 0)` and the [common predictor settings](#configured-data-quality-metrics). Use `#{REPORTED}` as the completeness numerator and as the denominator of values that are outliers (%). This is local to the variable (two extra objects, in the flags predictor group). It still requires data entry staff to enter the zeros.
+   <!-- VERIFY: not tested with the stored-flag configuration. -->
 
-A quick way to check whether a variable is affected: compare the completeness numerator's value for a recent month against the number of facilities with a stored value for that month (for example from the old configuration's stored completeness count, or a count of data values through the API). Any material gap means stored zeros are being excluded.
+A quick way to check whether a variable is affected: compare the completeness numerator's value for a recent month against the number of facilities with a stored value for that month (for example from a stored `REPORTED` flag, or a count of data values through the API). Any material gap means stored zeros are being excluded.
 
 **Disaggregations**
 
@@ -271,18 +274,20 @@ For data elements with disaggregations, you must decide what "reported" means. F
 
 The same consideration applies when data sets are disaggregated with an [attribute option combination](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/understanding-the-data-model/additional-data-dimensions.html), though this is less common.
 
-The following table shows the numerator expressions for each approach. Where there is at most one value per facility and period (no disaggregation, or one category option combination), `.aggregationType(COUNT)` counts the values directly. This is correct in any period: in a quarter, it counts the facility-months with a value. The other approaches need a subExpression. A key property to be aware of: *a data element referenced inside a subExpression without a category option combination refers to the facility's total across all disaggregations*. As a result, a plain `isNotNull(#{DE})` test counts facilities reporting *any* disaggregation. Because a subExpression is evaluated per query period, multiply the denominator of these approaches by the period guard, `if([days] <= 31, 1, 0)`.
+The following table shows the numerator expressions for each approach. Where there is at most one value per facility and period (no disaggregation, or one category option combination), `.aggregationType(COUNT)` counts the values directly. This is correct in any period: in a quarter, it counts the facility-months with a value. The other approaches need a stored flag, because a facility has more than one value per period and `COUNT` would count each of them. In a predictor, a data element without a category option combination is the total of the facility across all disaggregations. As a result, the `REPORTED` generator `if(isNotNull(#{DE}), 1, 0)` stores 1 for each facility and period with a value in *any* disaggregation.
 
 | Approach | Numerator expression (example UIDs) |
 |---|---|
 | No disaggregation | `#{TWWbtMMWD51}.aggregationType(COUNT)` |
 | Disaggregated: one category option combo as proxy | `#{TWWbtMMWD51.JKuWbG5bWAu}.aggregationType(COUNT)` |
-| Disaggregated: any category option combo counts as reported | `subExpression( if( isNotNull(#{TWWbtMMWD51}), 1, 0))`, with the guard on the denominator |
-| Disaggregated: all category option combos must have a value | `subExpression( if( isNotNull(#{TWWbtMMWD51.JKuWbG5bWAu}) && isNotNull(#{TWWbtMMWD51.UIQxmxgioxH}), 1, 0))`, with the guard on the denominator |
+| Disaggregated: any category option combo counts as reported | `#{REPORTED}`, where the `REPORTED` predictor has the generator `if(isNotNull(#{TWWbtMMWD51}), 1, 0)` |
+| Disaggregated: all category option combos must have a value | The output data element of a predictor with a generator such as `if(isNotNull(#{TWWbtMMWD51.JKuWbG5bWAu}) && isNotNull(#{TWWbtMMWD51.UIQxmxgioxH}), 1, 0)` |
 
-For a data set with an attribute combination, expected reports count each organisation unit once for each attribute option assigned to it. The `.aggregationType(COUNT)` numerators count values in the same way, so they match. The subExpression numerators count each organisation unit once, and give too low a value for organisation units with more than one attribute option.
+For a data set with an attribute combination, expected reports count each organisation unit once for each attribute option assigned to it. The `.aggregationType(COUNT)` numerators count values in the same way, and the predictors store one flag for each attribute option combination, so all the numerators match the denominator.
 
-The Data Quality Configuration Tool supports the first three approaches. It does not support "all category option combos must have a value". That approach is seldom right: when zeros are not stored, one empty disaggregation (for example no cases in one age group in a month) makes the whole report count as missing. The expression also has to list every category option combination, so it must be changed when the category combination changes. Configure it manually if you need it.
+The proxy approach is useful when one disaggregation shows that the form was really filled in, for example a cell that must always have a value. The Data Quality Configuration Tool has a separate option for it ("one disaggregation as proxy"): completeness counts the proxy category option combination, while the outlier and consistency metrics assess the total of the data element. The values that are outliers (%) denominator is then `#{REPORTED}`, the facility-periods where the total was reported. The `COUNT` of the proxy cell would leave out facility-periods where only other cells have a value.
+
+The Data Quality Configuration Tool supports the first three approaches. It does not support "all category option combos must have a value". That approach is seldom right: when zeros are not stored, one empty disaggregation (for example no cases in one age group in a month) makes the whole report count as missing. The generator also has to list every category option combination, so it must be changed when the category combination changes. If you need it, configure the predictor manually like `REPORTED`, with the [common predictor settings](#configured-data-quality-metrics), and use its output data element as the numerator.
 
 #### Configuring the denominator: expected values
 
@@ -297,24 +302,10 @@ The main limitation is that it assumes the data set assignment is correct and ke
 Two alternatives are possible when you configure the indicator manually:
 
 * *Actual reports* (`R{tQc4Gv2Jwco.ACTUAL_REPORTS}`) instead of expected reports. This assesses the completeness of the data element *among the organisation units that indicated that they reported*, that is, how often a particular data element is filled in within the forms that are actually submitted. The same caution about multiple data sets applies.
-* *Organisation units that reported the data element in any of the last 12 months.* This can be a good estimate of expected reports where data set assignment is not accurate: if a facility has reported on a data element previously, it typically provides the service and can be expected to report routinely. Facilities that are _supposed_ to report but have not done so in the last year are not included, so analyze the results together with data set completeness. The expression uses the same terms as [orgunits consistently reporting](#orgunits-consistently-reporting), including the period guard:
+* *Organisation units that reported the data element in any of the last 12 months.* This can be a good estimate of expected reports where data set assignment is not accurate: if a facility has reported on a data element previously, it typically provides the service and can be expected to report routinely. Facilities that are _supposed_ to report but have not done so in the last year are not included, so analyze the results together with data set completeness. Use the stored `CONS_ANY` flag of [orgunits consistently reporting](#orgunits-consistently-reporting) as the denominator:
 
   ```
-  subExpression(
-      if( if(isNotNull(#{DE_UID}.periodOffset(-1)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-2)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-3)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-4)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-5)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-6)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-7)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-8)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-9)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-10)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-11)), 1, 0)
-        + if(isNotNull(#{DE_UID}.periodOffset(-12)), 1, 0) > 0,
-      1, 0))
-  * if([days] <= 31, 1, 0)
+  #{CONS_ANY}
   ```
 
 #### Ad-hoc analysis of completeness for multiple data elements
@@ -443,11 +434,11 @@ The configured outlier metrics flag values *above* the threshold (the typical da
 
 #### Configured outlier metrics
 
-The configured outlier metrics are based on a stored, per-facility *outlier threshold*: a data element computed monthly by a predictor from the facility's previous reported data (in this guide, we use data from the previous 12 months). Values above the threshold are considered outliers. Three indicators then compare reported values against the threshold at analytics query time:
+The configured outlier metrics are based on a stored, per-facility *outlier threshold*: a data element computed monthly by a predictor from the facility's previous reported data (in this guide, data from the previous 12 months). Values above the threshold are considered outliers. A second predictor compares each reported value with the threshold of the same facility and month, and stores the value if it is an outlier (`OUTLIERS`). Three indicators then use the stored outlier values:
 
-*Values that are outliers (%)*: of the values that can be assessed, how many are outliers. A metric of data quality that can be used for geographical comparisons or trends over time.
+*Values that are outliers (%)*: of the values reported, how many are outliers. A metric of data quality that can be used for geographical comparisons or trends over time.
 
-*Excluding outliers (%)*: the sum of non-outlier values as a percentage of all assessable values. A metric of the *significance* of the outliers: how much of the total reported value comes from suspect values. A value of 100% means outliers have no impact on the total.
+*Excluding outliers (%)*: the sum of non-outlier values as a percentage of the sum of all reported values. A metric of the *significance* of the outliers: how much of the total reported value comes from suspect values. A value of 100% means outliers have no impact on the total.
 
 *Outlier values*: the reported value itself when it is above the threshold, and blank otherwise. In a pivot table by facility and month, it lists only the outlying values. Aggregated, it gives the sum of the outlying values.
 
@@ -485,59 +476,69 @@ The predictor writes to this data element:
 
 1. Set the *output data element* to the threshold data element.
 2. Set *period type* to match the data collection frequency (Monthly).
-3. Set *organisation unit levels* to the level at which data is collected (typically Facility), and *organisation units providing data* to include the level's descendants (`DESCENDANTS`). At the data collection level this is equivalent to "at selected level(s) only", but unlike that option it also works on DHIS2 v43 (see the legacy note in the [overview](#configured-data-quality-metrics)).
+3. Set *organisation unit levels* to the level at which data is collected (typically Facility), and *organisation units providing data* to include the level's descendants (`DESCENDANTS`). At the data collection level this is equivalent to "at selected level(s) only", but unlike that option it also works on DHIS2 v43 (see the [common predictor settings](#configured-data-quality-metrics)).
 4. Set the *generator* according to the chosen method:
 
    For modified Z-score (k = 3.5), use the missing value strategy **Skip if any value is missing**. This strategy is required for a correct MAD calculation when months are missing. With this strategy, months without data are excluded from the median/MAD calculation, so facilities with reporting gaps still get a threshold based on the months they did report:
 
    ```
-   if(count(#{DE_UID}) >= 6,
-      median(#{DE_UID}) + 3.5 * (median(greatest(#{DE_UID} - median(#{DE_UID}), median(#{DE_UID}) - #{DE_UID})) / 0.6745),
+   if(count(#{DE}) >= 6,
+      median(#{DE}) + 3.5 * (median(greatest(#{DE} - median(#{DE}), median(#{DE}) - #{DE})) / 0.6745),
       0)
    ```
 
    For mean + SD (k = 3.0), use the missing value strategy **Skip if all values are missing**:
 
    ```
-   if(count(#{DE_UID}) >= 6, avg(#{DE_UID}) + (3.0 * stddevPop(#{DE_UID})), 0)
+   if(count(#{DE}) >= 6, avg(#{DE}) + (3.0 * stddevPop(#{DE})), 0)
    ```
 
-   The `if(count(#{DE_UID}) >= 6, ..., 0)` wrapper writes a threshold only when at least 6 of the previous 12 months have a value. A threshold from fewer months rests on a handful of reports and flags many normal values: in one test, 22 % of the values were flagged with fewer than 6 months of history, against 4 % with 6 or more. The 0 is not stored, because the threshold data element does not store zero values, so the facility shows no outlier value until it has enough history.
+   The `if(count(#{DE}) >= 6, ..., 0)` wrapper writes a threshold only when at least 6 of the previous 12 months have a value. A threshold from fewer months rests on a handful of reports and flags many normal values: in one test, 22 % of the values were flagged with fewer than 6 months of history, against 4 % with 6 or more. The 0 is not stored, because the threshold data element does not store zero values. Until the facility has enough history, none of its values is an outlier.
 
 5. Set the *sequential sample count* to 12 (the previous 12 months are used to calculate the threshold), and annual sample count and sequential skip count to 0.
 
-The predictor must be [scheduled](data-quality-04-implementation.md) to run, typically nightly, before the analytics job. Threshold values appear in analytics after the first predictor run followed by an analytics run.
+The predictor must be [scheduled](data-quality-04-implementation.md#scheduling) to run, typically nightly, before the outlier predictor and the analytics job. Threshold values appear in analytics after the first predictor run followed by an analytics run.
+
+##### Configuring the outlier predictor
+
+One more data element and predictor store the outlier values (`OUTLIERS`). Use the [common predictor settings](#configured-data-quality-metrics), with a sequential sample count of 0 (the current month only), and this generator:
+
+```
+if(isNotNull(#{THR}) && #{DE} > #{THR}, #{DE}, 0)
+```
+
+The predictor stores the reported value if it is above the threshold of the same facility and month. Otherwise the result is 0, which is not stored. The `isNotNull(#{THR})` check is required. In a predictor, a missing threshold counts as 0, so without the check every value in the first months of a facility, before it has a threshold, is stored as an outlier.
 
 ##### Configuring the outlier indicators
 
-The two percentage indicators have indicator type Percentage (factor 100). The *Outlier values* indicator needs an indicator type with factor 1 (for example "Number"). None of the indicators should be annualized. With `#{DE}` as the assessed data element and `#{THR}` as the threshold data element:
+The two percentage indicators have indicator type Percentage (factor 100). The *Outlier values* indicator needs an indicator type with factor 1 (for example "Number"). None of the indicators should be annualized. The expressions use the placeholders `DE`, `THR` and `OUTLIERS` [defined in the overview](#configured-data-quality-metrics):
 
 **Values that are outliers (%)**
 
 ```
-Numerator:   subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} > #{THR}, 1, 0), 0))
-Denominator: subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), 1, 0)) * if([days] <= 31, 1, 0)
+Numerator:   firstNonNull(#{OUTLIERS}.aggregationType(COUNT), 0)
+Denominator: #{DE}.aggregationType(COUNT)
 ```
+
+If `DE` is one disaggregation, use `#{DE.COC}.aggregationType(COUNT)` as the denominator. If the outlier metrics assess the total of a disaggregated data element (the "any disaggregation" and "proxy" options), use `#{REPORTED}` as the denominator. `COUNT` of a disaggregated total counts each disaggregation with a value, not each facility-month.
 
 **Excluding outliers (%)**
 
 ```
-Numerator:   subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} <= #{THR}, #{DE}, 0), 0))
-Denominator: subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), #{DE}, 0)) * if([days] <= 31, 1, 0)
+Numerator:   #{DE} - firstNonNull(#{OUTLIERS}, 0)
+Denominator: #{DE}
 ```
 
 **Outlier values**
 
 ```
-Numerator:   subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} > #{THR}, #{DE}, 0), 0))
-Denominator: subExpression(if(isNotNull(#{DE}) && isNotNull(#{THR}), if(#{DE} > #{THR}, 1, 0), 0)).aggregationType(MAX) * if([days] <= 31, 1, 0)
+Numerator:   #{OUTLIERS}
+Denominator: 1
 ```
 
-The denominator is 1 for an outlier and 0 otherwise, so every facility-month that is not an outlier shows no value (a zero denominator gives no value). The `.aggregationType(MAX)` keeps the denominator at 1 when values are aggregated over facilities or months. Without it, the denominator becomes the number of outliers, and districts show the *average* outlying value instead of the sum.
+The numerator counts or sums the stored outlier values, and the denominator counts or sums the reported values. A facility-month with a value but no threshold (the first months of a facility) counts as reported, but cannot be an outlier. A facility that did not report is not in the denominator. *Outlier values* is blank where nothing is stored, so in a pivot table by facility and month it lists only the outlying values. In a district or a year, it shows the sum of the outlier values.
 
-The `isNotNull(...) && isNotNull(...)` guards implement the blank-vs-zero rule: a facility-month is *assessable* only if the facility both reported a value and has a threshold (that is, has reporting history). A facility's very first months of reporting, before any threshold exists, are blank rather than being flagged 100% outlier. Facilities that did not report at all are not counted as "non-outliers" in the denominator. These guards are required: inside a subExpression, DHIS2 otherwise substitutes 0 for missing values in comparisons, which would silently produce misleading results. (A facility showing 100% outliers in its very first month of reporting is the tell-tale sign of missing guards: the absent threshold is compared as 0, so any value is "above" it.) The `if([days] <= 31, 1, 0)` factor is the period guard described under [orgunits consistently reporting](#orgunits-consistently-reporting): in periods longer than a month the indicators show no value instead of a wrong one.
-
-As with the other configured metrics, the Data Quality Configuration Tool generates the threshold data element, predictor, and all three indicators (for the data element total or one specific disaggregation), and lets you edit the threshold factor *k* later.
+As with the other configured metrics, the Data Quality Configuration Tool generates the threshold and outlier data elements and predictors, and all three indicators (for the data element total or one specific disaggregation), and lets you edit the threshold factor *k* later.
 
 #### DHIS2 outlier analysis
 
