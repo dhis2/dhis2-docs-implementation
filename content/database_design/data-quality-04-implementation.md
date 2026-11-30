@@ -243,11 +243,15 @@ For the data quality functionality described here to work as intended, certain u
 
 The [configured data quality metrics](data-quality-03-analysis.md#configured-data-quality-metrics) use predictors that store an outlier threshold and per-facility flags (outliers, consistency, and "reported"). The outlier predictor reads the threshold of the same period, so the thresholds must be calculated first. Three scheduled jobs are therefore involved:
 
+> **Warning**
+>
+> On DHIS2 v43, a predictor job or a predictor group run with several predictors stops after the first predictor that writes values, and the job still ends as completed ([Jira issue to be added]). On v43, run the predictors one at a time: create one job for each predictor, and put the jobs in a scheduler queue. Check the progress of each job for errors. DHIS2 v41 and v42 are not affected.
+
 1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days, so that each run recalculates the thresholds of the last 12 months.
 2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start to -92 days (3 months) for monthly data sets. For quarterly data sets, the window must include the last complete quarter: use -183 days.
 3. The *analytics tables update* job, which must run *after* both predictor jobs, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
 
-You can change these windows to match how late data arrive in your country. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)).
+You can change these windows to match how late data arrive in your country. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)). As an estimate, the nightly predictor run for about 20 configurations at 13,000 facilities takes roughly 30 to 40 minutes.
 
 You schedule predictors in the [Scheduler app](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/maintaining-the-system/scheduling.html#scheduling). To make sure that each job starts only after the previous job is finished, put the jobs in a *job queue*. A job queue runs its jobs in a fixed order: it starts the first job at the scheduled time, and starts each of the next jobs when the previous one is finished. A typical queue runs at night and contains the threshold job first, the flags job second and the analytics table job last, so that the thresholds and flags for the new month are in place in analytics the next morning. To create a queue, click **New queue** in the Scheduler app, and add the jobs to **Jobs in this queue** in the order they must run.
 
@@ -270,6 +274,8 @@ A new configuration has no stored flags for past periods. This is also true for 
 > **Warning**
 >
 > A long one-off predictor run can overload a national server. Do not run several years in one run.
+>
+> On DHIS2 v43, a predictor group run with several predictors stops after the first predictor that writes values, and still reports success ([Jira issue to be added]). On v43, run each predictor of the group on its own, for example with `POST /api/predictors/{id}/run?startDate=...&endDate=...`, or with one job for each predictor. DHIS2 v41 and v42 are not affected.
 
 1. Run the threshold predictor group for one year, at a time when few users work on the server (for example at night or at the weekend).
 2. Check the number of predictions that the run reports. If it is 0 or much lower than expected, find the cause before you continue.
