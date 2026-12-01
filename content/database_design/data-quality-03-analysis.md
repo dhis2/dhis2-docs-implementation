@@ -46,7 +46,7 @@ Each object except `DE` is a data element with a predictor that writes to it. In
 All the predictors use these settings:
 
 * *Period type*: the period type of the data set (Monthly or Quarterly).
-* *Organisation unit levels*: the level at which data is collected (typically Facility). *Organisation units providing data*: include the level's descendants (`DESCENDANTS`). At the data collection level, this gives the same result as "at selected level(s) only" (`SELECTED`), but `SELECTED` writes no values in DHIS2 2.43.0 to 2.43.2.1 ([DHIS2-21966](https://dhis2.atlassian.net/browse/DHIS2-21966)). The fix is expected in the next v43 patch release.
+* *Organisation unit levels*: the level at which data is collected (typically Facility). *Organisation units providing data*: include the level's descendants (`DESCENDANTS`). At the data collection level, this gives the same result as "at selected level(s) only" (`SELECTED`), but `SELECTED` writes no values in DHIS2 2.43.0 to 2.43.2.1 ([DHIS2-21966](https://dhis2.atlassian.net/browse/DHIS2-21966)).
 * *Annual sample count* and *sequential skip count*: 0. The *sequential sample count* is 12 for the threshold and the two consistency predictors (previous 12 months), and 0 for the outlier and "reported" predictors (the current month only).
 * *Missing value strategy*: **Skip if all values are missing**. The modified Z-score threshold is the exception (see [configuring the threshold predictor](#configuring-the-threshold-predictor)).
 * *Output category option combination*: default.
