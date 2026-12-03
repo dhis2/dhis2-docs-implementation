@@ -30,162 +30,27 @@ Instead of entering temperature data, for example twice a day, it can also be up
 This application is configured as a "Tracker program" which uses only simple, native DHIS2 functionality. The number, description and contents of each of the stages can be very easily customized to national needs without any programming knowledge.
 
 ### Metadata overview
->**1 ORGANISATION UNIT**  
->>1.1 Organisation unit  
+>**1 Data elements - "Tracker"**  
+>>1.1 Data elements
 > 
->**2 PROGRAM**  
->>2.1 Program  
->>2.2 Tracked entity attribute  
->>2.3 Tracked entity type  
->>2.4 Program rule  
->>2.5 Program rule variable  
+>**2 Indicators and Predictors**  
+>>2.1 Program indicators
+>
+>**3 Organisation units**  
+>>3.1 Organisation units
 > 
->**3 OTHER**  
->>7.1 Option set  
+>**4 Programs**  
+>>4.1 Programs  
+>>4.2 Tracked entity type  
+>>4.3 Tracked entity attribute  
+>>4.4 Program rules  
+>>4.5 Program rule variables  
+> 
+>**5 Option sets**  
+>>5.1 Option sets  
 
-### 1 CATEGORY
-This metadata is needed (only) for configuring an "aggregate" default Data entry form for "hosting" the daily and monthly aggregated Tracker data and making it available for various analytics visualizations and dashboards.
-
-#### 1.1 Category option
->**1 CCE Inspection / count**  
->>**Name \(*)**: "CCE inspection / count"  
->>**Short name \(*)**: "CCE inspection / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**2 CCE Status functional / count**  
->>**Name \(*)**: "CCE Status functional / count"  
->>**Short name \(*)**: "CCE Status functional / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**3 CCE Status non-functional / count**  
->>**Name \(*)**: "CCE Status non-functional / count"  
->>**Short name \(*)**: "CCE Status non-functional / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**4 Corrective maintenance / count**  
->>**Name \(*)**: "Corrective maintenance / count"  
->>**Short name \(*)**: "Corrective maintenance / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**5 Repair request / count**  
->>**Name \(*)**: "Repair request / count"  
->>**Short name \(*)**: "Repair request / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**6 Temperature / average**  
->>**Name \(*)**: "Temperature / average"  
->>**Short name \(*)**: "Temperature / average - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**7 Temperature / count**  
->>**Name \(*)**: "Temperature / count"  
->>**Short name \(*)**: "Temperature / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**8 Temperature / maximum**  
->>**Name \(*)**: "Temperature / maximum"  
->>**Short name \(*)**: "Temperature / maximum - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**9 Temperature / minimum**  
->>**Name \(*)**: "Temperature / minimum"  
->>**Short name \(*)**: "Temperature / minimum - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**10 Temperature alarm / count**  
->>**Name \(*)**: "Temperature alarm / count"  
->>**Short name \(*)**: "Temperature alarm / count - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**11 Temperature count - 0-2° C**  
->>**Name \(*)**: "Temperature count - 0-2° C"  
->>**Short name \(*)**: "Temperature count - 0-2° C - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**12 Temperature count - 2-8° C**  
->>**Name \(*)**: "Temperature count - 2-8° C"  
->>**Short name \(*)**: "Temperature count - 2-8° C - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**13 Temperature count - above 8° C**  
->>**Name \(*)**: "Temperature count - above 8° C"  
->>**Short name \(*)**: "Temperature count - above 8° C"  
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**14 Temperature count - below 0° C**  
->>**Name \(*)**: "Temperature count - below 0° C"  
->>**Short name \(*)**: "Temperature count - below 0° C - CCE"  
->>**Organisation units selected**: (select as for the Tracker Program) 
-
-#### 1.2 Category
->**Name \(*)**: **Cold chain appliance report**  
->**Short name \(*)**: "Cold chain appliance report - CCE"  
->**Data dimension type \(*)**: "Disaggregation"  
->**Category options**: *note the order of "Category options"*  
->>"Temperature / count"  
->>"Temperature / minimum"  
->>"Temperature / average"  
->>"Temperature / maximum"  
->>"Temperature count - below 0° C"  
->>"Temperature count - 0-2° C"  
->>"Temperature count - 2-8° C"  
->>"Temperature count - above 8° C"  
->>"Temperature alarm / count"  
->>"CCE Inspection / count"  
->>"CCE Status functional / count"  
->>"CCE Status non-functional / count"  
->>"Repair request / count"  
->>"Corrective maintenance / count"  
-
-#### 1.3 Category combination
->**Name \(*)**: **Cold chain appliance report**  
->**Data dimension type \(*)**: "Disaggregation"  
->**Skip category total in reports**: taga  
->**Categories**: "Cold chain appliance report"  
-
-### 2 DATA ELEMENT
-#### 2.1 Data element - "Aggregate"
->**1 Refrigerator 1 - DLY**  
->>**Name \(*)**: "Refrigerator 1 - DLY"  
->>**Short name \(*)**: "Refrigerator 1 - DLY - CCE"  
->>**Domain Type \(*)**: "Aggregate"  
->>**Value type \(*)**: "Number"  
->>**Aggregation type (*)**: "Sum"  
->>**Store zero data values**: tag  
->>**Category combination \(*)**: "Cold chain appliance report"  
->>**Aggregation levels**: "Facility"  
->
->**2 Refrigerator 1 - MTH**  
->>**Name \(*)**: "Refrigerator 1 - MTH"  
->>**Short name \(*)**: "Refrigerator 1 - MTH - CCE"  
->>**Domain Type \(*)**: "Aggregate"  
->>**Value type \(*)**: "Number"  
->>**Aggregation type (*)**: "Sum"  
->>**Store zero data values**: tag  
->>**Category combination \(*)**: "Cold chain appliance report"  
->>**Aggregation levels**: "Facility"  
->
->**3 Refrigerator 2 - DLY**  
->>**Name \(*)**: "Refrigerator 2 - DLY"  
->>**Short name \(*)**: "Refrigerator 2 - DLY - CCE"  
->>**Domain Type \(*)**: "Aggregate"  
->>**Value type \(*)**: "Number"  
->>**Aggregation type (*)**: "Sum"  
->>**Store zero data values**: tag  
->>**Category combination \(*)**: "Cold chain appliance report"  
->>**Aggregation levels**: "Facility"  
->
->**4 Refrigerator 1 - MTH**  
->>**Name \(*)**: "Refrigerator 2 - MTH"  
->>**Short name \(*)**: "Refrigerator 2 - MTH - CCE"  
->>**Domain Type \(*)**: "Aggregate"  
->>**Value type \(*)**: "Number"  
->>**Aggregation type (*)**: "Sum"  
->>**Store zero data values**: tag  
->>**Category combination \(*)**: "Cold chain appliance report"  
->>**Aggregation levels**: "Facility"  
-
-#### 2.2 Data element - "Tracker"
+### 1 Data elements
+#### 1.1 Data elements - "Tracker"
 >**Name**
 >>"Alarm cause" / "Long text"  
 >>"Alarm corrective action" / "Long text"  
@@ -231,40 +96,8 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >**Value type \(*)**: see above  
 >**Aggregation type (*)**: "None"
 
-### 3 DATA SET
-*Note that, apart from the "Period type" the two "Daily" and "Monthly" Data sets are identical*
-
-#### 3.1 Data set
->**1 Cold chain appliance report - Daily**  
->>**Name \(*)**: "Cold chain appliance report - Daily"  
->>**Short name \(*)**: "Cold chain appliance report - Daily - CCE"  
->>**Expiry days**: "1"  
->>**Open future periods for data entry**: "1"  
->>**Days after period to qualify for timely submission**: "1"  
->>**Period type**: "Daily"  
->>**Category combination**: "None"  
->>**Data elements**
->>>"Refrigerator 1 - DLY"  
->>>"Refrigerator 2 - DLY"  
->>
->>**Organisation units selected**: (select as for the Tracker Program) 
->
->**2 Cold chain appliance report - Monthly**  
->>**Name \(*)**: "Cold chain appliance report - Monthly"  
->>**Short name \(*)**: "Cold chain appliance report - Daily - Monthly"  
->>**Expiry days**: "1"  
->>**Open future periods for data entry**: "1"  
->>**Days after period to qualify for timely submission**: "1"  
->>**Period type**: "Monthly"  
->>**Category combination**: "None"  
->>**Data elements**
->>>"Refrigerator 1 - MTH"  
->>>"Refrigerator 2 - MTH"  
->>
->>**Organisation units selected**: (select as for the Tracker Program) 
-
-### 4 INDICATOR
-#### 4.1 Program indicator
+### 2 Indicators and Predictors
+#### 1.1 Program indicator
 *Note that the Program Indicators are only given for "Refrigerator 1" but are entirely analogous for "Refrigerator 2" etc. except for the "Refrigerator number" in the "Edit filter".*  
 *Note that the various IDs will differ in every DHIS2 instance and the entities are given separately where that is necessary for the configuration.*
 
@@ -783,16 +616,14 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'dbNugAFrdEc'"  
 >>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'dbNugAFrdEc'*
 
-### 5 ORGANISATION UNIT
-#### 5.1 Organisation unit
-
->In addition to the national health facility register and structure, create a OU for the PQS catalogue repository:  
+### 3 Organisation units
+#### 3.1 Organisation units
+>In addition to the national health facility register and structure, one OU is configured for the PQS catalogue repository:  
 >**Name (*)**: "World Health Organization PQS catalogue"  
 >**Short name (*)**: "WHO PQS catalogue"
 
-
-### 6 PROGRAM
-#### 6.1 Program
+### 4 Programs
+#### 4.1 Program
 >**1 Program details**
 >>**Name (*)**: "Cold chain appliance lifecycle management"  
 >>**Short name (*)**: " Cold chain appliance lifecycle management"  
@@ -931,45 +762,7 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >**6 Notifications**
 >(not applicable)
 
-#### 6.2 Tracked entity attribute
->**Name (*)**:
->>"Appliance image" / "Image"  
->>"Company" / "Text"  
->>"Energy source" / "Text"  
->>"Freezer gross volume (litres)" / "Number"  
->>"GS1 GIAI" / "Text"  
->>"GTIN" / "Text"  
->>"Manufactured in" / "Text"  
->>"Manufacturer's reference" / "Text"  
->>"Place of installation" / "Text"  
->>"PQS code" / "Text"  
->>"PQS code category" / "Text"  
->>"Product number" / "Text"  
->>"Production date" / "Date"  
->>"Product number" / "Text"  
->>"Serial number" / "Text"  
->>"Type of appliance" / "Text"  
->>"Unique identifier" / "Text"  
->>"Vaccine gross volume (litres)" / "Number"  
->>"Vaccine storage capacity (litres)" / "Number" 
-> 
->**Name (*)**: (see above)  
->**Short name (*)**: same as "Name \(*)"  
->**Value type**: "Text"  
->**Aggregation type**: "None"  
->**Inherit**: check (appears as a blue tag with a white tick)
-
-#### 6.3 Relationship type
->**Name (*)**: "World Health Organization PQS catalogue"  
->**Relationship name seen from initiating entity (*)**: "World Health Organization PQS catalogue"  
->**From constraint (*)**: "Tracked entity instance"  
->**Tracked entity type (*)**: "Cold chain appliance"  
->**Program**: "Cold chain appliance lifecycle management"  
->**To constraint (*)**: "Tracked entity instance"  
->**Tracked entity type (*)**: "Cold chain appliance"  
->**Program**: "Cold chain appliance lifecycle management"  
-
-#### 6.4 Tracked entity type
+#### 4.2 Tracked entity type
 >**Color**: leave empty  
 >**Icon**: leave empty  
 >**Description**: leave empty  
@@ -1001,7 +794,35 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >**Searchable**: tag except for "Appliance image", "Manufactured in" and 
 "Production date"
 
-#### 6.5 Program rule
+#### 4.3 Tracked entity attribute
+>**Name (*)**:
+>>"Appliance image" / "Image"  
+>>"Company" / "Text"  
+>>"Energy source" / "Text"  
+>>"Freezer gross volume (litres)" / "Number"  
+>>"GS1 GIAI" / "Text"  
+>>"GTIN" / "Text"  
+>>"Manufactured in" / "Text"  
+>>"Manufacturer's reference" / "Text"  
+>>"Place of installation" / "Text"  
+>>"PQS code" / "Text"  
+>>"PQS code category" / "Text"  
+>>"Product number" / "Text"  
+>>"Production date" / "Date"  
+>>"Product number" / "Text"  
+>>"Serial number" / "Text"  
+>>"Type of appliance" / "Text"  
+>>"Unique identifier" / "Text"  
+>>"Vaccine gross volume (litres)" / "Number"  
+>>"Vaccine storage capacity (litres)" / "Number" 
+> 
+>**Name (*)**: (see above)  
+>**Short name (*)**: same as "Name \(*)"  
+>**Value type**: "Text"  
+>**Aggregation type**: "None"  
+>**Inherit**: check (appears as a blue tag with a white tick)
+
+#### 4.4 Program rules
 >**1 Enter program rule details**  
 >>**Program (*)**: "Cold chain appliance lifecycle management"  
 >>**Name (*)**: "GS1 GIAI specifications"  
@@ -1027,13 +848,47 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >>>>**Tracked entity attribute to assign to**: "Serial number"  
 >>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'serial number', A{GS1 GIAI})"
 
-#### 6.6 Program rule variable
+#### 4.5 Program rule variables
 >**Name \(*)**: "GS1 GIAI"  
 >**Source type (*)**: "Tracked entity attribute"  
 >**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
 
-### 7 OTHER
-#### 7.1 Legend
+### 5 Option sets
+#### 5.1 Option sets
+>**1 Alarm type**  
+>>**Basic Information**  
+>>>**Name**: "Alarm type"  
+>>>**Value type \(*)**: "Text" 
+>> 
+>>**OPTIONS**  
+>>>**1 Audible alarm**
+>>>>**Name \(*)**: "Audible alarm"  
+>>>>**Code \(*)**: "Audible alarm"  
+>>>
+>>>**2 Visual alarm**
+>>>>**Name \(*)**: "Visual alarm"  
+>>>>**Code \(*)**: "Visual alarm"  
+>>>
+>>>**3 Mobile app notification**
+>>>>**Name \(*)**: "Mobile app notification"  
+>>>>**Code \(*)**: "Mobile app notification"  
+>
+>**2 Appliance functional / non-functional**  
+>>**Basic Information**  
+>>>**Name**: "Appliance functional / non-functional"  
+>>>**Value type \(*)**: "Text" 
+>> 
+>>**OPTIONS**  
+>>>**1 Functional**
+>>>>**Name \(*)**: "Functional"  
+>>>>**Code \(*)**: "Functional"  
+>>>
+>>>**2 Non-functional**
+>>>>**Name \(*)**: "Non-functional"  
+>>>>**Code \(*)**: "Non-functional"  
+
+### 6 Other
+#### 6.1 Legends
 >**1 Alarm count**
 >**Name \(*)**: "Alarm count"  
 >>**1 No alarms**  
@@ -1100,303 +955,11 @@ This metadata is needed (only) for configuring an "aggregate" default Data entry
 >>>**End value**: "2"  
 >>>**Color code**: "#00FF37" (greeen)  
 
-#### 7.2 Option set
->**1 Alarm type**  
->>**PRIMARY DETAILS**  
->>>**Name**: "Alarm type"  
->>>**Value type \(*)**: "Text" 
->> 
->>**OPTIONS**  
->>>**1 Audible alarm**
->>>>**Name \(*)**: "Audible alarm"  
->>>>**Code \(*)**: "Audible alarm"  
->>>
->>>**2 Visual alarm**
->>>>**Name \(*)**: "Visual alarm"  
->>>>**Code \(*)**: "Visual alarm"  
->>>
->>>**3 Mobile app notification**
->>>>**Name \(*)**: "Mobile app notification"  
->>>>**Code \(*)**: "Mobile app notification"  
->
->**2 Appliance functional / non-functional**  
->>**PRIMARY DETAILS**  
->>>**Name**: "Appliance functional / non-functional"  
->>>**Value type \(*)**: "Text" 
->> 
->>**OPTIONS**  
->>>**1 Functional**
->>>>**Name \(*)**: "Functional"  
->>>>**Code \(*)**: "Functional"  
->>>
->>>**2 Non-functional**
->>>>**Name \(*)**: "Non-functional"  
->>>>**Code \(*)**: "Non-functional"  
+## WHO PQS catalogue Plugin
+Xx
 
-#### 7.3 Predictor
-*Note that the Predictors are only given for "Refrigerator 1" but are entirely analogous for "Refrigerator 2" etc. except for selecting the corresponding Program Indicator with "Refrigerator 2" in the "Generator"*.  
-*Note that the Predictors are only given for the "Daily" "Period type" denoted by "DLY" (and for "Refrigerator 1") but are entirely analogous for "Monthly" "Period type" denoted by "MTH" except for selecting the corresponding "Output data element" of "Refrigerator 1 - MTH" and selecting "Monthly" as "Period type"*  
->**1 T2A - Refrigerator 1 - CCE status functional / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - CCE status functional / count  - DLY"  
->>**Short name \(*)**: "T2A - Ref 1 - CCE status functional / count  - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "CCE Status functional / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Ref 1 - CCE status functional / count  - DLY"  
->>>**Expression**: "I{otg8rNpyfYz}"  
-*CCE appliance status - Functional count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**2 T2A - Refrigerator 1 - CCE status non-functional / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - CCE status non-functional / count  - DLY"  
->>**Short name \(*)**: "T2A - Ref 1 - CCE status non-funct / count  - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "CCE Status non-functional / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Ref 1 - CCE status non-funct / count  - DLY"  
->>>**Expression**: "I{abLaHl56JjE}"  
-*CCE appliance status - Non-functional count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**3 T2A - Refrigerator 1 - Cold chain appliance alarm event / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance alarm event / count - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Alarm count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature alarm / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Alarm count - DLY"  
->>>**Expression**: "I{PBUg2Gas2jj}"  
-*CCE alarm event / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**4 T2A - Refrigerator 1 - Cold chain appliance compartment temperature 0-2° C / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance compartment temperature 0-2° C / count  - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp 0-2° C count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature count - 0-2° C"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp 0-2° C count - DLY"  
->>>**Expression**: "I{NZUDjkS0za9}"  
-*CCE compartment temperature / 0-2° C - Refrigerator 1 - PI*  
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**5 T2A - Refrigerator 1 - Cold chain appliance compartment temperature 2-8° C / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance compartment temperature 2-8° C / count  - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp 2-8° C count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature count - 2-8° C"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp 2-8° C count - DLY"  
->>>**Expression**: "I{tv3ZdB5fpAO}"  
-*CCE compartment temperature / 2-8° C - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**6 T2A - Refrigerator 1 - Cold chain appliance compartment temperature above 8° C / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance compartment temperature above 8° C / count  - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp above 8° C count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature count - above 8° C"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp above 8° C count - DLY"  
->>>**Expression**: "CCE compartment temperature / above 8° C - Refrigerator 1 - PI"  
-**
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**7 T2A - Refrigerator 1 - Cold chain appliance compartment temperature below 0° C / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance compartment temperature below 0° C / count  - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp below 0° C count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** ""  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp below 0° C count - DLY"  
->>>**Expression**: "I{hPXNqqtp3PH}"  
-*CCE compartment temperature / below 0° C - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**8 T2A - Refrigerator 1 - Cold chain appliance corrective maintenance / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance corrective maintenance / count - DLY"  
->>**Short name \(*)**: "T2A - Ref 1 - Corrective maintenance - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Repair request / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Ref 1 - Corrective maintenance - DLY"  
->>>**Expression**: "I{Ff3Slc3H12n}"  
-*CCE corrective maintenance / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**9 T2A - Refrigerator 1 - Cold chain appliance temperature recording / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain appliance temperature recording / count - DLY"  
->>**Short name \(*)**: "T2A - Ref 1 - Temperture count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Ref 1 - Temperture count - DLY"  
->>>**Expression**: "I{aeNUUrSzVgn}"  
-*CCE compartment temperature recording / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**10 T2A - Refrigerator 1 - Cold chain inspection / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Cold chain inspection / count - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Inspection count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "CCE inspection / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Inspection count - DLY"  
->>>**Expression**: "I{jZdvDePrnGf}"  
-*CCE inspection / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**11 T2A - Refrigerator 1 - Compartment temperature average - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Compartment temperature average - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp avg - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature / average"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp avg - DLY"  
->>>**Expression**: "I{sdCM8qkTgLp}"  
-*CCE compartment temperature / average - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**12 T2A - Refrigerator 1 - Compartment temperature maximum - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Compartment temperature maximum - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp max - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature / maximum"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp max - DLY"  
->>>**Expression**: "I{Y9nlWojSPM4}"  
-*CCE compartment temperature / maximum - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**13 T2A - Refrigerator 1 - Compartment temperature minimum - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Compartment temperature minimum - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Temp min - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature / minimum"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Temp min - DLY"  
->>>**Expression**: "I{SPjXOLRNqBe}"  
-*CCE compartment temperature / minimum - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**14 T2A - Refrigerator 1 - Repair request / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 1 - Repair request / count - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 1 - Repair request - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Repair request / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 1 - Repair request - DLY"  
->>>**Expression**: "I{jOpIYexqBu8}"  
-*CCE repair requests / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**15 T2A - Refrigerator 2 - Cold chain appliance alarm event / count - DLY**
->>**Name \(*)**: "T2A - Refrigerator 2 - Cold chain appliance alarm event / count - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 2 - Alarm count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature alarm / count"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 2 - Alarm count - DLY"  
->>>**Expression**: "I{PBUg2Gas2jj}"  
-*CCE alarm event / count - Refrigerator 1 - PI*
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
->
->**16 T2A - Refrigerator 2 - Cold chain appliance compartment temperature 0-2° C / count  - DLY**
->>**Name \(*)**: "T2A - Refrigerator 2 - Cold chain appliance compartment temperature 0-2° C / count  - DLY"  
->>**Short name \(*)**: "T2A - Refrigerator 2 - 0-2° C count - DLY"  
->>**Output data element \(*)**: "Refrigerator 1 - DLY"  
->>**Output category option combo** "Temperature count - 0-2° C"  
->>**Period type \(*)**: "Daily"  
->>**Organisation unit levels** "Facility"  
->>**Organisation units providing data \(*)** "At selected level(s) only"  
->>**Generator \(*)**
->>>**Description**: "T2A - Refrigerator 2 - 0-2° C count - DLY"  
->>>**Expression**: "I{NZUDjkS0za9}"  
-*CCE compartment temperature / 0-2° C - Refrigerator 1 - PI *
->>
->>**Sequential sample count \(*)**: "0"  
->>**Annual sample count \(*)**: "0"  
-
-#### 7.4 Predictor group
->**Name \(*)**: "DHIS2-CCE - T2A - Predictors"  
->**Predictors**
->>"T2A - Refrigerator 1 - [any description]"  
->>"T2A - Refrigerator 2 - [any description]"  
+## Cold Chain Data import app
+Xx
 
 ## DHIS2 ANALYTICS
 Xx
@@ -1703,17 +1266,12 @@ LL 11 - **Name**: "CCE Cold chain appliance corrective maintenance"
 >>""  
 >
 
-
-
-
-
-
-### 4 Data visualizer
+### 4 Data Visualizer
 >**Name**: XXX  
 >>XXX
 >
 
-### 5 Event report
+### 5 Individual Data Visualizer
 >**Name**: XXX  
 >>XXX
 >
@@ -1756,33 +1314,3 @@ LL 11 - **Name**: "CCE Cold chain appliance corrective maintenance"
 **Capture Android app**
 
 ![](media/image84.png)
-
-## Workflow for registering new appliances
-
- The WHO PQS-catalogue lists 76 different attributes for section "E003: Refrigerators and freezers" although not all attributes apply to every appliance. For example, some attributes apply only to refrigerators and others only to freezer and AC (Alternating Current) and DC (Direct Current) devices have different attributes. Moreover, any specific use case is likely not to need all attributes available from the WHO PQS-catalogue.
-
-When a new appliance (refrigerator or freezer) is registered, the respective TEAs (Tracked Entity Attributes) would all have to be entered manually. In order to facilitate this process and reduce the likelihood of errors, the DHIS2 PQS plugin can be used to automatically populate all generic attributes which are defined by the manufacturer and apply to all devices with the same PQS reference number.
-
-Before using this tool for the first time, the DHIS2 "pqs-plugin" needs to be installed from the "Custom apps" section of the native "App Management" portal in the DHIS2 web application.
-
-After installation of the DHIS2 "pqs-plugin", any new devices can be quickly registered with the following workflow:
-
-- Login into the DHIS2 instance
-
-- Open the "Capture" app
-
-- Select the Tracker Program where the new appliance should be registered (for example "Cold chain appliance lifecycle management - CCE)
-
-- Select the "Organisation unit" where the appliance should be registered
-
-- Select "Create new cold chain appliance - cce" (or other Tracker Program name in use)
-
-- In the "Details" section select the require appliance from the drop-down menu of the "Appliance identifier" field
-
-- All attributes from WHO PQS catalogue (json-file) are instantly fetched from the WHO website and posted into the respective attribute fields
-
-- In the last section ("Applaince specifications") enter the appliance specific attributes such as the "Production date" or the "Serial number" which are specific to individual appliances and not available from the WHO PQS catalogue
-
-- Select "Save cold chain appliance - cce"
-
-Note that only appliances from the pre-configure option set can be selected and this option set has to be updated whenever new appliances are prequalified by the WHO.
