@@ -10,50 +10,38 @@ The supplementary Cold Chain Data Import app allows connecting either a Fridge-t
 
 For purposes of demonstration a few specifications of a few refrigerators and freezers from the WHO PQS catalogue are configured but the same approach can be used for any other type of health care equipment.
 
-## Use case
+## Use cases
 
-The cold chain equipment lifecycle management "Tracker program " allows establishing, updating and maintaining a complete catalogue of cold chain appliances with all their "generic" specifications commonly used in the country with .
+The cold chain equipment lifecycle management "Tracker program " allows establishing, updating and maintaining a complete catalogue of cold chain appliances with all their "generic" specifications commonly used in the country with as well as, among others, recording maintenance, temperature, performance data or alarms.
 
-Whenever a new piece of cold chain appliance is delivered to and installed at a healthcare facility, the respective "generic" appliance is selected from the national catalogue and "enrolled" in the "Cold chain equipment lifecycle management / Tracker program" of the respective "Organisation Unit". The "enrolment" is completed with device specific attributes such as the manufacturing date, GTIN and serial number which can be "copied" directly from the scanned GS1 DataMatrix code attached to the appliance.
+### Registering new cold chain appliances
 
-For healthcare facilities where cold chain appliance are not yet furnished with GS1 DataMatrix codes, alternatively a unique identifier can be assigned to every appliance.
+Whenever a new piece of cold chain appliance is delivered to and installed at a healthcare facility, the user only needs to select the appliance PQS-number from a drop-down menu. The dedicated PQS plugin pulls all specifications and attributes directly from the WHO website and populates the current PQS catalogue data directly into the "Tracker program".
+The user than only needs to add the device specific attributes such as the manufacturing date, GTIN and serial number either by scanning the GS1 DataMatrix code attached to the appliance or by manually entering data.
+
+### Maintenance, temperature and performance data
+Users open the "Tracker program" at any time for recording details of any appliance transfer, appliance installation, daily inspection, (daily) temperature recordings, appliance alarms, weekly preventive maintenance, monthly preventive maintenance, repair requests, corrective maintenance and final appliance disposal. The presented configuration is a basis for customising the "Tracker program" to national standards and requirements.
+
+### Importing temperature and performance data
+Instead of entering temperature data, for example twice a day, it can also be uploaded. A Fridge-tag (electronic temperature data logger) or any EMS (Equipment Monitoring System) compliant refrigerator or freezer can be connected to a notebook computer with a simple USB-cable for importing data directly into the same "Tracker Program" with the dedicated Cold Chain Data Import app.
 
 ## DHIS2 configuration
 
 This application is configured as a "Tracker program" which uses only simple, native DHIS2 functionality. The number, description and contents of each of the stages can be very easily customized to national needs without any programming knowledge.
 
 ### Metadata overview
->**1 CATEGORY**  
->>1.1 Category option  
->>1.2 Category  
->>1.3 Category combination 
+>**1 ORGANISATION UNIT**  
+>>1.1 Organisation unit  
 > 
->**2 DATA ELEMENT**  
->>2.1 Data element - "Aggregate"  
->>2.2 Data element - "Tracker"  
+>**2 PROGRAM**  
+>>2.1 Program  
+>>2.2 Tracked entity attribute  
+>>2.3 Tracked entity type  
+>>2.4 Program rule  
+>>2.5 Program rule variable  
 > 
->**3 DATA SET**  
->>3.1 Data set  
-> 
->**4 INDICATOR**  
->>4.1 Program indicator  
-> 
->**5 ORGANISATION UNIT**  
->>5.1 Organisation unit  
-> 
->**6 PROGRAM**  
->>6.1 Program  
->>6.2 Tracked entity attribute  
->>6.3 Relationship type  
->>6.4 Tracked entity type  
->>6.5 Program rule  
->>6.6 Program rule variable  
-> 
->**7 OTHER**  
+>**3 OTHER**  
 >>7.1 Option set  
->>7.2 Legend  
->>7.3 Predictor  
->>7.4 Predictor group  
 
 ### 1 CATEGORY
 This metadata is needed (only) for configuring an "aggregate" default Data entry form for "hosting" the daily and monthly aggregated Tracker data and making it available for various analytics visualizations and dashboards.
