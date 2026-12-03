@@ -245,7 +245,7 @@ The [configured data quality metrics](data-quality-03-analysis.md#configured-dat
 
 > **Warning**
 >
-> On DHIS2 v43, a predictor job or a predictor group run with several predictors stops after the first predictor that writes values, and the job still ends as completed ([Jira issue to be added]). On v43, run the predictors one at a time: create one job for each predictor, and put the jobs in a scheduler queue. Check the progress of each job for errors. DHIS2 v41 and v42 are not affected.
+> On DHIS2 v43, a predictor job or a predictor group run with several predictors stops after the first predictor that writes values, and the job still ends as completed ([Jira issue to be added]). On v43, run the predictors one at a time: create one job for each predictor, give each job a different schedule (DHIS2 refuses a second predictor job with the same schedule, error E7000), and put the jobs in a scheduler queue. Check the progress of each job for errors. DHIS2 v41 and v42 are not affected.
 
 1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days, so that each run recalculates the thresholds of the last 12 months.
 2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start to -92 days (3 months) for monthly data sets. For quarterly data sets, the window must include the last complete quarter: use -183 days.
