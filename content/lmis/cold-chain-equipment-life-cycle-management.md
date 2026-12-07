@@ -33,21 +33,22 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**1 Data elements - "Tracker"**  
 >>1.1 Data elements
 > 
->**2 Indicators and Predictors**  
->>2.1 Program indicators
->
->**3 Organisation units**  
->>3.1 Organisation units
+>**2 Organisation units**  
+>>2.1 Organisation units
 > 
->**4 Programs**  
->>4.1 Programs  
->>4.2 Tracked entity type  
->>4.3 Tracked entity attribute  
->>4.4 Program rules  
->>4.5 Program rule variables  
+>**3 Programs**  
+>>3.1 Programs  
+>>3.2 Tracked entity type  
+>>3.3 Tracked entity attribute  
+>>3.4 Program rules  
+>>3.5 Program rule variables  
 > 
->**5 Option sets**  
->>5.1 Option sets  
+>**4 Option sets**  
+>>4.1 Option sets  
+
+>**5 Other**  
+>>5.1 Legends  
+
 
 ### 1 Data elements
 #### 1.1 Data elements - "Tracker"
@@ -204,617 +205,544 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**Value type \(*)**: see above  
 >**Aggregation type (*)**: "None"  
 
-### 2 Indicators and Predictors
-#### 1.1 Program indicator
-*Note that the Program Indicators are only given for "Refrigerator 1" but are entirely analogous for "Refrigerator 2" etc. except for the "Refrigerator number" in the "Edit filter".*  
-*Note that the various IDs will differ in every DHIS2 instance and the entities are given separately where that is necessary for the configuration.*
-
->**1. CCE alarme event / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE alarm event / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE alarm event / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'enhyS0nPpI7'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'enhyS0nPpI7' ["Cold chain appliance alarm"]*
->
->**2. CCE appliance status - Functional count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE appliance status - Functional count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE status - Functional count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "V{program_stage_id}=='YXDjOR3Djyp' && A{dryPiUSHf8c}=='Refrigerator 1' && #{YXDjOR3Djyp.F1Fw6ohltv6}=='1'"  
->>>*Program stage id=='YXDjOR3Djyp' ["Cold chain appliance inspection"] && Refrigerator number=='Refrigerator 1' && Cold chain appliance inspection\.Appliance functional 0/1=='1'*
->
->**3. CCE appliance status - Non-Functional count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE appliance status - Non-functional count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE status - Non-functional count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "V{program_stage_id}=='YXDjOR3Djyp' ["Cold chain appliance inspection"] && A{dryPiUSHf8c}=='Refrigerator 1' && #{YXDjOR3Djyp.F1Fw6ohltv6}=='0'"  
->>>*Program stage id=='YXDjOR3Djyp' && Refrigerator number=='Refrigerator 1' && Cold chain appliance inspection\.Appliance functional 0/1=='0'*
->
->**4. CCE compartment temperature / -2-0° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / -2-0° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / -2-0° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>-2 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=0 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>-2 && Temperature recording\.Temperature recording<=0 && Program stage id== 'pIxmuheCjo0'*
->
->**5. CCE compartment temperature / 0-2° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 0-2° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 0-2° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>0 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=2 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>0 && Temperature recording\.Temperature recording<=2 && Program stage id== 'pIxmuheCjo0'*
->
->**6. CCE compartment temperature / 10-12° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 10-12° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 10-12° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>10 && #{pIxmuheCjo0.rWEbPyt2Fyc}<12 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>10 && Temperature recording\.Temperature recording<=12 && Program stage id== 'pIxmuheCjo0'*
->
->**7. CCE compartment temperature / 2-4° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 2-4° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 2-4° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>2 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=4 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>2 && Temperature recording\.Temperature recording<=4 && Program stage id== 'pIxmuheCjo0'*
->
->**8. CCE compartment temperature / 2-8° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 2-8° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 2-8° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>2 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=8 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>2 && Temperature recording\.Temperature recording<=8 && Program stage id== 'pIxmuheCjo0'*
->
->**9. CCE compartment temperature / 4-6° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 4-6° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 4-6° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>4 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=6 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>4 && Temperature recording\.Temperature recording<=6 && Program stage id== 'pIxmuheCjo0'*
->
->**10. CCE compartment temperature / 6-8° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 6-8° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 6-8° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>6 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=8 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>6 && Temperature recording\.Temperature recording<=8 && Program stage id== 'pIxmuheCjo0'*
->
->**11. CCE compartment temperature / 8-10° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / 8-10° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / 8-10° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}>8 && #{pIxmuheCjo0.rWEbPyt2Fyc}<=10 && V{program_stage_id}== 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording>8 && Temperature recording\.Temperature recording<=10 && Program stage id== 'pIxmuheCjo0'*
->
->**12. CCE compartment temperature / above 8° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / above 8° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / above 8° C - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'pIxmuheCjo0' && #{pIxmuheCjo0.rWEbPyt2Fyc}>8"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'pIxmuheCjo0' && Temperature recording\.Temperature recording>8*
->
->**13. CCE compartment temperature / average - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / average - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment temperature / avg - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Average"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "#{pIxmuheCjo0.rWEbPyt2Fyc}"  
->>*Temperature recording\.Temperature recording*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1'"  
->>>*Refrigerator number == 'Refrigerator 1'*
->
->**14. CCE compartment temperature / below 0° C - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / below 0° C - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment / below 0° C - Ref 1 - PI "  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && #{pIxmuheCjo0.rWEbPyt2Fyc}<=0 && V{program_stage_id}=='pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Temperature recording\.Temperature recording<=0 && Program stage id=='pIxmuheCjo0'*
->
->**15. CCE compartment temperature / maximum - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / maximum - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment temperature / max - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Average"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "#{pIxmuheCjo0.rWEbPyt2Fyc}"  
->>*Temperature recording\.Temperature recording*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1'"  
->>>*Refrigerator number == 'Refrigerator 1'*
->
->**16. CCE compartment temperature / minimum - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature / minimum - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment temperature / min - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Min"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "#{pIxmuheCjo0.rWEbPyt2Fyc}"  
->>*Temperature recording\.Temperature recording*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1'"  
->>>*Refrigerator number == 'Refrigerator 1'*
->
->**17. CCE compartment temperature recording / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE compartment temperature recording / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE compartment temp. / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'pIxmuheCjo0'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'pIxmuheCjo0'*
->
->**18. CCE corrective maintenance / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE corrective maintenance / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE corrective maintenance / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'KLP2W5dFdmn'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'KLP2W5dFdmn'*
->
->**19. CCE inspection / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE inspection / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE inspection / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'YXDjOR3Djyp'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'YXDjOR3Djyp'*
->
->**20. CCE monthly preventive maintenance / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE monthly preventive maintenance / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE monthly preventive / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'mbEAkVCuDDN'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'mbEAkVCuDDN'*
->
->**21. CCE repair requests / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE repair requests / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE repair requests / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'rAIjSDYkVLS'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'rAIjSDYkVLS'*
->
->**22. CCE weekly preventive maintenance / count - Refrigerator 1 - PI**  
->>**1 Program indicator details**
->>>**Program \(*)**: "Cold chain appliance lifecycle management"  
->>>**Name \(*)**: "CCE weekly preventive maintenance / count - Refrigerator 1 - PI"  
->>>**Short Name \(*)**: "CCE weekly preventive / count - Ref 1 - PI"  
->>>**Aggregation type \(*)**: "Count"  
->>>**Analytics type**: "Event"  
->>>**Organisation unit field**: "Event organisation unit (default)"  
->>>**Analytics period boundaries**  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "After start of reporting period"  
->>>> **Boundary target**: "Event date"  
->>>> **Analytics period boundary target**: "Before end of reporting period"  
->>>
->>>**Display in form**: tag  
->>
->>**2 Edit expression**
->>>**Expression**: "V{event_count}"  
->>*Event count (only for event status ACTIVE and/or COMPLETED, it can interfere with event status filter)*
->>
->>**3 Edit filter**
->>>**Expression**: "A{dryPiUSHf8c} == 'Refrigerator 1' && V{program_stage_id} == 'dbNugAFrdEc'"  
->>>*Refrigerator number == 'Refrigerator 1' && Program stage id == 'dbNugAFrdEc'*
-
-### 3 Organisation units
-#### 3.1 Organisation units
+### 2 Organisation units
+#### 2.1 Organisation units
 >In addition to the national health facility register and structure, one OU is configured for the PQS catalogue repository:  
 >**Name (*)**: "World Health Organization PQS catalogue"  
 >**Short name (*)**: "WHO PQS catalogue"
 
-### 4 Programs
-#### 4.1 Program
+### 3 Programs
+#### 3.1 Program
 >**1 Program details**
->>**Name (*)**: "Cold chain appliance lifecycle management"  
->>**Short name (*)**: " Cold chain appliance lifecycle management"  
+>>**Name (*)**: "Cold chain appliance lifecycle management - CCE"  
+>>**Short name (*)**: " Cold chain appliance lifecycle management - CCE"  
+>>**Code**: "LMIS_CCE"  
 >>**Color**: "#64B5F6"  
 >>**Icon**: "cold chain outline"  
+>>**Event category combination**: "None"  
+>>**Minimum number of attributes required to search**: "1"  
+>>**Maximum number of attributes required to search**: "0"  
+>>**Start page in web Capture app**: "List of enrolled tracked entities"  
+
+>**2 Enrollment: Settings**  
 >>**Tracked entity type (*)**: select "Cold chain appliance"  
->>**Category combination (*)**: select "None"  
->>**Display front page list**: tag  
->
->**2 Enrollment details**  
->>**Allow future enrollment dates**: do not tag  
->>**Allow future incident dates**: do not tag  
->>**Only enrol once (per tracked entity instance lifetime)**: do not tag  
->>**Show incident date**: tag  
->>**Description of incident date**: "Cold chain appliance management"  
->>**Description of enrollment date**: leave blank  
->>**Ignore overdue events**: leave untagged  
->>**Feature type**: "Point"  
->>**Related program**: (blank)  
->>
->>*Note that the "Feature type" will prompt the user to enter the geolocation during registration (by entering longitude and latitude on the web or selecting the pin icon on a mobile device).*
->
->**3 Attributes**
->>**1 Assign attributes**
->>>**Program tracked entity attributes**: select and arrange in the following order:
->>>>"Appliance image"  
+>>**Allow enrollment dates in the future**: "tag"
+>>**Do not create overdue events when automatically creating program stage events**: "tag"
+
+>**3 Enrollment: Data**  
+>>*Note that the list below only includes the Tracked entity attributes which are not yet included in the Tracked entity type (which appear inactive) and which have to be added.*
+>>**Selected Tracked entity attributesXx**:
+>>>>"Location / GIS Coordinates / Latitude"  
+>>>>"Location / GIS Coordinates / Longitude"  
+>>>>"Location accuracy"  
 >>>>"Place of installation"  
->>>>"PQS code category"  
->>>>"PQS code"  
->>>>"Type of appliance"  
->>>>“Company”  
->>>>"Manufactured in"  
->>>>"Manufacturer's reference"  
->>>>"Production date"  
->>>>"Product number"  
+>>>>"Refrigerator number"  
 >>>>"GTIN"  
->>>>"Serial number"  
 >>>>"GS1 GIAI"  
 >>>>"Unique identifier"  
->>>
->>>**Display in list**: tag all  
->>>**Mobile render type**: see above 
->>
->>**2 Create registration form**
->>>**Name**: "Cold chain appliance lifecycle management"
->>>**ADD SECTION TO FORM**  
->>>>"Appliance image"  
->>>>"Place of installation"  
->>>>"PQS code category"  
->>>>"PQS code"  
->>>>"Type of appliance"  
->>>>“Company”  
->>>>"Manufactured in"  
->>>>"Manufacturer's reference"  
->>>>"Production date"  
->>>>"Product number"  
->>>>"GTIN"  
->>>>"Serial number"  
->>>"GS1 GIAI"  
->>>>"Unique identifier"  
->
->**4 Program stages**
->>**1 Stage details**
->>>**Name**  
->>>>"Cold chain appliance transfer" / "Repeatable"  
->>>>"Cold chain appliance installation" / "Repeatable"  
->>>>"Cold chain appliance inspection" / "Repeatable"  
->>>>"Cold chain appliance weekly preventive maintenance" / "Repeatable"  
->>>>"Cold chain appliance monthly preventive maintenance" / "Repeatable"  
->>>>"Cold chain appliance alert" / "Repeatable"  
->>>>"Cold chain appliance repair request" / "Repeatable"  
->>>>"Cold chain appliance corrective maintenance" / "Repeatable"  
->>>>"Cold chain appliance disposal" / not repeatable  
->>>
->>>**Repeatable**: see above  
->>
->>**2 Assign data elements**  
->>>**Cold chain appliance transfer**  
->>>"Sent from"  
->>>"Transferred to"  
->>>"Received from"  
->>>"Received at"  
->>>
+>>>>"Donor name"  
+>>>>"Date of donation"  
+>>**Manage attributes - Searchable**: "tag all"
+>>**Display in list**: "tag all"
+>>**Desktop Display**: "Default"
+>>**Mobile Display**: "Default"
+
+>**4 Enrollment: Form**
+>>**Section form**
+>>>**Name** 
+>>>>"PQS - Details"  
+>>>>"PQS - Specifications - Product specifications main"  
+>>>>"PQS - Specifications - Product specifications additional refrigerator"  
+>>>>"PQS- Specifications - Product specifications additional freezer"  
+>>>>"PQS - Specifications - Field group 1"  
+>>>>"PQS - Specifications - Price and shipping"  
+>>>>"PQS - Specifications - Quality standard"  
+>>>>"PQS - Specifications - Verification"  
+>>>>"PQS - Product sites"  
+>>>>"PQS - Status"  
+>>>>"EMS - Appliance"  
+>>>>"EMS - Logger"  
+>>>>"EMS - Equipment Monitoring Device (EMD)"  
+>>>>"EMS - Compressor Electronic Unit"  
+>>>>"EMS - Location"  
+>>>>"Facility specific information"  
+
+>**5 Program Stages**  
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**1 Appliance transfer**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**2 Appliance installation**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**3 Daily inspection**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**4 Temperature recording**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**5 Appliance alarm**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**6 Weekly preventive maintenance**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**7 Monthly preventive maintenance**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**8 Repair request**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**9 Corrective mainteance**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**10 Appliance disposal**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**11 Equipment Monitoring System (EMS) data**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>>**12 Fridge-tag**  
+>>>**Basic information**  
+>>>>**Name**: "Appliance transfer"
+>>>**Data entry options**  
+>>>>**Location typea**: "Do not collect location data"
+>>>>**Allow multiple events in this stage**: tag
+>>>>**Validation strategy**: "On complete"
+>>>>**Block data entry after completion**: tag
+>>>**Creation and scheduling**  
+>>>>**Scheduled days from reference date**: "0"
+>>>>**Reference date for scheduling**: "Incident date"
+>>>>**Hide scheduled date**: tag
+>>>**Data**  
+>>>>**Program stage data**  
+>>>>>"Sent from"  
+>>>>>"Transferred to"  
+>>>>>"Received from"  
+>>>>>"Received at"  
+>>>>**Configure data items**  
+>>>>>**Display in reports**: tag all
+>>>**Program stage form**  
+>>>>**Basic form**
+>>>**Customization form**: (none)  
+
+>**6 Notifications**
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+
+
+>**7 Access and Sharing**
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+
+
+>**8 Customization**
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+>>**Xx**: "Xx"
+
+
+#################################
 >>>**Cold chain appliance installation**  
 >>>"Cold chain appliance installation report"
 >>>
@@ -854,23 +782,8 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>"Reason for disposal"
 >>>"Method of disposal"
 >>>"Equipment removed from cold chain appliance inventory"
->>
->>**Display in report**: make visible for all items  
->>**Mobile render type**: "Default"  
->>**Desktop render type**: "Default"
->>
->>**3 Create data entry form**
->>>**"BASIC"** is configured by default, no configuration is needed.
->
->**5 Access**
->>**Organisation units**: tag the health care facility for assigning to the DHIS2 Capture.  
->>**Roles and access**: "Biomedical equipment life cycle management" appears by default  
->>**SELECT ALL**
->
->**6 Notifications**
->(not applicable)
 
-#### 4.2 Tracked entity type
+#### 3.2 Tracked entity type
 >**Color**: leave empty  
 >**Icon**: leave empty  
 >**Description**: leave empty  
@@ -902,7 +815,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**Searchable**: tag except for "Appliance image", "Manufactured in" and 
 "Production date"
 
-#### 4.3 Tracked entity attribute
+#### 3.3 Tracked entity attribute
 >**Name (*)**:
 >>"Appliance image" / "Image"  
 >>"Company" / "Text"  
@@ -930,7 +843,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**Aggregation type**: "None"  
 >**Inherit**: check (appears as a blue tag with a white tick)
 
-#### 4.4 Program rules
+#### 3.4 Program rules
 >**1 Enter program rule details**  
 >>**Program (*)**: "Cold chain appliance lifecycle management"  
 >>**Name (*)**: "GS1 GIAI specifications"  
@@ -956,13 +869,13 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>>**Tracked entity attribute to assign to**: "Serial number"  
 >>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'serial number', A{GS1 GIAI})"
 
-#### 4.5 Program rule variables
+#### 3.5 Program rule variables
 >**Name \(*)**: "GS1 GIAI"  
 >**Source type (*)**: "Tracked entity attribute"  
 >**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
 
-### 5 Option sets
-#### 5.1 Option sets
+### 4 Option sets
+#### 4.1 Option sets
 >**1 Alarm type**  
 >>**Basic Information**  
 >>>**Name**: "Alarm type"  
@@ -995,8 +908,8 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>>**Name \(*)**: "Non-functional"  
 >>>>**Code \(*)**: "Non-functional"  
 
-### 6 Other
-#### 6.1 Legends
+### 5 Other
+#### 5.1 Legends
 >**1 Alarm count**
 >**Name \(*)**: "Alarm count"  
 >>**1 No alarms**  
