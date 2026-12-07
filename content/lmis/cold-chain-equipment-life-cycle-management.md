@@ -231,7 +231,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 
 >**3 Enrollment: Data**  
 >>*Note that the list below only includes the Tracked entity attributes which are not yet included in the Tracked entity type (which appear inactive) and which have to be added.*
->>**Selected Tracked entity attributesXx**:
+>>**Selected Tracked entity attributes**:
 >>>>"Location / GIS Coordinates / Latitude"  
 >>>>"Location / GIS Coordinates / Longitude"  
 >>>>"Location accuracy"  
@@ -268,460 +268,387 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>>"Facility specific information"  
 
 >**5 Program Stages**  
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
 
 >>**1 Appliance transfer**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Appliance transfer"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Sent from"  
 >>>>>"Transferred to"  
 >>>>>"Received from"  
 >>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>**Configure data items**    
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
->>**1 Appliance transfer**  
+>>**1 Appliance installation**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Appliance installation"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Cold chain appliance installation report"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**1 Appliance transfer**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
-
->>**2 Appliance installation**  
->>>**Basic information**  
->>>>**Name**: "Appliance transfer"
->>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
->>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
->>>**Data**  
->>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**3 Daily inspection**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Daily inspection"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Daily inspection completed"  
+>>>>>"Appliance functional/non-functional"  
+>>>>>"Appliance functional 0/1"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**4 Temperature recording**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Temperature recording"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Temperatur recording - EMS data file upload"  
+>>>>>"Temperature recording - manual - AVG"  
+>>>>>"Temperature recording - manual - MAX"  
+>>>>>"Temperature recording - manual - MIN"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**5 Appliance alarm**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Appliance alarm"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Alarm corrective action"  
+>>>>>"Alarms reported - count"  
+>>>>>"Alarm cause"  
+>>>>>"Alarm escated to supervisor"    
+>>>>>"Alarm type"  
+>>>>>"Alarm resolved"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
->>**6 Weekly preventive maintenance**  
+>>**6 Weekly preventive maintenace**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Weekly preventive maintenance"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Lid gasket checked for sealing when the lid is closed"  
+>>>>>"Water removed at the bottom of the refrigerator"  
+>>>>>"Water droplets wiped off from the inside wall"  
+>>>>>"Weekly preventive maintenance - count"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**7 Monthly preventive maintenance**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Monthly preventive maintenance"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Clean the grill on the side of the refrigerator"  
+>>>>>"Clean refrigerator with water and mild detergent"   
+>>>>>"Monthly preventive maintenance - count"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**8 Repair request**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Repair request"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Defect image"  
+>>>>>"Reason for repair request"  
+>>>>>"Repair request completed"  
+>>>>>"Repair request - count"  
+>>>>>"Repair request submitted"  
+>>>>>"Urgency of repair request"  
+>>>>>"Cold chain technician"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
->>**9 Corrective mainteance**  
+>>**9 Corrective maintenance**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Corrective maintenance"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Technical fault resolved"  
+>>>>>"Equipment restored to service"  
+>>>>>"Corrective action - count"  
+>>>>>"Interventions"  
+>>>>>"Assessment of technical fault"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**10 Appliance disposal**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Appliance disposal"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Equipment removed from cold chain appliance inventory"  
+>>>>>"Method of disposal"  
+>>>>>"Reason for disposal"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >>**11 Equipment Monitoring System (EMS) data**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Equipment Monitoring System (EMS) data"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
->>>>**Configure data items**  
->>>>>**Display in reports**: tag all
->>>**Program stage form**  
->>>>**Basic form**
->>>**Customization form**: (none)  
+>>>>>"AC current drawn by the appliance (A) - AVG"  
+>>>>>"AC current drawn by the appliance (A) - MAX"  
+>>>>>"AC current drawn by the appliance (A) - MIN"  
+>>>>>"AC supply voltage availability (hrs) - SUM"  
+>>>>>"AC supply voltage availability (s) - SUM"  
+>>>>>"AC supply voltage to the appliance (V) - AVG"  
+>>>>>"AC supply voltage to the appliance (V) - MAX"  
+>>>>>"AC supply voltage to the appliance (V) - MIN"  
+>>>>>"Alarm condition (text) - DLY"  
+>>>>>"Alarm condition - DCNT - CNT"  
+>>>>>"Alarm condition - DCNTACK - CNT"  
+>>>>>"Alarm condition - DOOR - CNT"  
+>>>>>"Alarm condition - DOORACK - CNT"  
+>>>>>"Alarm condition - FRZE - CNT"  
+>>>>>"Alarm condition - FRZEACK - CNT"  
+>>>>>"Alarm condition - HEAT - CNT"  
+>>>>>"Alarm condition - HEATACK - CNT"  
+>>>>>"Alarm condition - POWR - CNT"  
+>>>>>"Alarm condition - POWRACK - CNT"  
+>>>>>"Ambient relative humidity (%) - AVG"  
+>>>>>"Ambient relative humidity (%) - MAX"  
+>>>>>"Ambient relative humidity (%) - MIN"  
+>>>>>"Ambient temperature (°C) - AVG"  
+>>>>>"Ambient temperature (°C) - MAX"  
+>>>>>"Ambient temperature (°C) - MIN"  
+>>>>>"Compartment relative humidity (%) - AVG"  
+>>>>>"Compartment relative humidity (%) - MAX"  
+>>>>>"Compartment relative humidity (%) - MIN"  
+>>>>>"Compressor Electronic Unit temperature (°C) - AVG"  
+>>>>>"Compressor Electronic Unit temperature (°C) - MAX"  
+>>>>>"Compressor Electronic Unit temperature (°C) - MIN"  
+>>>>>"Compressor runtime (hrs) - SUM"  
+>>>>>"Compressor runtime (s) - SUM"  
+>>>>>"Compressor speed (rpm) - AVG"  
+>>>>>"Compressor speed (rpm) - MAX"  
+>>>>>"Compressor speed (rpm) - MIN"  
+>>>>>"Condenser temperature (°C) - AVG"  
+>>>>>"Condenser temperature (°C) - MAX"  
+>>>>>"Condenser temperature (°C) - MIN"  
+>>>>>"DC current drawn by the appliance (A) - AVG"  
+>>>>>"DC current drawn by the appliance (A) - MAX"  
+>>>>>"DC current drawn by the appliance (A) - MIN"  
+>>>>>"DC supply voltage to the appliance (V) - AVG"  
+>>>>>"DC supply voltage to the appliance (V) - MAX"  
+>>>>>"DC supply voltage to the appliance (V) - MIN"  
+>>>>>"DC voltage (V) - MAX"  
+>>>>>"DC voltage (V) - MIN"  
+>>>>>"Door/lid opening (freezer/other compartment) (hrs) - SUM"  
+>>>>>"Door/lid opening (freezer/other compartment) (s) - SUM"  
+>>>>>"Door/lid opening (vaccine compartment) (hrs) - SUM"  
+>>>>>"Door/lid opening (vaccine compartment) (s) - SUM"  
+>>>>>"EMD battery remaining (d) - AVG"  
+>>>>>"EMD error codes (text) - DLY"  
+>>>>>"Fan speed (%) - AVG"  
+>>>>>"Fan speed (%) - MAX"  
+>>>>>"Fan speed (%) - MIN"  
+>>>>>"File integrity check (text)"  
+>>>>>"Freezer Compartment Temperature (°C) - AVG"  
+>>>>>"Freezer Compartment Temperature (°C) - MAX"  
+>>>>>"Freezer Compartment Temperature (°C) - MIN"  
+>>>>>"Holdover, autonomy, or independence time (d) - AVG"  
+>>>>>"Instant DC current drawn by the appliance, power module 1 (A) - AVG"  
+>>>>>"Instant DC current drawn by the appliance, power module 2 (A) - AVG"  
+>>>>>"Instant DC supply voltage to the appliance, power module 1 (V) - AVG"  
+>>>>>"Instant DC supply voltage to the appliance, power module 2 (V) - AVG"  
+>>>>>"Instantaneous door/lid opening (freezer compartment) (hrs) - SUM"  
+>>>>>"Instantaneous door/lid opening (freezer compartment) (s) - SUM"  
+>>>>>"Instantaneous door/lid opening (vaccine compartment) (hrs) - SUM"  
+>>>>>"Instantaneous door/lid opening (vaccine compartment) (s) - SUM"  
+>>>>>"Location accuracy (m) - AVG"  
+>>>>>"Logger battery remaining (d) - AVG"  
+>>>>>"Logger error codes (text) - DLY"  
+>>>>>"Main ON/OFF switch (hrs) - OFF - SUM"  
+>>>>>"Main ON/OFF switch (hrs) - ON - SUM"  
+>>>>>"Number of door/lid openings (freezer/other compartment) - CNT"  
+>>>>>"Number of door/lid openings (vaccine compartment) - CNT"  
+>>>>>"Remaining battery life time"  
+>>>>>"Secondary Compressor Electronic Unit temperature (°C) - AVG"  
+>>>>>"Secondary Compressor Electronic Unit temperature (°C) - MAX"  
+>>>>>"Secondary Compressor Electronic Unit temperature (°C) - MIN"  
+>>>>>"Secondary Compressor runtime (hrs) - SUM"  
+>>>>>"Secondary Compressor runtime (s) - SUM"  
+>>>>>"Secondary Compressor speed (rpm) - AVG"  
+>>>>>"Secondary Compressor speed (rpm) - MAX"  
+>>>>>"Secondary Compressor speed (rpm) - MIN"  
+>>>>>"Secondary Condenser temperature (°C) - AVG"  
+>>>>>"Secondary Condenser temperature (°C) - MAX"  
+>>>>>"Secondary Condenser temperature (°C) - MIN"  
+>>>>>"Temperature freezer sensor (°C) - AVG"  
+>>>>>"Temperature heater sensor (°C) - AVG"  
+>>>>>"Temperature recording - EMS data file upload"  
+>>>>>"Temperature regulation sensor (°C) - AVG"  
+>>>>>"Vaccine Compartment Temperature (°C / hrs) - < 0° C - SUM"  
+>>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
+>>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
+>>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
 
 >>**12 Fridge-tag**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"
+>>>>**Name**: "Fridge-tag"  
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"
->>>>**Allow multiple events in this stage**: tag
->>>>**Validation strategy**: "On complete"
->>>>**Block data entry after completion**: tag
+>>>>**Location typea**: "Do not collect location data"  
+>>>>**Allow multiple events in this stage**: tag  
+>>>>**Validation strategy**: "On complete"  
+>>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
->>>>**Scheduled days from reference date**: "0"
->>>>**Reference date for scheduling**: "Incident date"
->>>>**Hide scheduled date**: tag
+>>>>**Scheduled days from reference date**: "0"  
+>>>>**Reference date for scheduling**: "Incident date"  
+>>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Sent from"  
->>>>>"Transferred to"  
->>>>>"Received from"  
->>>>>"Received at"  
+>>>>>"Events"  
+>>>>>"Events - Count"  
+>>>>>"Status"  
+>>>>>"Total high alarm time (hh:mm)"  
+>>>>>"Total high alarm time (hh:mm) - Numeric"  
+>>>>>"Total low alarm time (hh:mm)"  
+>>>>>"Total low alarm time (hh:mm) - Numeric"  
+>>>>>"Total time above 8.0°C (hh:mm)"  
+>>>>>"Total time above 8°C (hh:mm) - Numeric"  
+>>>>>"Total time below -0.5°C (hh:mm)"  
+>>>>>"Total time below -0.5°C (hh:mm) - Numeric"  
 >>>>**Configure data items**  
->>>>>**Display in reports**: tag all
+>>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
->>>>**Basic form**
+>>>>**Basic form**  
 >>>**Customization form**: (none)  
 
 >**6 Notifications**
@@ -740,48 +667,6 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>**Xx**: "Xx"
 >>**Xx**: "Xx"
 >>**Xx**: "Xx"
-
-
-#################################
->>>**Cold chain appliance installation**  
->>>"Cold chain appliance installation report"
->>>
->>>**Cold chain appliance inspection**  
->>>"Daily inspection completed"  
->>>"Functional status"  
->>>
->>>**Cold chain appliance weekly preventive maintenance**
->>>"Water removed at the bottom of the refrigerator"
->>>"Water droplets wiped off from the inside wall"
->>>"Lid gasket checked for sealing when the lid is closed"
->>>
->>>**Cold chain appliance monthly preventive maintenance**
->>>“Clean refrigerator with water and mild detergent”
->>>“Clean the grill on the side of the refrigerator”
->>>
->>>**Cold chain appliance alarm**  
->>>"Alarm type"  
->>>"Alarm cause"  
->>>"Alarm corrective action"  
->>>"Alarm resolved"  
->>>"Alarm escalated to supervisor" 
->>> 
->>>**Cold chain appliance repair request**  
->>>"Reason for repair request"  
->>>"Urgency of repair request"  
->>>“Defect image”  
->>>“Cold chain technician”  
->>>
->>>**Cold chain appliance corrective maintenance**  
->>>"Assessment of technical fault"  
->>>"Interventions"  
->>>"Technical fault resolved"  
->>>"Equipment restored to service"  
->>>
->>>**Cold chain appliance disposal**  
->>>"Reason for disposal"
->>>"Method of disposal"
->>>"Equipment removed from cold chain appliance inventory"
 
 #### 3.2 Tracked entity type
 >**Color**: leave empty  
