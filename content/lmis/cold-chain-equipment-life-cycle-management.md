@@ -51,8 +51,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 
 ### 1 Data elements
 #### 1.1 Data elements - "Tracker"
->**Name**
-
+>**Name**  
 >>"Absolute time in UTC (YYYYMMDDTHHMMSSZ)" / "Text"  
 >>"AC current drawn by the appliance (A) - AVG" / "Number"  
 >>"AC current drawn by the appliance (A) - MAX" / "Number"  
