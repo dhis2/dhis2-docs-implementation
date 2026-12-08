@@ -39,7 +39,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**3 Programs**
 >>3.1 Programs  
 >>3.2 Tracked entity type  
->>3.3 Tracked entity attribute  
+>>3.3 Tracked entity attributes  
 >>3.4 Program rules  
 >>3.5 Program rule variables  
 > 
@@ -112,8 +112,6 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>"DC supply voltage to the appliance (V) - AVG" / "Number"  
 >>>"DC supply voltage to the appliance (V) - MAX" / "Number"  
 >>>"DC supply voltage to the appliance (V) - MIN" / "Number"  
->>>"DC voltage (V) - MAX" / "Number"  
->>>"DC voltage (V) - MIN" / "Number"  
 >>>"Defect image" / "Image"  
 >>>"Door/lid opening (freezer/other compartment) (hrs) - SUM" / "Number"  
 >>>"Door/lid opening (freezer/other compartment) (s) - SUM" / "Number"  
@@ -285,129 +283,196 @@ In addition to the national health facility register and structure (which is ass
 >>>
 >>>**2 PQS - Specifications - Product specifications main**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Product specifications main"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Climate zone"  
+>>>>>>"Minimum rated ambient temperature (°C)"  
+>>>>>>"Freeze protection"  
+>>>>>>"Relative humidity (min)"  
+>>>>>>"Relative humidity (max)"  
+>>>>>>"Humidity control"
+>>>>>>"Hold over time (hrs:mn)"  
+>>>>>>"External dimensions length (mm)"  
+>>>>>>"External dimensions width (mm)"  
+>>>>>>"External dimensions height (mm)"  
+>>>>>>"Appliance tested at (°C)""  
+>>>>>>"Fuel and refrigeration cycle"  
+>>>>>>"Energy source"  
+>>>>>>"Lining"  
+>>>>>>"Energy consumption during freezing (kwh/24h)"  
+>>>>>>"Energy consumption intermittent power (kwh/24h)"  
+>>>>>>"Energy consumption cool down (kwh/24h)"  
+>>>>>>"Energy consumption continuous power (kwh/24h)"  
 >>>
 >>>**3 PQS - Specifications - Product specifications additional refrigerator**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Product specifications additional refrigerator"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Refrigerator vaccine storage capacity (l)"  
+>>>>>>"Refrigerator's gross volume (l)"  
+>>>>>>"Autonomy (hrs:mn)"  
+>>>>>>"Refrigerant type"  
+>>>>>>"Solar radiation ref period (kwh/m2/day)"  
 >>>
 >>>**4 PQS - Specifications - Product specifications additional freezer**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "QS - Specifications - Product specifications additional freezer"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Freezer type"  
+>>>>>>"Freezer net volume"  
+>>>>>>"Freezer's gross volume (l)"  
+>>>>>>"Waterpack freezing capacity (kg/24h)"  
+>>>>>>"Waterpack storage capacity (l)"  
 >>>
 >>>**5 PQS - Specifications - Field group 1**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Field group 1"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Comments"  
+>>>>>>"List of accessories"  
+>>>>>>"List of spare parts, reference & price"  
 >>>
 >>>**6 PQS - Specifications - Price and shipping**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Price and shipping"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Shipping volume (m3)"  
+>>>>>>"Shippng weight (kg)"  
+>>>>>>"Minimum order"  
+>>>>>>"Units per package"  
+>>>>>>"Incoterms"  
+>>>>>>"Price 1"  
+>>>>>>"Price 2"  
+>>>>>>"Price 3"  
+>>>>>>"Year of base price"  
 >>>
 >>>**7 PQS - Specifications - Quality standard**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Quality standard"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Quality standard"  
+>>>>>>"Quality standard (other)"  
+>>>>>>"Specification reference"  
 >>>
 >>>**8 PQS - Specifications - Verification**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Specifications - Verification"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Verification laboratory"  
+>>>>>>"Address / Verification"  
+>>>>>>"Telephone / Verification"  
+>>>>>>"Email / Verification"  
+>>>>>>"Verification report reference"  
 >>>
 >>>**9 PQS - Product sites**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "PQS - Product sites*"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Organization name"  
+>>>>>>"Address / Product sites"  
 >>>
 >>>**10 PQS - Status**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "Status"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Current"  
+>>>>>>"Valid until / Status"  
+>>>>>>"Note"  
 >>>
 >>>**11 EMS - Appliance**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "Appliance"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Appliance manufacturer serial number"  
+>>>>>>"Appliance date of production"  
+>>>>>>"File integrity check"  
 >>>
 >>>**12 EMS - Logger**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "EMS - Logger"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Logger manufacturer"  
+>>>>>>"Logger model"  
+>>>>>>"Logger serial number"  
+>>>>>>"Logger identifier"  
+>>>>>>"Logger date of production"  
+>>>>>>"Logger software version"  
+>>>>>>"Logger PQS code"  
 >>>
 >>>**13 EMS - Equipment Monitoring Device (EMD)**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "EMS - Equipment Monitoring Device (EMD)"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"EMD identifier"  
+>>>>>>"EMD manufacturer"  
+>>>>>>"EMD model"  
+>>>>>>"EMD serial number"  
+>>>>>>"EMD date of production"  
+>>>>>>"EMD software version"  
+>>>>>>"EMD PQS code"  
 >>>
 >>>**14 EMS - Compressor Electronic Unit**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "EMS - Compressor Electronic Unit"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Compressor Electronic Unit Manufacturer"  
+>>>>>>"Compressor Electronic Unit Product Code"  
+>>>>>>"Compressor Electronic Unit Software version"  
+>>>>>>"Compressor Electronic Unit production date"  
+>>>>>>"Secondary Compressor Electronic Unit Manufacturer"  
+>>>>>>"Secondary Compressor Electronic Unit Product Code"  
+>>>>>>"Secondary Compressor Electronic Unit Software version"  
+>>>>>>"Secondary Compressor Electronic Unit production date"  
 >>>
 >>>**15 EMS - Location**
 >>>>**Section setup**
->>>>>**Name \***: "Xx"  
+>>>>>**Name \***: "EMS - Location"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Location / GIS Coordinates / Latitude"  
+>>>>>>"Location / GIS Coordinates / Longitude"  
+>>>>>>"Location accuracy"  
 >>>
 >>>**16 Facility specific information**
 >>>>**Section setup**
@@ -416,7 +481,13 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Mobile display \***: "Listing"  
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
->>>>>>"Xx"  
+>>>>>>"Place of installation"  
+>>>>>>"Refrigerator number"  
+>>>>>>"GTIN"  
+>>>>>>"GS1 GIAI"  
+>>>>>>"Unique identifier"  
+>>>>>>"Donor name"  
+>>>>>>"Date of donation"  
 >
 >**5 Program Stages**
 >>**1 Appliance transfer**  
@@ -525,12 +596,12 @@ In addition to the national health facility register and structure (which is ass
 >>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Alarm corrective action"  
->>>>>"Alarms reported - count"  
->>>>>"Alarm cause"  
->>>>>"Alarm escated to supervisor"    
 >>>>>"Alarm type"  
+>>>>>"Alarm cause"  
+>>>>>"Alarm corrective action"  
 >>>>>"Alarm resolved"  
+>>>>>"Alarm escated to supervisor"    
+>>>>>"Alarms reported - count"  
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
@@ -601,10 +672,10 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Defect image"  
 >>>>>"Reason for repair request"  
 >>>>>"Repair request completed"  
->>>>>"Repair request - count"  
 >>>>>"Repair request submitted"  
 >>>>>"Urgency of repair request"  
 >>>>>"Cold chain technician"  
+>>>>>"Repair request - count"  
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
@@ -625,11 +696,11 @@ In addition to the national health facility register and structure (which is ass
 >>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
+>>>>>"Assessment of technical fault"  
+>>>>>"Interventions"  
 >>>>>"Technical fault resolved"  
 >>>>>"Equipment restored to service"  
 >>>>>"Corrective action - count"  
->>>>>"Interventions"  
->>>>>"Assessment of technical fault"  
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
@@ -650,9 +721,9 @@ In addition to the national health facility register and structure (which is ass
 >>>>**Hide scheduled date**: tag  
 >>>**Data**  
 >>>>**Program stage data**  
->>>>>"Equipment removed from cold chain appliance inventory"  
->>>>>"Method of disposal"  
 >>>>>"Reason for disposal"  
+>>>>>"Method of disposal"  
+>>>>>"Equipment removed from cold chain appliance inventory"  
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
 >>>**Program stage form**  
@@ -765,10 +836,139 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Temperature heater sensor (°C) - AVG"  
 >>>>>"Temperature recording - EMS data file upload"  
 >>>>>"Temperature regulation sensor (°C) - AVG"  
+>>>>>"Vaccine Compartment Temperature (°C) - AVG"  
+>>>>>"Vaccine Compartment Temperature (°C) - MAX"  
+>>>>>"Vaccine Compartment Temperature (°C) - MIN"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - < 0° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
+>>>>>>"zdoor"  
+>>>>>>"zsvd"  
+>>>>>>"ztice"  
+>>>>>>"ztlhialarm"  
+>>>>>>"ztloalarm"  
+>>>>>>"ztsur"  
+>>>**Program stage form**  
+>>>>**Section form** 
+>>>>>**Compartment data** 
+>>>>>>"Compartment relative humidity (%) - MIN"  
+>>>>>>"Compartment relative humidity (%) - AVG"  
+>>>>>>"Compartment relative humidity (%) - MAX"  
+>>>>>>"Freezer Compartment Temperature (°C) - MIN"  
+>>>>>>"Freezer Compartment Temperature (°C) - AVG"  
+>>>>>>"Freezer Compartment Temperature (°C) - MAX"  
+>>>>>>"Holdover, autonomy, or independence time (d) - AVG"  
+>>>>>>"Vaccine Compartment Temperature (°C) - MIN"  
+>>>>>>"Vaccine Compartment Temperature (°C) - AVG"  
+>>>>>>"Vaccine Compartment Temperature (°C) - MAX"  
+>>>>>>"Vaccine Compartment Temperature (°C / hrs) - < 0° C - SUM"  
+>>>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
+>>>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
+>>>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
+>>>>>**Appliance power supply** 
+>>>>>>"AC current drawn by the appliance (A) - MIN"  
+>>>>>>"AC current drawn by the appliance (A) - AVG"  
+>>>>>>"AC current drawn by the appliance (A) - MAX"  
+>>>>>>"AC supply voltage availability (s) - SUM"  
+>>>>>>"AC supply voltage availability (hrs) - SUM"  
+>>>>>>"AC supply voltage to the appliance (V) - MIN"  
+>>>>>>"AC supply voltage to the appliance (V) - AVG"  
+>>>>>>"AC supply voltage to the appliance (V) - MAX"  
+>>>>>>"DC current drawn by the appliance (A) - MIN"  
+>>>>>>"DC current drawn by the appliance (A) - AVG"  
+>>>>>>"DC current drawn by the appliance (A) - MAX"  
+>>>>>>"DC supply voltage to the appliance (V) - MIN"  
+>>>>>>"DC supply voltage to the appliance (V) - AVG"  
+>>>>>>"DC supply voltage to the appliance (V) - MAX"  
+>>>>>>"DC voltage (V) - MIN"  
+>>>>>>"DC voltage (V) - MAX"  
+>>>>>>"Main ON/OFF switch (hrs) - ON - SUM"  
+>>>>>>"Main ON/OFF switch (hrs) - OFF - SUM"  
+>>>>>**Appliance ambience** 
+>>>>>>"Ambient relative humidity (%) - MIN"  
+>>>>>>"Ambient relative humidity (%) - AVG"  
+>>>>>>"Ambient relative humidity (%) - MAX"  
+>>>>>>"Ambient temperature (°C) - MIN"  
+>>>>>>"Ambient temperature (°C) - AVG"  
+>>>>>>"Ambient temperature (°C) - MAX"  
+>>>>>**Compressor performance** 
+>>>>>>"Compressor Electronic Unit temperature (°C) - MIN"  
+>>>>>>"Compressor Electronic Unit temperature (°C) - AVG"  
+>>>>>>"Compressor Electronic Unit temperature (°C) - MAX"  
+>>>>>>"Compressor runtime (s) - SUM"  
+>>>>>>"Compressor runtime (hrs) - SUM"  
+>>>>>>"Compressor speed (rpm) - MIN"  
+>>>>>>"Compressor speed (rpm) - AVG"  
+>>>>>>"Compressor speed (rpm) - MAX"  
+>>>>>>"Secondary Compressor Electronic Unit temperature (°C) - MIN"  
+>>>>>>"Secondary Compressor Electronic Unit temperature (°C) - AVG"  
+>>>>>>"Secondary Compressor Electronic Unit temperature (°C) - MAX"  
+>>>>>>"Secondary Compressor runtime (s) - SUM"  
+>>>>>>"Secondary Compressor runtime (hrs) - SUM"  
+>>>>>>"Secondary Compressor speed (rpm) - MIN"  
+>>>>>>"Secondary Compressor speed (rpm) - AVG"  
+>>>>>>"Secondary Compressor speed (rpm) - MAX"  
+>>>>>**Condenser performance** 
+>>>>>>"Condenser temperature (°C) - MIN"  
+>>>>>>"Condenser temperature (°C) - AVG"  
+>>>>>>"Condenser temperature (°C) - MAX"  
+>>>>>>"Secondary Condenser temperature (°C) - MIN"  
+>>>>>>"Secondary Condenser temperature (°C) - AVG"  
+>>>>>>"Secondary Condenser temperature (°C) - MAX"  
+>>>>>**Logger data** 
+>>>>>>"Logger battery remaining (d) - AVG"  
+>>>>>>"Logger error codes (text) - DLY"  
+>>>>>>"Alarm condition (text) - DLY"  
+>>>>>>"Alarm condition - DCNT - CNT"  
+>>>>>>"Alarm condition - DCNTACK - CNT"  
+>>>>>>"Alarm condition - DOOR - CNT"  
+>>>>>>"Alarm condition - DOORACK - CNT"  
+>>>>>>"Alarm condition - FRZE - CNT"  
+>>>>>>"Alarm condition - FRZEACK - CNT"  
+>>>>>>"Alarm condition - HEAT - CNT"  
+>>>>>>"Alarm condition - HEATACK - CNT"  
+>>>>>>"Alarm condition - POWR - CNT"  
+>>>>>>"Alarm condition - POWRACK - CNT"  
+>>>>>**EMD data** 
+>>>>>>"EMD battery remaining (d) - AVG"  
+>>>>>>"EMD error codes (text) - DLY"  
+>>>>>>"Location accuracy (m) - AVG"  
+>>>>>>"File integrity check (text)"  
+>>>>>**Appliance door/lid** 
+>>>>>>"Door/lid opening (vaccine compartment) (s) - SUM"  
+>>>>>>"Door/lid opening (vaccine compartment) (hrs) - SUM"  
+>>>>>>"Instantaneous door/lid opening (vaccine compartment) (s) - SUM"  
+>>>>>>"Instantaneous door/lid opening (vaccine compartment) (hrs) - SUM"  
+>>>>>>"Number of door/lid openings (vaccine compartment) - CNT"  
+>>>>>>"Door/lid opening (freezer/other compartment) (s) - SUM"  
+>>>>>>"Door/lid opening (freezer/other compartment) (hrs) - SUM"  
+>>>>>>"Instantaneous door/lid opening (freezer compartment) (s) - SUM"  
+>>>>>>"Instantaneous door/lid opening (freezer compartment) (hrs) - SUM"  
+>>>>>>"Number of door/lid openings (freezer/other compartment) - CNT"  
+>>>>>**Fan** 
+>>>>>>"Fan speed (%) - MIN"  
+>>>>>>"Fan speed (%) - AVG"  
+>>>>>>"Fan speed (%) - MAX"  
+>>>>>**Status** 
+>>>>>>"Status"  
+>>>>>**Manufacturer specific data objects** 
+>>>"DC voltage (V) - MAX" / "Number"  
+>>>"DC voltage (V) - MIN" / "Number"  
+>>>>>>"Instant DC current drawn by the appliance, power module 1 (A) - AVG"  
+>>>>>>"Instant DC current drawn by the appliance, power module 2 (A) - AVG"  
+>>>>>>"Instant DC supply voltage to the appliance, power module 1 (V) - AVG"  
+>>>>>>"Instant DC supply voltage to the appliance, power module 2 (V) - AVG"  
+>>>>>>"Temperature freezer sensor (°C) - AVG"  
+>>>>>>"Temperature heater sensor (°C) - AVG"  
+>>>>>>"Temperature recording - EMS data file upload"  
+>>>>>>"Temperature regulation sensor (°C) - AVG"  
+>>>>>>"zdoor"  
+>>>>>>"zsvd"  
+>>>>>>"ztice"  
+>>>>>>"ztlhialarm"  
+>>>>>>"ztloalarm"  
+>>>>>>"ztsur"  
 >>
 >>**12 Fridge-tag**  
 >>>**Basic information**  
@@ -812,64 +1012,129 @@ In addition to the national health facility register and structure (which is ass
 >**8 Customization**: (none)
 
 #### 3.2 Tracked entity type
->**Color**: leave empty  
->**Icon**: leave empty  
->**Description**: leave empty  
->**Enable tracked entity instance audit log**: check (appears as white tick in a blue box)  
->**Minimum number of attributes required to search**: 1  
->**Tracked entity type attributes**: assign the following Tracked entity attributes in this order
->>"Appliance image" / "Image"  
->>"Place of installation" / "Text"  
->>"PQS code category" / "Text"  
->>"PQS code" / "Text"  
->>"Type of appliance" / "Text"  
->>"Company" / "Text"  
->>"Manufactured in" / "Text"  
->>"Manufacturer's reference" / "Text"  
->>"Energy source" / "Text"  
->>"Vaccine storage capacity (litres)" / "Number"  
->>"Vaccine gross volume (litres)" / "Number"  
->>"Freezer gross volume (litres)"  
->>"Production date" / "Date"  
->>"Product number" / "Text"  
->>"GTIN" / "Text"  
->>"Serial number" / "Text"  
->>"GS1 GIAI" / "Text"  
->>"Unique identifier" / "Text"  
->>"Unique identifier scan" / "Text"  
->>"Donated by" / "Text"  
->
+>**Basic information**
+>>**Name \***: "Cold chain appliance - CCE"  
+>>**Short name \***: "Cold chain appliance - CCE"  
+>>**Location type**: "Do not collect location data"  
+>>**Minimum number of attributes required to search**: "1"  
+>>**Maximum number of attributes required to search**: "0"  
+>**Tracked entity type attributes**:
+>>"Address / Details"  
+>>"Address / Product sites"  
+>>"Address / Verification"  
+>>"Ambient temperature during testing (°C)"  
+>>"Appliance PQS code"  
+>>"Appliance PQS device type"  
+>>"Appliance date of production"  
+>>"Appliance identifier"  
+>>"Appliance image"  
+>>"Appliance manufacturer"  
+>>"Appliance manufacturer serial number"  
+>>"Appliance model"  
+>>"Appliance tested at (°C)"  
+>>"Autonomy (hrs:mn)"  
+>>"Climate zone"  
+>>"Comments"  
+>>"Compressor Electronic Unit Manufacturer"  
+>>"Compressor Electronic Unit Product Code"  
+>>"Compressor Electronic Unit Software version"  
+>>"Compressor Electronic Unit production date"  
+>>"Country ID"  
+>>"Country of manufacture"  
+>>"Current"  
+>>"Date of acceptance"  
+>>"EMD PQS code"  
+>>"EMD date of production"  
+>>"EMD identifier"  
+>>"EMD manufacturer"  
+>>"EMD model"  
+>>"EMD serial number"  
+>>"EMD software version"  
+>>"Electronic product information"  
+>>"Email / Details"  
+>>"Email / Verification"  
+>>"Energy consumption continuous power (kwh/24h)"  
+>>"Energy consumption cool down (kwh/24h)"  
+>>"Energy consumption during freezing (kwh/24h)"  
+>>"Energy consumption intermittent power (kwh/24h)"  
+>>"Energy source"  
+>>"External dimensions height (mm)"  
+>>"External dimensions length (mm)"  
+>>"External dimensions width (mm)"  
+>>"File integrity check"
+>>"Freeze protection"
+>>"Freezer net volume"
+>>"Freezer type"
+>>"Freezer's gross volume (l)"
+>>"Fuel and refrigeration cycle"
+>>"Hold over time (hrs:mn)"
+>>"Humidity control"
+>>"Incoterms"
+>>"Lining"
+>>"List of accessories"
+>>"List of spare parts, reference & price"
+>>"Logger PQS code"
+>>"Logger date of production"
+>>"Logger identifier"
+>>"Logger manufacturer"
+>>"Logger model"
+>>"Logger serial number"
+>>"Logger software version"
+>>"Manufacturers"
+>>"Manufacturers reference"
+>>"Minimum order"
+>>"Minimum rated ambient temperature (°C)"
+>>"Note"
+>>"Organization name"
+>>"Performance at (°C)"
+>>"Price 1"
+>>"Price 2"
+>>"Price 3"
+>>"Product description"
+>>"Quality standard"
+>>"Quality standard (other)"
+>>"Refrigerant type"
+>>"Refrigerator vaccine storage capacity (l)"
+>>"Refrigerator's gross volume (l)"
+>>"Relative humidity (max)"
+>>"Relative humidity (min)"
+>>"Secondary Compressor Electronic Unit Manufacturer"
+>>"Secondary Compressor Electronic Unit Product Code"
+>>"Secondary Compressor Electronic Unit Software version"
+>>"Secondary Compressor Electronic Unit production date"
+>>"Shipping volume (m3)"
+>>"Shippng weight (kg)"
+>>"Solar radiation ref period (kwh/m2/day)"
+>>"Specification reference"
+>>"Status"
+>>"Telephone / Details"
+>>"Telephone / Verification"
+>>"Title"
+>>"Unique identifier"
+>>"Units per package"
+>>"Valid until / Details"
+>>"Valid until / Status"
+>>"Verification laboratory"
+>>"Verification report reference"
+>>"Waterpack freezing capacity (kg/24h)"
+>>"Waterpack storage capacity (l)"
+>>"Website address"
+>>"Year of base price"
 >**Display in list**: tag all  
->**Searchable**: tag except for "Appliance image", "Manufactured in" and 
-"Production date"
+>**Searchable**: tag all except for "Appliance image"
 
-#### 3.3 Tracked entity attribute
->**Name \***:
->>"Appliance image" / "Image"  
->>"Company" / "Text"  
->>"Energy source" / "Text"  
->>"Freezer gross volume (litres)" / "Number"  
->>"GS1 GIAI" / "Text"  
->>"GTIN" / "Text"  
->>"Manufactured in" / "Text"  
->>"Manufacturer's reference" / "Text"  
->>"Place of installation" / "Text"  
->>"PQS code" / "Text"  
->>"PQS code category" / "Text"  
->>"Product number" / "Text"  
->>"Production date" / "Date"  
->>"Product number" / "Text"  
->>"Serial number" / "Text"  
->>"Type of appliance" / "Text"  
->>"Unique identifier" / "Text"  
->>"Vaccine gross volume (litres)" / "Number"  
->>"Vaccine storage capacity (litres)" / "Number" 
-> 
->**Name \***: (see above)  
->**Short name \***: same as "Name \*"  
->**Value type**: "Text"  
->**Aggregation type**: "None"  
->**Inherit**: check (appears as a blue tag with a white tick)
+#### 3.3 Tracked entity attributes
+>**Basic information**
+>>**Name \***: "Cold chain appliance - CCE"  
+>>**Short name \***: "Cold chain appliance - CCE"  
+>>**Location type**: "Do not collect location data"  
+>>**Minimum number of attributes required to search**: "1"  
+>>**Maximum number of attributes required to search**: "0"  
+>**Tracked entity type attributes**:
+
+##################
+
+
 
 #### 3.4 Program rules
 >**1 Enter program rule details**  
