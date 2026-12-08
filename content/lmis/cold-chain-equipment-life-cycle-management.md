@@ -30,192 +30,201 @@ Instead of entering temperature data, for example twice a day, it can also be up
 This application is configured as a "Tracker program" which uses only simple, native DHIS2 functionality. The number, description and contents of each of the stages can be very easily customized to national needs without any programming knowledge.
 
 ### Metadata overview
->**1 Data elements - "Tracker"**  
+>**1 Data elements - "Tracker"**
 >>1.1 Data elements
 > 
->**2 Organisation units**  
+>**2 Organisation units**
 >>2.1 Organisation units
 > 
->**3 Programs**  
+>**3 Programs**
 >>3.1 Programs  
 >>3.2 Tracked entity type  
 >>3.3 Tracked entity attribute  
 >>3.4 Program rules  
 >>3.5 Program rule variables  
 > 
->**4 Option sets**  
+>**4 Option sets**
 >>4.1 Option sets  
-
->**5 Other**  
+>
+>**5 Other**
 >>5.1 Legends  
 
 
 ### 1 Data elements
 #### 1.1 Data elements - "Tracker"
->**Name**  
->>"Absolute time in UTC (YYYYMMDDTHHMMSSZ)" / "Text"  
->>"AC current drawn by the appliance (A) - AVG" / "Number"  
->>"AC current drawn by the appliance (A) - MAX" / "Number"  
->>"AC current drawn by the appliance (A) - MIN" / "Number"  
->>"AC supply voltage availability (hrs) - SUM" / "Number"  
->>"AC supply voltage availability (s) - SUM" / "Number"  
->>"AC supply voltage to the appliance (V) - AVG" / "Number"  
->>"AC supply voltage to the appliance (V) - MAX" / "Number"  
->>"AC supply voltage to the appliance (V) - MIN" / "Number"  
->>"Alarm cause" / "Long text"  
->>"Alarm condition - DCNT - CNT" / "Positive or Zero integer"  
->>"Alarm condition - DOOR - CNT" / "Positive or Zero integer"  
->>"Alarm condition - FRZE - CNT" / "Positive or Zero integer"  
->>"Alarm condition - HEAT - CNT" / "Positive or Zero integer"  
->>"Alarm condition - POWR - CNT" / "Positive or Zero integer"  
->>"Alarm condition (text) - DLY" / "Text"  
->>"Alarm condition (text) - DLY" / "Text"  
->>"Alarm corrective action" / "Long text"  
->>"Alarm escalated to supervisor" / "Yes/No"  
->>"Alarm reported - count" / "Positive or Zero integer"  
->>"Alarm resolved" / "Yes/No"  
->>"Alarm type" / "Text"  
->>"Ambient relative humidity (%) - AVG" / "Number"  
->>"Ambient relative humidity (%) - MAX" / "Number"  
->>"Ambient relative humidity (%) - MIN" / "Number"  
->>"Ambient temperature (°C) - AVG" / "Number"  
->>"Ambient temperature (°C) - MAX" / "Number"  
->>"Ambient temperature (°C) - MIN" / "Number"  
->>"Appliance functional 0/1"  
->>"Appliance functional/non-functional" / Option set "Appliance functional / non-functional"  
->>"Assessment of technical fault" / "Long text"  
->>"Audible or visible alarm" / Option set "Audible or visible alarm"  
->>"Clean refrigerator with water and mild detergent" / "Yes/No"  
->>"Clean the grill on the side of the refrigerator" / "Yes/No"  
->>"Cold chain appliance installation report" / "Long text"  
->>"Cold chain technician" / "User name"  
->>"Compartment relative humidity (%) - AVG" / "Number"  
->>"Compartment relative humidity (%) - MAX" / "Number"  
->>"Compartment relative humidity (%) - MIN" / "Number"  
->>"Compressor Electronic Unit temperature (°C) - AVG" / "Number"  
->>"Compressor Electronic Unit temperature (°C) - MAX" / "Number"  
->>"Compressor Electronic Unit temperature (°C) - MIN" / "Number"  
->>"Compressor runtime (hrs) - SUM" / "Number"  
->>"Compressor runtime (s) - SUM" / "Number"  
->>"Compressor speed (rpm) - AVG" / "Number"  
->>"Compressor speed (rpm) - MAX" / "Number"  
->>"Compressor speed (rpm) - MIN" / "Number"  
->>"Condenser temperature (°C) - AVG" / "Number"  
->>"Condenser temperature (°C) - MAX" / "Number"  
->>"Condenser temperature (°C) - MIN" / "Number"  
->>"Corrective action - count" / "Positive or Zero integer"  
->>"Daily inspection completed" / "Yes/No"  
->>"DC current drawn by the appliance (A) - AVG" / "Number"  
->>"DC current drawn by the appliance (A) - MAX" / "Number"  
->>"DC current drawn by the appliance (A) - MIN" / "Number"  
->>"DC supply voltage to the appliance (V) - AVG" / "Number"  
->>"DC supply voltage to the appliance (V) - MAX" / "Number"  
->>"DC supply voltage to the appliance (V) - MIN" / "Number"  
->>"DC voltage (V) - MAX" / "Number"  
->>"DC voltage (V) - MIN" / "Number"  
->>"Defect image" / "Image"  
->>"Door/lid opening (freezer/other compartment) (hrs) - SUM" / "Number"  
->>"Door/lid opening (freezer/other compartment) (s) - SUM" / "Number"  
->>"Door/lid opening (vaccine compartment) (hrs) - SUM" / "Number"  
->>"Door/lid opening (vaccine compartment) (s) - SUM" / "Number"  
->>"EMD battery remaining (d) - AVG" / "Number"  
->>"EMD error codes (text) - DLY" / "Text"  
->>"Equipment removed from cold chain appliance inventory" / "Yes/No"  
->>"Equipment restored to service" / "Yes/No"  
->>"Events" / "Text"  
->>"Fan speed (%) - AVG" / "Number"  
->>"Fan speed (%) - MAX" / "Number"  
->>"Fan speed (%) - MIN" / "Number"  
->>"File integrity check (text)" / "Text"  
->>"Freezer Compartment Temperature (°C) - AVG" / "Number"  
->>"Freezer Compartment Temperature (°C) - MAX" / "Number"  
->>"Freezer Compartment Temperature (°C) - MIN" / "Number"  
->>"Holdover, autonomy, or independence time (d) - AVG" / "Number"  
->>"Instant DC current drawn by the appliance, power module 1 (A) - AVG" / "Number"  
->>"Instant DC current drawn by the appliance, power module 2 (A) - AVG" / "Number"  
->>"Instant DC supply voltage to the appliance, power module 1 (V) - AVG" / "Number"  
->>"Instant DC supply voltage to the appliance, power module 2 (V) - AVG" / "Number"  
->>"Instantaneous door/lid opening (freezer compartment) (hrs) - SUM" / "Number"  
->>"Instantaneous door/lid opening (freezer compartment) (s) - SUM" / "Number"  
->>"Instantaneous door/lid opening (vaccine compartment) (hrs) - SUM" / "Number"  
->>"Instantaneous door/lid opening (vaccine compartment) (s) - SUM" / "Number"  
->>"Interventions" / "Long text"  
->>"Lid gasket checked for sealing when the lid is closed" / "Yes/No"  
->>"Location accuracy (m) - AVG" / "Number"  
->>"Logger battery remaining (d) - AVG" / "Number"  
->>"Logger error codes (text) - DLY" / "Text"  
->>"Main ON/OFF switch (hrs) - OFF - SUM" / "Number"  
->>"Main ON/OFF switch (hrs) - ON - SUM" / "Number"  
->>"Method of disposal" / "Long text"  
->>"Monthly preventive maintenance - count" / "Positive or Zero integer"  
->>"Number of door/lid openings (freezer/other compartment) - CNT" / "Number"  
->>"Number of door/lid openings (vaccine compartment) - CNT" / "Number"  
->>"Reason for disposal" / "Long text"  
->>"Reason for repair request" / "Long text"  
->>"Received at" / "Organisation unit"  
->>"Received from" / "Organisation unit"  
->>"Relative Time (DDDDHHMMSS)" / "Text"  
->>"Repair request - count" / "Positive or Zero integer"  
->>"Repair request completed" / "Date"  
->>"Repair request submitted" / "Yes/No"  
->>"RTC Wakeup (DDDDHHMMSS)" / "Text"  
->>"Secondary Compressor Electronic Unit temperature (°C) - AVG" / "Number"  
->>"Secondary Compressor Electronic Unit temperature (°C) - MAX" / "Number"  
->>"Secondary Compressor Electronic Unit temperature (°C) - MIN" / "Number"  
->>"Secondary Compressor runtime (hrs) - SUM" / "Number"  
->>"Secondary Compressor runtime (s) - SUM" / "Number"  
->>"Secondary Compressor speed (rpm) - AVG" / "Number"  
->>"Secondary Compressor speed (rpm) - MAX" / "Number"  
->>"Secondary Compressor speed (rpm) - MIN" / "Number"  
->>"Secondary Condenser temperature (°C) - AVG" / "Number"  
->>"Secondary Condenser temperature (°C) - MAX" / "Number"  
->>"Secondary Condenser temperature (°C) - MIN" / "Number"  
->>"Sent from" / "Organisation unit"  
->>"Status - Lower alarm limit - Numeric" / "Number"  
->>"Status - Lower alarm limit" / "Text"  
->>"Status - Upper alarm limit - Numeric" / "Number"  
->>"Status - Upper alarm limit" / "Text"  
->>"Status" / "Text"  
->>"Technical fault resolved" / "Yes/No"  
->>"Temperature freezer sensor (°C) - AVG" / "Number"  
->>"Temperature heater sensor (°C) - AVG" / "Number"  
->>"Temperature recording - EMS data file upload" / "File"  
->>"Temperature recording - manual - AVG" / "Number"  
->>"Temperature recording - manual - MAX" / "Number"  
->>"Temperature recording - manual - MIN" / "Number"  
->>"Temperature regulation sensor (°C) - AVG" / "Number"  
->>"Total high alarm time (hh:mm) - Numeric" / "Number"  
->>"Total high alarm time (hh:mm)" / "Time"  
->>"Total low alarm time (hh:mm) - Numeric" / "Number"  
->>"Total low alarm time (hh:mm)" / "Time"  
->>"Total time above 8.0°C (hh:mm)" / "Time"  
->>"Total time above 8°C (hh:mm) - Numeric" / "Number"  
->>"Total time below -0.5°C (hh:mm) - Numeric" / "Number"  
->>"Total time below -0.5°C (hh:mm)" / "Time"  
->>"Transferred to" / "Organisation unit"  
->>"Urgency of repair request" / "Long text"  
->>"Vaccine Compartment Temperature (°C / hrs) - < 0° C - SUM" / "Number"  
->>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM" / "Number"  
->>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM" / "Number"  
->>"Water droplets wiped off from the inside wall" / "Yes/No"  
->>"Water removed at the bottom of the refrigerator" / "Yes/No"  
->>"Weekly preventive maintenance - count" / "Positive or Zero integer"  
->**Short name \(*)**: same as "Name (\*) - CCE"  
->**Domain Type \(*)**: "Tracker"  
->**Value type \(*)**: see above  
->**Aggregation type (*)**: "None"  
+>**Name \*:**
+>>**Basic information**
+>>>"Absolute time in UTC (YYYYMMDDTHHMMSSZ)" / "Text"  
+>>>"AC current drawn by the appliance (A) - AVG" / "Number"  
+>>>"AC current drawn by the appliance (A) - MAX" / "Number"  
+>>>"AC current drawn by the appliance (A) - MIN" / "Number"  
+>>>"AC supply voltage availability (hrs) - SUM" / "Number"  
+>>>"AC supply voltage availability (s) - SUM" / "Number"  
+>>>"AC supply voltage to the appliance (V) - AVG" / "Number"  
+>>>"AC supply voltage to the appliance (V) - MAX" / "Number"  
+>>>"AC supply voltage to the appliance (V) - MIN" / "Number"  
+>>>"Alarm cause" / "Long text"  
+>>>"Alarm condition - DCNT - CNT" / "Positive or Zero integer"  
+>>>"Alarm condition - DOOR - CNT" / "Positive or Zero integer"  
+>>>"Alarm condition - FRZE - CNT" / "Positive or Zero integer"  
+>>>"Alarm condition - HEAT - CNT" / "Positive or Zero integer"  
+>>>"Alarm condition - POWR - CNT" / "Positive or Zero integer"  
+>>>"Alarm condition (text) - DLY" / "Text"  
+>>>"Alarm condition (text) - DLY" / "Text"  
+>>>"Alarm corrective action" / "Long text"  
+>>>"Alarm escalated to supervisor" / "Yes/No"  
+>>>"Alarm reported - count" / "Positive or Zero integer"  
+>>>"Alarm resolved" / "Yes/No"  
+>>>"Alarm type" / "Text"  
+>>>"Ambient relative humidity (%) - AVG" / "Number"  
+>>>"Ambient relative humidity (%) - MAX" / "Number"  
+>>>"Ambient relative humidity (%) - MIN" / "Number"  
+>>>"Ambient temperature (°C) - AVG" / "Number"  
+>>>"Ambient temperature (°C) - MAX" / "Number"  
+>>>"Ambient temperature (°C) - MIN" / "Number"  
+>>>"Appliance functional 0/1"  
+>>>"Appliance functional/non-functional" / Option set "Appliance functional / non-functional"  
+>>>"Assessment of technical fault" / "Long text"  
+>>>"Audible or visible alarm" / Option set "Audible or visible alarm"  
+>>>"Clean refrigerator with water and mild detergent" / "Yes/No"  
+>>>"Clean the grill on the side of the refrigerator" / "Yes/No"  
+>>>"Cold chain appliance installation report" / "Long text"  
+>>>"Cold chain technician" / "User name"  
+>>>"Compartment relative humidity (%) - AVG" / "Number"  
+>>>"Compartment relative humidity (%) - MAX" / "Number"  
+>>>"Compartment relative humidity (%) - MIN" / "Number"  
+>>>"Compressor Electronic Unit temperature (°C) - AVG" / "Number"  
+>>>"Compressor Electronic Unit temperature (°C) - MAX" / "Number"  
+>>>"Compressor Electronic Unit temperature (°C) - MIN" / "Number"  
+>>>"Compressor runtime (hrs) - SUM" / "Number"  
+>>>"Compressor runtime (s) - SUM" / "Number"  
+>>>"Compressor speed (rpm) - AVG" / "Number"  
+>>>"Compressor speed (rpm) - MAX" / "Number"  
+>>>"Compressor speed (rpm) - MIN" / "Number"  
+>>>"Condenser temperature (°C) - AVG" / "Number"  
+>>>"Condenser temperature (°C) - MAX" / "Number"  
+>>>"Condenser temperature (°C) - MIN" / "Number"  
+>>>"Corrective action - count" / "Positive or Zero integer"  
+>>>"Daily inspection completed" / "Yes/No"  
+>>>"DC current drawn by the appliance (A) - AVG" / "Number"  
+>>>"DC current drawn by the appliance (A) - MAX" / "Number"  
+>>>"DC current drawn by the appliance (A) - MIN" / "Number"  
+>>>"DC supply voltage to the appliance (V) - AVG" / "Number"  
+>>>"DC supply voltage to the appliance (V) - MAX" / "Number"  
+>>>"DC supply voltage to the appliance (V) - MIN" / "Number"  
+>>>"DC voltage (V) - MAX" / "Number"  
+>>>"DC voltage (V) - MIN" / "Number"  
+>>>"Defect image" / "Image"  
+>>>"Door/lid opening (freezer/other compartment) (hrs) - SUM" / "Number"  
+>>>"Door/lid opening (freezer/other compartment) (s) - SUM" / "Number"  
+>>>"Door/lid opening (vaccine compartment) (hrs) - SUM" / "Number"  
+>>>"Door/lid opening (vaccine compartment) (s) - SUM" / "Number"  
+>>>"EMD battery remaining (d) - AVG" / "Number"  
+>>>"EMD error codes (text) - DLY" / "Text"  
+>>>"Equipment removed from cold chain appliance inventory" / "Yes/No"  
+>>>"Equipment restored to service" / "Yes/No"  
+>>>"Events" / "Text"  
+>>>"Fan speed (%) - AVG" / "Number"  
+>>>"Fan speed (%) - MAX" / "Number"  
+>>>"Fan speed (%) - MIN" / "Number"  
+>>>"File integrity check (text)" / "Text"  
+>>>"Freezer Compartment Temperature (°C) - AVG" / "Number"  
+>>>"Freezer Compartment Temperature (°C) - MAX" / "Number"  
+>>>"Freezer Compartment Temperature (°C) - MIN" / "Number"  
+>>>"Holdover, autonomy, or independence time (d) - AVG" / "Number"  
+>>>"Instant DC current drawn by the appliance, power module 1 (A) - AVG" / "Number"  
+>>>"Instant DC current drawn by the appliance, power module 2 (A) - AVG" / "Number"  
+>>>"Instant DC supply voltage to the appliance, power module 1 (V) - AVG" / "Number"  
+>>>"Instant DC supply voltage to the appliance, power module 2 (V) - AVG" / "Number"  
+>>>"Instantaneous door/lid opening (freezer compartment) (hrs) - SUM" / "Number"  
+>>>"Instantaneous door/lid opening (freezer compartment) (s) - SUM" / "Number"  
+>>>"Instantaneous door/lid opening (vaccine compartment) (hrs) - SUM" / "Number"  
+>>>"Instantaneous door/lid opening (vaccine compartment) (s) - SUM" / "Number"  
+>>>"Interventions" / "Long text"  
+>>>"Lid gasket checked for sealing when the lid is closed" / "Yes/No"  
+>>>"Location accuracy (m) - AVG" / "Number"  
+>>>"Logger battery remaining (d) - AVG" / "Number"  
+>>>"Logger error codes (text) - DLY" / "Text"  
+>>>"Main ON/OFF switch (hrs) - OFF - SUM" / "Number"  
+>>>"Main ON/OFF switch (hrs) - ON - SUM" / "Number"  
+>>>"Method of disposal" / "Long text"  
+>>>"Monthly preventive maintenance - count" / "Positive or Zero integer"  
+>>>"Number of door/lid openings (freezer/other compartment) - CNT" / "Number"  
+>>>"Number of door/lid openings (vaccine compartment) - CNT" / "Number"  
+>>>"Reason for disposal" / "Long text"  
+>>>"Reason for repair request" / "Long text"  
+>>>"Received at" / "Organisation unit"  
+>>>"Received from" / "Organisation unit"  
+>>>"Relative Time (DDDDHHMMSS)" / "Text"  
+>>>"Repair request - count" / "Positive or Zero integer"  
+>>>"Repair request completed" / "Date"  
+>>>"Repair request submitted" / "Yes/No"  
+>>>"Secondary Compressor Electronic Unit temperature (°C) - AVG" / "Number"  
+>>>"Secondary Compressor Electronic Unit temperature (°C) - MAX" / "Number"  
+>>>"Secondary Compressor Electronic Unit temperature (°C) - MIN" / "Number"  
+>>>"Secondary Compressor runtime (hrs) - SUM" / "Number"  
+>>>"Secondary Compressor runtime (s) - SUM" / "Number"  
+>>>"Secondary Compressor speed (rpm) - AVG" / "Number"  
+>>>"Secondary Compressor speed (rpm) - MAX" / "Number"  
+>>>"Secondary Compressor speed (rpm) - MIN" / "Number"  
+>>>"Secondary Condenser temperature (°C) - AVG" / "Number"  
+>>>"Secondary Condenser temperature (°C) - MAX" / "Number"  
+>>>"Secondary Condenser temperature (°C) - MIN" / "Number"  
+>>>"Sent from" / "Organisation unit"  
+>>>"Status - Lower alarm limit - Numeric" / "Number"  
+>>>"Status - Lower alarm limit" / "Text"  
+>>>"Status - Upper alarm limit - Numeric" / "Number"  
+>>>"Status - Upper alarm limit" / "Text"  
+>>>"Status" / "Text"  
+>>>"Technical fault resolved" / "Yes/No"  
+>>>"Temperature freezer sensor (°C) - AVG" / "Number"  
+>>>"Temperature heater sensor (°C) - AVG" / "Number"  
+>>>"Temperature recording - EMS data file upload" / "File"  
+>>>"Temperature recording - manual - AVG" / "Number"  
+>>>"Temperature recording - manual - MAX" / "Number"  
+>>>"Temperature recording - manual - MIN" / "Number"  
+>>>"Temperature regulation sensor (°C) - AVG" / "Number"  
+>>>"Total high alarm time (hh:mm) - Numeric" / "Number"  
+>>>"Total high alarm time (hh:mm)" / "Time"  
+>>>"Total low alarm time (hh:mm) - Numeric" / "Number"  
+>>>"Total low alarm time (hh:mm)" / "Time"  
+>>>"Total time above 8.0°C (hh:mm)" / "Time"  
+>>>"Total time above 8°C (hh:mm) - Numeric" / "Number"  
+>>>"Total time below -0.5°C (hh:mm) - Numeric" / "Number"  
+>>>"Total time below -0.5°C (hh:mm)" / "Time"  
+>>>"Transferred to" / "Organisation unit"  
+>>>"Urgency of repair request" / "Long text"  
+>>>"Vaccine Compartment Temperature (°C / hrs) - < 0° C - SUM" / "Number"  
+>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM" / "Number"  
+>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM" / "Number"  
+>>>"Water droplets wiped off from the inside wall" / "Yes/No"  
+>>>"Water removed at the bottom of the refrigerator" / "Yes/No"  
+>>>"Weekly preventive maintenance - count" / "Positive or Zero integer"  
+>>**Short name \***: same as "Name \* - CCE"  
+>>**Code**: "[EMS_[PQS data field]_[Aggregation]]" for example "EMS_ACCD_AVG"  
+>**Data collection**
+>>**Domain Type \***: "Tracker"  
+>>**Value type**: see above  
+>>**Aggregation type**: "Sum"  
+>>**Store zero data values**: (tag)
+>**Disaggregation and Option sets**
+>>**Category combination \***: "None"
+>**Legend set**: (none)
+>**Aggregation levels**
+>>**Aggregation level(s)**: "Facility"
+>**Groups**: (none)
 
 ### 2 Organisation units
 #### 2.1 Organisation units
->In addition to the national health facility register and structure, one OU is configured for the PQS catalogue repository:  
->**Name (*)**: "World Health Organization PQS catalogue"  
->**Short name (*)**: "WHO PQS catalogue"
+In addition to the national health facility register and structure (which is assumed to be configured in the country and for details are not provided), one OU is configured for the PQS catalogue repository:  
+>**Name \***: "World Health Organization PQS catalogue"  
+>**Short name \***: "WHO PQS catalogue"
 
 ### 3 Programs
 #### 3.1 Program
 >**1 Program details**
->>**Name (*)**: "Cold chain appliance lifecycle management - CCE"  
->>**Short name (*)**: " Cold chain appliance lifecycle management - CCE"  
+>>**Name \***: "Cold chain appliance lifecycle management - CCE"  
+>>**Short name \***: " Cold chain appliance lifecycle management - CCE"  
 >>**Code**: "LMIS_CCE"  
 >>**Color**: "#64B5F6"  
 >>**Icon**: "cold chain outline"  
@@ -223,14 +232,14 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>**Minimum number of attributes required to search**: "1"  
 >>**Maximum number of attributes required to search**: "0"  
 >>**Start page in web Capture app**: "List of enrolled tracked entities"  
-
+>
 >**2 Enrollment: Settings**  
->>**Tracked entity type (*)**: select "Cold chain appliance"  
->>**Allow enrollment dates in the future**: "tag"
+>>**Tracked entity type \***: select "Cold chain appliance"  
+>>**Allow enrollment dates in the future**: "tag"  
 >>**Do not create overdue events when automatically creating program stage events**: "tag"
-
+>
 >**3 Enrollment: Data**  
->>*Note that the list below only includes the Tracked entity attributes which are not yet included in the Tracked entity type (which appear inactive) and which have to be added.*
+>>*Note that the list below only includes the Tracked entity attributes which are not yet included in the Tracked entity type (which appear inactive) and which have to be added.*  
 >>**Selected Tracked entity attributes**:
 >>>>"Location / GIS Coordinates / Latitude"  
 >>>>"Location / GIS Coordinates / Longitude"  
@@ -242,36 +251,177 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>>"Unique identifier"  
 >>>>"Donor name"  
 >>>>"Date of donation"  
->>**Manage attributes - Searchable**: "tag all"
->>**Display in list**: "tag all"
->>**Desktop Display**: "Default"
->>**Mobile Display**: "Default"
-
+>>**Manage attributes - Searchable**: "tag all"  
+>>**Display in list**: "tag all"  
+>>**Desktop Display**: "Default"  
+>>**Mobile Display**: "Default"  
+>
 >**4 Enrollment: Form**
 >>**Section form**
->>>**Name** 
->>>>"PQS - Details"  
->>>>"PQS - Specifications - Product specifications main"  
->>>>"PQS - Specifications - Product specifications additional refrigerator"  
->>>>"PQS- Specifications - Product specifications additional freezer"  
->>>>"PQS - Specifications - Field group 1"  
->>>>"PQS - Specifications - Price and shipping"  
->>>>"PQS - Specifications - Quality standard"  
->>>>"PQS - Specifications - Verification"  
->>>>"PQS - Product sites"  
->>>>"PQS - Status"  
->>>>"EMS - Appliance"  
->>>>"EMS - Logger"  
->>>>"EMS - Equipment Monitoring Device (EMD)"  
->>>>"EMS - Compressor Electronic Unit"  
->>>>"EMS - Location"  
->>>>"Facility specific information"  
-
->**5 Program Stages**  
-
+>>>**1 PQS-Details**
+>>>>**Section setup**
+>>>>>**Name \***: "PQS - Details"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Appliance identifier"  
+>>>>>>"Title"  
+>>>>>>"Appliance image"  
+>>>>>>"Appliance PQS code"  
+>>>>>>"Appliance model"  
+>>>>>>"Status"  
+>>>>>>"Date of acceptance"  
+>>>>>>"Appliance PQS device type"  
+>>>>>>"Product description"  
+>>>>>>"Appliance manufacturer"  
+>>>>>>"Manufacturers reference"  
+>>>>>>"Country of manufacture"  
+>>>>>>"Address / Details"  
+>>>>>>"Telephone / Details"  
+>>>>>>"Email / Details"  
+>>>>>>"Website address"  
+>>>>>>"Valid until / Details"  
+>>>
+>>>**2 PQS - Specifications - Product specifications main**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**3 PQS - Specifications - Product specifications additional refrigerator**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**4 PQS - Specifications - Product specifications additional freezer**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**5 PQS - Specifications - Field group 1**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**6 PQS - Specifications - Price and shipping**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**7 PQS - Specifications - Quality standard**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**8 PQS - Specifications - Verification**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**9 PQS - Product sites**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**10 PQS - Status**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**11 EMS - Appliance**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**12 EMS - Logger**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**13 EMS - Equipment Monitoring Device (EMD)**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**14 EMS - Compressor Electronic Unit**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**15 EMS - Location**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>>>
+>>>**16 Facility specific information**
+>>>>**Section setup**
+>>>>>**Name \***: "Xx"  
+>>>>>**Desktop display \***: "Listing"  
+>>>>>**Mobile display \***: "Listing"  
+>>>>**Section tracked entity attributes**
+>>>>>**Selected tracked entity attributes**:
+>>>>>>"Xx"  
+>
+>**5 Program Stages**
 >>**1 Appliance transfer**  
 >>>**Basic information**  
->>>>**Name**: "Appliance transfer"  
+>>>>**Name \***: "Appliance transfer"  
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
@@ -292,8 +442,8 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
->>**1 Appliance installation**  
+>>
+>>**2 Appliance installation**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance installation"  
 >>>**Data entry options**  
@@ -313,7 +463,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**3 Daily inspection**  
 >>>**Basic information**  
 >>>>**Name**: "Daily inspection"  
@@ -336,7 +486,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**4 Temperature recording**  
 >>>**Basic information**  
 >>>>**Name**: "Temperature recording"  
@@ -360,7 +510,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**5 Appliance alarm**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance alarm"  
@@ -386,7 +536,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**6 Weekly preventive maintenace**  
 >>>**Basic information**  
 >>>>**Name**: "Weekly preventive maintenance"  
@@ -410,7 +560,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**7 Monthly preventive maintenance**  
 >>>**Basic information**  
 >>>>**Name**: "Monthly preventive maintenance"  
@@ -433,7 +583,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**8 Repair request**  
 >>>**Basic information**  
 >>>>**Name**: "Repair request"  
@@ -460,7 +610,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**9 Corrective maintenance**  
 >>>**Basic information**  
 >>>>**Name**: "Corrective maintenance"  
@@ -485,7 +635,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**10 Appliance disposal**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance disposal"  
@@ -508,7 +658,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>>
 >>**11 Equipment Monitoring System (EMS) data**  
 >>>**Basic information**  
 >>>>**Name**: "Equipment Monitoring System (EMS) data"  
@@ -619,7 +769,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
-
+>>
 >>**12 Fridge-tag**  
 >>>**Basic information**  
 >>>>**Name**: "Fridge-tag"  
@@ -650,23 +800,16 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
-
+>
 >**6 Notifications**
->>**Xx**: "Xx"
->>**Xx**: "Xx"
->>**Xx**: "Xx"
-
-
+>>**Notifications**: (none)
+>
 >**7 Access and Sharing**
->>**Xx**: "Xx"
->>**Xx**: "Xx"
->>**Xx**: "Xx"
-
-
->**8 Customization**
->>**Xx**: "Xx"
->>**Xx**: "Xx"
->>**Xx**: "Xx"
+>>**Access level**: "Open"
+>>**Organisation unit access**: assign acces as needed but include "World Health Organization PQS catalogue"
+>>**Role access**: (configure specifically if required)
+>
+>**8 Customization**: (none)
 
 #### 3.2 Tracked entity type
 >**Color**: leave empty  
@@ -701,7 +844,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 "Production date"
 
 #### 3.3 Tracked entity attribute
->**Name (*)**:
+>**Name \***:
 >>"Appliance image" / "Image"  
 >>"Company" / "Text"  
 >>"Energy source" / "Text"  
@@ -722,16 +865,16 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>"Vaccine gross volume (litres)" / "Number"  
 >>"Vaccine storage capacity (litres)" / "Number" 
 > 
->**Name (*)**: (see above)  
->**Short name (*)**: same as "Name \(*)"  
+>**Name \***: (see above)  
+>**Short name \***: same as "Name \*"  
 >**Value type**: "Text"  
 >**Aggregation type**: "None"  
 >**Inherit**: check (appears as a blue tag with a white tick)
 
 #### 3.4 Program rules
 >**1 Enter program rule details**  
->>**Program (*)**: "Cold chain appliance lifecycle management"  
->>**Name (*)**: "GS1 GIAI specifications"  
+>>**Program \***: "Cold chain appliance lifecycle management"  
+>>**Name \***: "GS1 GIAI specifications"  
 >>**Description**: "Parses the GS1 GIAI, "extracts" GTIN, serialized number and production date and writes them to the respective attribute fields".  
 >
 >**2 Enter program rule expression**  
@@ -740,23 +883,23 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**3 Define program rule actions**  
 >>**Action details**   
 >>>**GTIN**  
->>>>**Action (*)**: "Assign to"  
+>>>>**Action \***: "Assign to"  
 >>>>**Tracked entity attribute to assign to**: "GTIN"  
 >>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'gtin', A{GS1 GIAI})"
 >>>
 >>>**Production date**  
->>>>**Action (*)**: "Assign to"   
+>>>>**Action \***: "Assign to"   
 >>>>Tracked entity attribute to assign to: "Production date"  
 >>>>Expression to evaluate and assign: "d2:extractDataMatrixValue( 'production date', A{GS1 GIAI})"
 >>>
 >>>**Serial number**
->>>>**Action (*)**: "Assign to"  
+>>>>**Action \***: "Assign to"  
 >>>>**Tracked entity attribute to assign to**: "Serial number"  
 >>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'serial number', A{GS1 GIAI})"
 
 #### 3.5 Program rule variables
->**Name \(*)**: "GS1 GIAI"  
->**Source type (*)**: "Tracked entity attribute"  
+>**Name \***: "GS1 GIAI"  
+>**Source type \***: "Tracked entity attribute"  
 >**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
 
 ### 4 Option sets
@@ -764,39 +907,39 @@ This application is configured as a "Tracker program" which uses only simple, na
 >**1 Alarm type**  
 >>**Basic Information**  
 >>>**Name**: "Alarm type"  
->>>**Value type \(*)**: "Text" 
+>>>**Value type**: "Text" 
 >> 
 >>**OPTIONS**  
 >>>**1 Audible alarm**
->>>>**Name \(*)**: "Audible alarm"  
->>>>**Code \(*)**: "Audible alarm"  
+>>>>**Name \***: "Audible alarm"  
+>>>>**Code**: "Audible alarm"  
 >>>
 >>>**2 Visual alarm**
->>>>**Name \(*)**: "Visual alarm"  
->>>>**Code \(*)**: "Visual alarm"  
+>>>>**Name \***: "Visual alarm"  
+>>>>**Code**: "Visual alarm"  
 >>>
 >>>**3 Mobile app notification**
->>>>**Name \(*)**: "Mobile app notification"  
->>>>**Code \(*)**: "Mobile app notification"  
+>>>>**Name \***: "Mobile app notification"  
+>>>>**Code**: "Mobile app notification"  
 >
 >**2 Appliance functional / non-functional**  
 >>**Basic Information**  
->>>**Name**: "Appliance functional / non-functional"  
->>>**Value type \(*)**: "Text" 
+>>>**Name \***: "Appliance functional / non-functional"  
+>>>**Value type**: "Text" 
 >> 
 >>**OPTIONS**  
 >>>**1 Functional**
->>>>**Name \(*)**: "Functional"  
->>>>**Code \(*)**: "Functional"  
+>>>>**Name \***: "Functional"  
+>>>>**Code**: "Functional"  
 >>>
 >>>**2 Non-functional**
->>>>**Name \(*)**: "Non-functional"  
->>>>**Code \(*)**: "Non-functional"  
+>>>>**Name \***: "Non-functional"  
+>>>>**Code**: "Non-functional"  
 
 ### 5 Other
 #### 5.1 Legends
 >**1 Alarm count**
->**Name \(*)**: "Alarm count"  
+>**Name \***: "Alarm count"  
 >>**1 No alarms**  
 >>>**Name**: "No alarms"  
 >>>**Start value**: "0"  
@@ -822,7 +965,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Color code**: "#9904A5" (purple)  
 >
 >**2 Cold chain appliance - temperature ranges**
->**Name \(*)**: "Cold chain appliance - temperature ranges"  
+>**Name \***: "Cold chain appliance - temperature ranges"  
 >>**1 At or below 0° Celsius**  
 >>>**Name**: "At or below 0° Celsius"  
 >>>**Start value**: "-273.15"  
@@ -848,7 +991,7 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>**Color code**: "#FFA500" (orange)  
 >
 >**3 Functional / non-functional**
->**Name \(*)**: "Functional / non-functional"  
+>**Name \***: "Functional / non-functional"  
 >>**1 Non-functional alarms**  
 >>>**Name**: "Non-functional"  
 >>>**Start value**: "0"  
