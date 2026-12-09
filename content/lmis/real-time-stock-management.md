@@ -404,11 +404,11 @@ Note that the Category option names are intentionally kept short to reduce the o
 >>>Stock on hand
 
 #### 1.3 Category combination
->**Name \(*)**: **RTS - Monthly stock report**  
->**Short name \(*)**: "RTS - Monthly stock report"  
->**Data dimension type \(*)**: "Disaggregation"  
->**Skip category total in report \(*)**: check (appears as white tick in a blue square)   
->**Categories**: "RTS - Monthly stock report"
+**Name \(*)**: **RTS - Monthly stock report**  
+**Short name \(*)**: "RTS - Monthly stock report"  
+**Data dimension type \(*)**: "Disaggregation"  
+**Skip category total in report \(*)**: check (appears as white tick in a blue square)   
+**Categories**: "RTS - Monthly stock report"
 
 ### 2 Data element
 Data elements represent the items (healthcare products) for which logistics data is recorded and managed.
@@ -427,15 +427,15 @@ Data elements which have been created and used cannot be deleted from the databa
 
 #### 2.1 Data element - "Aggregate"
 Below the configuration for a single Data Element is presented which needs to be applied to each item in the required item catalogue.
->**Name \(*)**: "DORAALBE4T - ALBENDAZOLE, 400 mg, tab. MTH"  
->**Short name \(*)**: "DORAALBE4T - ALBENDAZOLE, 400 mg, tab. MTH"
->**Code \(*)**:  "DORAALBE4T - MTH"
->**Domain Type \(*)**: "Aggregate"  
->**Value type \(*)**: "Positive or Zero Integer"  
->**Aggregation type (*)**: "Sum"  
->**Store zero data values**: tag (appears as white tick in a blue square) 
->**Category combination \(*)**: "RTS - Monthly stock report"  
->**Aggregation levels**: "Facility"  
+**Name \(*)**: "DORAALBE4T - ALBENDAZOLE, 400 mg, tab. MTH"  
+**Short name \(*)**: "DORAALBE4T - ALBENDAZOLE, 400 mg, tab. MTH"
+**Code \(*)**:  "DORAALBE4T - MTH"
+**Domain Type \(*)**: "Aggregate"  
+**Value type \(*)**: "Positive or Zero Integer"  
+**Aggregation type (*)**: "Sum"  
+**Store zero data values**: tag (appears as white tick in a blue square) 
+**Category combination \(*)**: "RTS - Monthly stock report"  
+**Aggregation levels**: "Facility"  
 
 #### 2.2 Data element - "Tracker"
 These Data elements are required for configuring the Program stages of the DHIS2-RTS Tracker Program. Note that the Data element names must not have any prefixes or suffixes as these are redundant and will appear in the Line Listing.
@@ -509,14 +509,14 @@ These Data elements are required for configuring the Program stages of the DHIS2
 The creation of Data element groups is a DHIS2 best practice but also a precondition for using the "Group Predictor" functionality which allows using a placeholder and the Data element group ID for creating a single Predictor which is automatically applied to all Data elements in the respective Data element group. For example for calculating the stock coverage time.
 
 >**1 Stock item list - DAY**  
->**Name \(*)**: "Stock item list - DAY"  
->**Short name \(*)**: "Stock item list - DAY"
->**Data elements \(*)**: *select all Data elements with the "DAY" suffix"*    
->****
+>>**Name \(*)**: "Stock item list - DAY"  
+>>**Short name \(*)**: "Stock item list - DAY"
+>>**Data elements \(*)**: *select all Data elements with the "DAY" suffix"*    
+>
 >**2 Stock item list - MTH**  
->**Name \(*)**: "Stock item list - MTH"  
->**Short name \(*)**: "Stock item list - MTH"
->**Data elements \(*)**: *select all Data elements with the "MTH" suffix"*    
+>>**Name \(*)**: "Stock item list - MTH"  
+>>**Short name \(*)**: "Stock item list - MTH"
+>>**Data elements \(*)**: *select all Data elements with the "MTH" suffix"*    
 
 ### 3 Data set
 
