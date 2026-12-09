@@ -198,15 +198,19 @@ This application is configured as a "Tracker program" which uses only simple, na
 >>>"Water droplets wiped off from the inside wall" / "Yes/No"  
 >>>"Water removed at the bottom of the refrigerator" / "Yes/No"  
 >>>"Weekly preventive maintenance - count" / "Positive or Zero integer"  
+>>
 >>**Short name \***: same as "Name \* - CCE"  
 >>**Code**: "[EMS_[PQS data field]_[Aggregation]]" for example "EMS_ACCD_AVG"  
+>
 >**Data collection**
 >>**Domain Type \***: "Tracker"  
 >>**Value type**: see above  
 >>**Aggregation type**: "Sum"  
 >>**Store zero data values**: (tag)
+>
 >**Disaggregation and Option sets**
 >>**Category combination \***: "None"
+>
 >**Legend set**: (none)
 >**Aggregation levels**
 >>**Aggregation level(s)**: "Facility"
@@ -239,16 +243,16 @@ In addition to the national health facility register and structure (which is ass
 >**3 Enrollment: Data**  
 >>*Note that the list below only includes the Tracked entity attributes which are not yet included in the Tracked entity type (which appear inactive) and which have to be added.*  
 >>**Selected Tracked entity attributes**:
->>>>"Location / GIS Coordinates / Latitude"  
->>>>"Location / GIS Coordinates / Longitude"  
->>>>"Location accuracy"  
->>>>"Place of installation"  
->>>>"Refrigerator number"  
->>>>"GTIN"  
->>>>"GS1 GIAI"  
->>>>"Unique identifier"  
->>>>"Donor name"  
->>>>"Date of donation"  
+>>>"Location / GIS Coordinates / Latitude"  
+>>>"Location / GIS Coordinates / Longitude"  
+>>>"Location accuracy"  
+>>>"Place of installation"  
+>>>"Refrigerator number"  
+>>>"GTIN"  
+>>>"GS1 GIAI"  
+>>>"Unique identifier"  
+>>>"Donor name"  
+>>>"Date of donation"  
 >>**Manage attributes - Searchable**: "tag all"  
 >>**Display in list**: "tag all"  
 >>**Desktop Display**: "Default"  
@@ -261,6 +265,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Details"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Appliance identifier"  
@@ -286,6 +291,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Product specifications main"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Climate zone"  
@@ -312,6 +318,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Product specifications additional refrigerator"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Refrigerator vaccine storage capacity (l)"  
@@ -325,6 +332,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "QS - Specifications - Product specifications additional freezer"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Freezer type"  
@@ -338,6 +346,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Field group 1"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Comments"  
@@ -349,6 +358,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Price and shipping"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Shipping volume (m3)"  
@@ -366,6 +376,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Quality standard"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Quality standard"  
@@ -377,6 +388,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Specifications - Verification"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Verification laboratory"  
@@ -390,6 +402,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "PQS - Product sites*"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Organization name"  
@@ -400,6 +413,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "Status"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Current"  
@@ -411,6 +425,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "Appliance"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Appliance manufacturer serial number"  
@@ -422,6 +437,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "EMS - Logger"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Logger manufacturer"  
@@ -437,6 +453,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "EMS - Equipment Monitoring Device (EMD)"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"EMD identifier"  
@@ -452,6 +469,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "EMS - Compressor Electronic Unit"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Compressor Electronic Unit Manufacturer"  
@@ -468,6 +486,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "EMS - Location"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Location / GIS Coordinates / Latitude"  
@@ -479,6 +498,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>**Name \***: "Xx"  
 >>>>>**Desktop display \***: "Listing"  
 >>>>>**Mobile display \***: "Listing"  
+>>>>
 >>>>**Section tracked entity attributes**
 >>>>>**Selected tracked entity attributes**:
 >>>>>>"Place of installation"  
@@ -493,23 +513,28 @@ In addition to the national health facility register and structure (which is ass
 >>**1 Appliance transfer**  
 >>>**Basic information**  
 >>>>**Name \***: "Appliance transfer"  
+>>>
 >>>**Data entry options**  
->>>>**Location typea**: "Do not collect location data"  
+>>>>**Location type**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Sent from"  
 >>>>>"Transferred to"  
 >>>>>"Received from"  
 >>>>>"Received at"  
+>>>>
 >>>>**Configure data items**    
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
@@ -517,83 +542,104 @@ In addition to the national health facility register and structure (which is ass
 >>**2 Appliance installation**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance installation"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Cold chain appliance installation report"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**3 Daily inspection**  
 >>>**Basic information**  
 >>>>**Name**: "Daily inspection"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Daily inspection completed"  
 >>>>>"Appliance functional/non-functional"  
 >>>>>"Appliance functional 0/1"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**4 Temperature recording**  
 >>>**Basic information**  
 >>>>**Name**: "Temperature recording"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Temperatur recording - EMS data file upload"  
 >>>>>"Temperature recording - manual - AVG"  
 >>>>>"Temperature recording - manual - MAX"  
 >>>>>"Temperature recording - manual - MIN"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**5 Appliance alarm**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance alarm"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Alarm type"  
@@ -602,71 +648,89 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Alarm resolved"  
 >>>>>"Alarm escated to supervisor"    
 >>>>>"Alarms reported - count"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**6 Weekly preventive maintenace**  
 >>>**Basic information**  
 >>>>**Name**: "Weekly preventive maintenance"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Lid gasket checked for sealing when the lid is closed"  
 >>>>>"Water removed at the bottom of the refrigerator"  
 >>>>>"Water droplets wiped off from the inside wall"  
 >>>>>"Weekly preventive maintenance - count"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**7 Monthly preventive maintenance**  
 >>>**Basic information**  
 >>>>**Name**: "Monthly preventive maintenance"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Clean the grill on the side of the refrigerator"  
 >>>>>"Clean refrigerator with water and mild detergent"   
 >>>>>"Monthly preventive maintenance - count"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**8 Repair request**  
 >>>**Basic information**  
 >>>>**Name**: "Repair request"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Defect image"  
@@ -676,24 +740,30 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Urgency of repair request"  
 >>>>>"Cold chain technician"  
 >>>>>"Repair request - count"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**9 Corrective maintenance**  
 >>>**Basic information**  
 >>>>**Name**: "Corrective maintenance"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Assessment of technical fault"  
@@ -701,8 +771,10 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Technical fault resolved"  
 >>>>>"Equipment restored to service"  
 >>>>>"Corrective action - count"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
 >>>**Customization form**: (none)  
@@ -710,35 +782,44 @@ In addition to the national health facility register and structure (which is ass
 >>**10 Appliance disposal**  
 >>>**Basic information**  
 >>>>**Name**: "Appliance disposal"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Reason for disposal"  
 >>>>>"Method of disposal"  
 >>>>>"Equipment removed from cold chain appliance inventory"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >>
 >>**11 Equipment Monitoring System (EMS) data**  
 >>>**Basic information**  
 >>>>**Name**: "Equipment Monitoring System (EMS) data"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
+>>>>
 >>>>**Block data entry after completion**: tag  
 >>>**Creation and scheduling**  
+>>>>
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
@@ -888,6 +969,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"DC voltage (V) - MAX"  
 >>>>>>"Main ON/OFF switch (hrs) - ON - SUM"  
 >>>>>>"Main ON/OFF switch (hrs) - OFF - SUM"  
+>>>>>
 >>>>>**Appliance ambience** 
 >>>>>>"Ambient relative humidity (%) - MIN"  
 >>>>>>"Ambient relative humidity (%) - AVG"  
@@ -895,6 +977,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Ambient temperature (°C) - MIN"  
 >>>>>>"Ambient temperature (°C) - AVG"  
 >>>>>>"Ambient temperature (°C) - MAX"  
+>>>>>
 >>>>>**Compressor performance** 
 >>>>>>"Compressor Electronic Unit temperature (°C) - MIN"  
 >>>>>>"Compressor Electronic Unit temperature (°C) - AVG"  
@@ -912,6 +995,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Secondary Compressor speed (rpm) - MIN"  
 >>>>>>"Secondary Compressor speed (rpm) - AVG"  
 >>>>>>"Secondary Compressor speed (rpm) - MAX"  
+>>>>>
 >>>>>**Condenser performance** 
 >>>>>>"Condenser temperature (°C) - MIN"  
 >>>>>>"Condenser temperature (°C) - AVG"  
@@ -919,6 +1003,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Secondary Condenser temperature (°C) - MIN"  
 >>>>>>"Secondary Condenser temperature (°C) - AVG"  
 >>>>>>"Secondary Condenser temperature (°C) - MAX"  
+>>>>>
 >>>>>**Logger data** 
 >>>>>>"Logger battery remaining (d) - AVG"  
 >>>>>>"Logger error codes (text) - DLY"  
@@ -933,11 +1018,13 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Alarm condition - HEATACK - CNT"  
 >>>>>>"Alarm condition - POWR - CNT"  
 >>>>>>"Alarm condition - POWRACK - CNT"  
+>>>>>
 >>>>>**EMD data** 
 >>>>>>"EMD battery remaining (d) - AVG"  
 >>>>>>"EMD error codes (text) - DLY"  
 >>>>>>"Location accuracy (m) - AVG"  
 >>>>>>"File integrity check (text)"  
+>>>>>
 >>>>>**Appliance door/lid** 
 >>>>>>"Door/lid opening (vaccine compartment) (s) - SUM"  
 >>>>>>"Door/lid opening (vaccine compartment) (hrs) - SUM"  
@@ -949,15 +1036,18 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Instantaneous door/lid opening (freezer compartment) (s) - SUM"  
 >>>>>>"Instantaneous door/lid opening (freezer compartment) (hrs) - SUM"  
 >>>>>>"Number of door/lid openings (freezer/other compartment) - CNT"  
->>>>>**Fan** 
+>>>>>
+>>>>>**Fan**  
 >>>>>>"Fan speed (%) - MIN"  
 >>>>>>"Fan speed (%) - AVG"  
 >>>>>>"Fan speed (%) - MAX"  
->>>>>**Status** 
+>>>>>
+>>>>>**Status**  
 >>>>>>"Status"  
->>>>>**Manufacturer specific data objects** 
->>>"DC voltage (V) - MAX" / "Number"  
->>>"DC voltage (V) - MIN" / "Number"  
+>>>>>
+>>>>>**Manufacturer specific data objects**  
+>>>>>>"DC voltage (V) - MAX" / "Number"  
+>>>>>>"DC voltage (V) - MIN" / "Number"  
 >>>>>>"Instant DC current drawn by the appliance, power module 1 (A) - AVG"  
 >>>>>>"Instant DC current drawn by the appliance, power module 2 (A) - AVG"  
 >>>>>>"Instant DC supply voltage to the appliance, power module 1 (V) - AVG"  
@@ -976,15 +1066,18 @@ In addition to the national health facility register and structure (which is ass
 >>**12 Fridge-tag**  
 >>>**Basic information**  
 >>>>**Name**: "Fridge-tag"  
+>>>
 >>>**Data entry options**  
 >>>>**Location typea**: "Do not collect location data"  
 >>>>**Allow multiple events in this stage**: tag  
 >>>>**Validation strategy**: "On complete"  
 >>>>**Block data entry after completion**: tag  
+>>>
 >>>**Creation and scheduling**  
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"Events"  
@@ -998,10 +1091,13 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Total time above 8°C (hh:mm) - Numeric"  
 >>>>>"Total time below -0.5°C (hh:mm)"  
 >>>>>"Total time below -0.5°C (hh:mm) - Numeric"  
+>>>>
 >>>>**Configure data items**  
 >>>>>**Display in reports**: tag all  
+>>>
 >>>**Program stage form**  
 >>>>**Basic form**  
+>>>
 >>>**Customization form**: (none)  
 >
 >**6 Notifications**
@@ -1021,6 +1117,7 @@ In addition to the national health facility register and structure (which is ass
 >>**Location type**: "Do not collect location data"  
 >>**Minimum number of attributes required to search**: "1"  
 >>**Maximum number of attributes required to search**: "0"  
+>
 >**Tracked entity type attributes**:
 >>"Address / Details"  
 >>"Address / Product sites"  
@@ -1123,21 +1220,122 @@ In addition to the national health facility register and structure (which is ass
 >>"Waterpack storage capacity (l)"
 >>"Website address"
 >>"Year of base price"
+>
 >**Display in list**: tag all  
 >**Searchable**: tag all except for "Appliance image"
 
 #### 3.3 Tracked entity attributes
 >**Basic information**
->>**Name \***: "Cold chain appliance - CCE"  
->>**Short name \***: "Cold chain appliance - CCE"  
->>**Location type**: "Do not collect location data"  
->>**Minimum number of attributes required to search**: "1"  
->>**Maximum number of attributes required to search**: "0"  
->**Tracked entity type attributes**:
-
-##################
-
-
+>>**Name \***: 
+>>>"Address / Details" / "Text" 
+>>>"Address / Product sites"  / "Text" 
+>>>"Address / Verification"  / "Text" 
+>>>"Ambient temperature during testing (°C)"  / "Text" 
+>>>"Appliance PQS code"  / "Text" 
+>>>"Appliance PQS device type"  / "Text" 
+>>>"Appliance date of production"  / "Text" 
+>>>"Appliance identifier"  / "Text" 
+>>>"Appliance image"  / "Image" 
+>>>"Appliance manufacturer"  / "Text" 
+>>>"Appliance manufacturer serial number"  / "Text" 
+>>>"Appliance model"  / "Text" 
+>>>"Appliance tested at (°C)"  / "Text" 
+>>>"Autonomy (hrs:mn)"  / "Text" 
+>>>"Climate zone"  / "Text" 
+>>>"Comments"  / "Long text" 
+>>>"Compressor Electronic Unit Manufacturer"  / "Text" 
+>>>"Compressor Electronic Unit Product Code"  / "Text" 
+>>>"Compressor Electronic Unit Software version"  / "Text" 
+>>>"Compressor Electronic Unit production date"  / "Text" 
+>>>"Country ID"  / "Text" 
+>>>"Country of manufacture"  / "Text" 
+>>>"Current"  / "Text" 
+>>>"Date of acceptance"  / "Text" 
+>>>"EMD PQS code"  / "Text" 
+>>>"EMD date of production"  / "Text" 
+>>>"EMD identifier"  / "Text" 
+>>>"EMD manufacturer"  / "Text" 
+>>>"EMD model"  / "Text" 
+>>>"EMD serial number"  / "Text" 
+>>>"EMD software version"  / "Text" 
+>>>"Electronic product information" / "Text"  
+>>>"Email / Details"  / "Text" 
+>>>"Email / Verification"  / "Text" 
+>>>"Energy consumption continuous power (kwh/24h)"  / "Text" 
+>>>"Energy consumption cool down (kwh/24h)"  / "Text" 
+>>>"Energy consumption during freezing (kwh/24h)"  / "Text" 
+>>>"Energy consumption intermittent power (kwh/24h)"  / "Text" 
+>>>"Energy source"  / "Text" 
+>>>"External dimensions height (mm)"  / "Text" 
+>>>"External dimensions length (mm)"  / "Text" 
+>>>"External dimensions width (mm)"  / "Text" 
+>>>"File integrity check"  / "Text" 
+>>>"Freeze protection"  / "Text" 
+>>>"Freezer net volume"  / "Text" 
+>>>"Freezer type"  / "Text" 
+>>>"Freezer's gross volume (l)"  / "Text" 
+>>>"Fuel and refrigeration cycle"  / "Text" 
+>>>"Hold over time (hrs:mn)"  / "Text" 
+>>>"Humidity control"  / "Text" 
+>>>"Incoterms"  / "Text" 
+>>>"Lining"  / "Text" 
+>>>"List of accessories"  / "Text" 
+>>>"List of spare parts, reference & price"  / "Text" 
+>>>"Logger PQS code"  / "Text" 
+>>>"Logger date of production"  / "Text" 
+>>>"Logger identifier"  / "Text" 
+>>>"Logger manufacturer"  / "Text" 
+>>>"Logger model"  / "Text" 
+>>>"Logger serial number"  / "Text" 
+>>>"Logger software version"  / "Text" 
+>>>"Manufacturers"  / "Text" 
+>>>"Manufacturers reference"  / "Text" 
+>>>"Minimum order"  / "Text" 
+>>>"Minimum rated ambient temperature (°C)"  / "Text" 
+>>>"Note"  / "Text" 
+>>>"Organization name"  / "Text" 
+>>>"Performance at (°C)"  / "Text" 
+>>>"Price 1"  / "Text" 
+>>>"Price 2"  / "Text" 
+>>>"Price 3"  / "Text" 
+>>>"Product description"  / "Text" 
+>>>"Quality standard"  / "Text" 
+>>>"Quality standard (other)"  / "Text" 
+>>>"Refrigerant type"  / "Text" 
+>>>"Refrigerator vaccine storage capacity (l)"  / "Text" 
+>>>"Refrigerator's gross volume (l)"  / "Text" 
+>>>"Relative humidity (max)"  / "Text" 
+>>>"Relative humidity (min)"  / "Text" 
+>>>"Secondary Compressor Electronic Unit Manufacturer"  / "Text" 
+>>>"Secondary Compressor Electronic Unit Product Code"  / "Text" 
+>>>"Secondary Compressor Electronic Unit Software version"  / "Text" 
+>>>"Secondary Compressor Electronic Unit production date"  / "Text" 
+>>>"Shipping volume (m3)"  / "Text" 
+>>>"Shipping weight (kg)"  / "Text" 
+>>>"Solar radiation ref period (kwh/m2/day)"  / "Text" 
+>>>"Specification reference"  / "Text" 
+>>>"Status"  / "Text" 
+>>>"Telephone / Details"  / "Text" 
+>>>"Telephone / Verification"  / "Text" 
+>>>"Title"  / "Text" 
+>>>"Unique identifier"  / "Text" 
+>>>"Units per package"  / "Text" 
+>>>"Valid until / Details"  / "Text" 
+>>>"Valid until / Status"  / "Text" 
+>>>"Verification laboratory"  / "Text" 
+>>>"Verification report reference"  / "Text" 
+>>>"Waterpack freezing capacity (kg/24h)"  / "Text" 
+>>>"Waterpack storage capacity (l)"  / "Text" 
+>>>"Website address"  / "Text" 
+>>>"Year of base price"  / "Text" 
+>
+>**Data collection**
+>>**Values type**: please refer to the list just above
+>
+>**Data handling**: (no settings)
+>**Search performance**: (no settings)
+>**Legends**: (no settings)
+>**Attributes** please refer to the list just above
 
 #### 3.4 Program rules
 >**1 Enter program rule details**  
