@@ -1227,107 +1227,78 @@ In addition to the national health facility register and structure (which is ass
 #### 3.3 Tracked entity attributes
 >**Basic information**
 >>**Name \***: 
->>>"Address / Details" / "Text" 
->>>"Address / Product sites"  / "Text" 
->>>"Address / Verification"  / "Text" 
->>>"Ambient temperature during testing (°C)"  / "Text" 
->>>"Appliance PQS code"  / "Text" 
->>>"Appliance PQS device type"  / "Text" 
->>>"Appliance date of production"  / "Text" 
->>>"Appliance identifier"  / "Text" 
->>>"Appliance image"  / "Image" 
->>>"Appliance manufacturer"  / "Text" 
->>>"Appliance manufacturer serial number"  / "Text" 
->>>"Appliance model"  / "Text" 
->>>"Appliance tested at (°C)"  / "Text" 
->>>"Autonomy (hrs:mn)"  / "Text" 
->>>"Climate zone"  / "Text" 
->>>"Comments"  / "Long text" 
->>>"Compressor Electronic Unit Manufacturer"  / "Text" 
->>>"Compressor Electronic Unit Product Code"  / "Text" 
->>>"Compressor Electronic Unit Software version"  / "Text" 
->>>"Compressor Electronic Unit production date"  / "Text" 
->>>"Country ID"  / "Text" 
->>>"Country of manufacture"  / "Text" 
->>>"Current"  / "Text" 
->>>"Date of acceptance"  / "Text" 
->>>"EMD PQS code"  / "Text" 
->>>"EMD date of production"  / "Text" 
->>>"EMD identifier"  / "Text" 
->>>"EMD manufacturer"  / "Text" 
->>>"EMD model"  / "Text" 
->>>"EMD serial number"  / "Text" 
->>>"EMD software version"  / "Text" 
->>>"Electronic product information" / "Text"  
->>>"Email / Details"  / "Text" 
->>>"Email / Verification"  / "Text" 
->>>"Energy consumption continuous power (kwh/24h)"  / "Text" 
->>>"Energy consumption cool down (kwh/24h)"  / "Text" 
->>>"Energy consumption during freezing (kwh/24h)"  / "Text" 
->>>"Energy consumption intermittent power (kwh/24h)"  / "Text" 
->>>"Energy source"  / "Text" 
->>>"External dimensions height (mm)"  / "Text" 
->>>"External dimensions length (mm)"  / "Text" 
->>>"External dimensions width (mm)"  / "Text" 
->>>"File integrity check"  / "Text" 
->>>"Freeze protection"  / "Text" 
->>>"Freezer net volume"  / "Text" 
->>>"Freezer type"  / "Text" 
->>>"Freezer's gross volume (l)"  / "Text" 
->>>"Fuel and refrigeration cycle"  / "Text" 
->>>"Hold over time (hrs:mn)"  / "Text" 
->>>"Humidity control"  / "Text" 
->>>"Incoterms"  / "Text" 
->>>"Lining"  / "Text" 
->>>"List of accessories"  / "Text" 
->>>"List of spare parts, reference & price"  / "Text" 
->>>"Logger PQS code"  / "Text" 
->>>"Logger date of production"  / "Text" 
->>>"Logger identifier"  / "Text" 
->>>"Logger manufacturer"  / "Text" 
->>>"Logger model"  / "Text" 
->>>"Logger serial number"  / "Text" 
->>>"Logger software version"  / "Text" 
->>>"Manufacturers"  / "Text" 
->>>"Manufacturers reference"  / "Text" 
->>>"Minimum order"  / "Text" 
->>>"Minimum rated ambient temperature (°C)"  / "Text" 
->>>"Note"  / "Text" 
->>>"Organization name"  / "Text" 
->>>"Performance at (°C)"  / "Text" 
->>>"Price 1"  / "Text" 
->>>"Price 2"  / "Text" 
->>>"Price 3"  / "Text" 
->>>"Product description"  / "Text" 
->>>"Quality standard"  / "Text" 
->>>"Quality standard (other)"  / "Text" 
->>>"Refrigerant type"  / "Text" 
->>>"Refrigerator vaccine storage capacity (l)"  / "Text" 
->>>"Refrigerator's gross volume (l)"  / "Text" 
->>>"Relative humidity (max)"  / "Text" 
->>>"Relative humidity (min)"  / "Text" 
->>>"Secondary Compressor Electronic Unit Manufacturer"  / "Text" 
->>>"Secondary Compressor Electronic Unit Product Code"  / "Text" 
->>>"Secondary Compressor Electronic Unit Software version"  / "Text" 
->>>"Secondary Compressor Electronic Unit production date"  / "Text" 
->>>"Shipping volume (m3)"  / "Text" 
->>>"Shipping weight (kg)"  / "Text" 
->>>"Solar radiation ref period (kwh/m2/day)"  / "Text" 
->>>"Specification reference"  / "Text" 
->>>"Status"  / "Text" 
->>>"Telephone / Details"  / "Text" 
->>>"Telephone / Verification"  / "Text" 
->>>"Title"  / "Text" 
->>>"Unique identifier"  / "Text" 
->>>"Units per package"  / "Text" 
->>>"Valid until / Details"  / "Text" 
->>>"Valid until / Status"  / "Text" 
->>>"Verification laboratory"  / "Text" 
->>>"Verification report reference"  / "Text" 
->>>"Waterpack freezing capacity (kg/24h)"  / "Text" 
->>>"Waterpack storage capacity (l)"  / "Text" 
->>>"Website address"  / "Text" 
->>>"Year of base price"  / "Text" 
+>>>"Appliance identifier" / "Text" / "id"
+>>>"Title" / "Text" / "title"
+>>>"Appliance image" / "Image" / "main_image"
+>>>"Appliance PQS code" / "Text" / "details.imd-pqs_code"
+>>>"Appliance model" / "Text" / "details.product_name"
+>>>"Status" / "Text" / "details.status"
+>>>"Date of acceptance" / "Text" / "details.date_of_acceptance"
+>>>"Appliance PQS device type" / "Text" / "details.appliance_type"
+>>>"Product description" / "Text" / "details.product_description"
+>>>"Appliance manufacturer" / "Text" / "details.manufacturer"
+>>>"Manufacturers reference" / "Text" / "details.manufacturers_reference"
+>>>"Country of manufacture" / "Text" / "details.country_of_manufacture"
+>>>"Address / Details" / "Text" / "details.address"
+>>>"Telephone / Details" / "Text" / "details.telephone"
+>>>"Email / Details" / "Text" / "details.email"
+>>>"Website address" / "Text" / "details.website_address"
+>>>"Valid until / Details" / "Text" / "details.valid_until"
+>>>"Climate zone" / "Text" / "specifications.product_specifications_main.climate_zone"
+>>>"Minimum rated ambient temperature (°C)" / "Text" / "specifications.product_specifications_main.minimum_rated_ambient_temperature_(°c)"
+>>>"Freeze protection" / "Text" / "specifications.product_specifications_main.freeze_protection"
+>>>"Relative humidity (min)" / "Text" / "specifications.product_specifications_main.relative_humidity_(min)"
+>>>"Relative humidity (max)" / "Text" / "specifications.product_specifications_main.relative_humidity_(max)"
+>>>"Humidity control" / "Text" / "specifications.product_specifications_main.humidity_control"
+>>>"Hold over time (hrs:mn)" / "Text" / "specifications.product_specifications_main.hold_over_time_(hours:mn)"
+>>>"External dimensions length (mm)" / "Text" / "specifications.product_specifications_main.external_dimensions_length_(mm)"
+>>>"External dimensions width (mm)" / "Text" / "specifications.product_specifications_main.external_dimensions_width_(mm)"
+>>>"External dimensions height (mm)" / "Text" / "specifications.product_specifications_main.external_dimensions_height_(mm)"
+>>>"Appliance tested at (°C)" / "Text" / "specifications.product_specifications_main.appliance_tested_at_(°c)"
+>>>"Performance at (°C)" / "Text" / "specifications.product_specifications_main.performance_at_(°c)"
+>>>"Ambient temperature during testing (°C)" / "Text" / "specifications.product_specifications_main.ambient_temperature_during_testing_(°c)"
+>>>"Fuel and refrigeration cycle" / "Text" / "specifications.product_specifications_main.fuel_and_refrigeration_cycle"
+>>>"Energy source" / "Text" / "specifications.product_specifications_main.energy_source"
+>>>"Lining" / "Text" / "specifications.product_specifications_main.lining"
+>>>"Energy consumption during freezing (kwh/24h)" / "Text" / "specifications.product_specifications_main.energy_consumption_during_freezing_(kwh/24h)"
+>>>"Energy consumption intermittent power (kwh/24h)" / "Text" / "specifications.product_specifications_main.energy_consumption_intermittent_power_(kwh/24h)"
+>>>"Energy consumption cool down (kwh/24h)" / "Text" / "specifications.product_specifications_main.energy_consumption_cool_down_(kwh/24h)"
+>>>"Energy consumption continuous power (kwh/24h)" / "Text" / "specifications.product_specifications_main.energy_consumption_continuous_power_(kwh/24h)"
+>>>"Refrigerator vaccine storage capacity (l)" / "Text" / "specifications.product_specifications_additional_refrigerator.refrigerator_vaccine_storage_capacity(l)"
+>>>"Refrigerator's gross volume (l)" / "Text" / "specifications.product_specifications_additional_refrigerator.refrigerator's_gross_volume_(litres)"
+>>>"Autonomy (hrs:mn)" / "Text" / "specifications.product_specifications_additional_refrigerator.autonomy_(hrs:mn)"
+>>>"Refrigerant type" / "Text" / "specifications.product_specifications_additional_refrigerator.refrigerant_type"
+>>>"Solar radiation ref period (kwh/m2/day)" / "Text" / "specifications.product_specifications_additional_refrigerator.solar_radiation_ref_period_(kwh/m2/day)"
+>>>"Freezer type" / "Text" / "specifications.product_specifications_additional_refrigerator.freezer_type"
+>>>"Freezer net volume" / "Text" / "specifications.product_specifications_additional_refrigerator.freezer_net_volume"
+>>>"Freezer's gross volume (l)" / "Text" / "specifications.product_specifications_additional_refrigerator.freezer's_gross_volume_(litres)"
+>>>"Waterpack freezing capacity (kg/24h)" / "Text" / "specifications.product_specifications_additional_refrigerator.waterpack_freezing_capacity_(kg/24_hrs)"
+>>>"Waterpack storage capacity (l)" / "Text" / "specifications.product_specifications_additional_refrigerator.waterpack_storage_capacity_(litres)"
+>>>"Comments" / "Long text" / "specifications.field_group_1.comments"
+>>>"List of accessories" / "Text" / "specifications.field_group_1.list_of_accessories"
+>>>"List of spare parts, reference & price" / "Text" / "specifications.field_group_1.list_of_spare_parts,_reference_&_price"
+>>>"Shipping volume (m3)" / "Text" / "specifications.price_and_shipping.shipping_volume_(m3)"
+>>>"Shipping weight (kg)" / "Text" / "specifications.price_and_shipping.shipping_weight_(kg)"
+>>>"Minimum order" / "Text" / "specifications.price_and_shipping.minimum_order"
+>>>"Units per package" / "Text" / "specifications.price_and_shipping.units_per_package"
+>>>"Incoterms" / "Text" / "specifications.price_and_shipping.incoterms"
+>>>"Price 1" / "Text" / "specifications.price_and_shipping.price_1"
+>>>"Price 2" / "Text" / "specifications.price_and_shipping.price_2"
+>>>"Price 3" / "Text" / "specifications.price_and_shipping.price_3"
+>>>"Year of base price" / "Text" / "specifications.price_and_shipping.year_of_base_price"
+>>>"Quality standard" / "Text" / "specifications.quality_standard.quality_standard"
+>>>"Quality standard (other)" / "Text" / "specifications.quality_standard.quality_standard_(other)"
+>>>"Specification reference" / "Text" / "specifications.quality_standard.specification_reference"
+>>>"Verification laboratory" / "Text" / "specifications.verification.verification_laboratory"
+>>>"Address / Verification" / "Text" / "specifications.verification.address"
+>>>"Telephone / Verification" / "Text" / "specifications.verification.telephone"
+>>>"Email / Verification" / "Text" / "specifications.verification.email"
+>>>"Verification report reference" / "Text" / "specifications.verification.verification_report_reference"
+>>>"Organization name" / "Text" / "product_sites.organization_name"
+>>>"Address / Product sites" / "Text" / "product_sites.address"
+>>>"Current" / "Text" / "status.current"
+>>>"Valid until / Status" / "Text" / "status.valid_until"
+>>>"Note" / "Text" / "status.note"
 >
 >**Data collection**
 >>**Values type**: please refer to the list just above
@@ -1338,30 +1309,105 @@ In addition to the national health facility register and structure (which is ass
 >**Attributes** please refer to the list just above
 
 #### 3.4 Program rules
->**1 Enter program rule details**  
->>**Program \***: "Cold chain appliance lifecycle management"  
->>**Name \***: "GS1 GIAI specifications"  
->>**Description**: "Parses the GS1 GIAI, "extracts" GTIN, serialized number and production date and writes them to the respective attribute fields".  
->
->**2 Enter program rule expression**  
->>**Condition**: "d2:hasValue(A{GS1 GIAI})"  
->
->**3 Define program rule actions**  
->>**Action details**   
->>>**GTIN**  
->>>>**Action \***: "Assign to"  
->>>>**Tracked entity attribute to assign to**: "GTIN"  
->>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'gtin', A{GS1 GIAI})"
->>>
->>>**Production date**  
->>>>**Action \***: "Assign to"   
->>>>Tracked entity attribute to assign to: "Production date"  
->>>>Expression to evaluate and assign: "d2:extractDataMatrixValue( 'production date', A{GS1 GIAI})"
->>>
->>>**Serial number**
->>>>**Action \***: "Assign to"  
->>>>**Tracked entity attribute to assign to**: "Serial number"  
->>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'serial number', A{GS1 GIAI})"
+Programs rules are used to convert text options, for example "functional" into a numeric value, for example "1" in order to use them for visualisations or for counting the number of event data items (for example counting the number of reported alarms) for showing in visualisations.
+
+>**1 CCE - Alarm report - count**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Alarm report - count"  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Alarms reported - PRV})"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Alarms reported - count"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
+
+>**2 CCE - Appliance - assign 0 "Non-functional"**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Appliance - assign 0 "Non-functional""  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Daily inspection"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Appliance functional non-functional - PRV}) && #{CCE - Appliance functional non-functional - PRV} == 'Non-functional'"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Appliance functional 0/1"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "0"  
+
+>**3 CCE - Appliance - assign 0 "Functional"**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Appliance - assign 1 "Functional""  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Daily inspection"  
+>>>**Priority**: "1"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Appliance functional non-functional - PRV}) && #{CCE - Appliance functional non-functional - PRV}=='Functional'"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Appliance functional 0/1"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
+
+>**4 CCE - Corrective maintenance - count**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Corrective maintenance - count"  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Corrective maintenance"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Corrective action - PRV})"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Corrective action - count"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
+
+>**5 CCE - Monthly preventive maintenance - count**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Monthly preventive maintenance - count"  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Monthly preventive maintenance"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Clean the grill on the side of the refrigerator - PRV})"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Monthly preventive maintenance - count"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
+
+>**6 CCE - Repair request - count**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Repair request - count"  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Repair request"  
+>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Repair request - PRV})"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Repair request - count"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
+
+>**7 CCE - Weekly preventive maintenance - count**  
+>>**Basic information**  
+>>>**Name \***: "CCE - Weekly preventive maintenance - count"  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Program stage trigger rule**: "Weekly preventive maintenance"  
+>>**Expression**  
+>>>**Edit condition expression**: "d2:hasValue(#{CCE - Lid gasket checked for sealing when the lid is closed - PRV})"  
+>>**Actions**  
+>>>**Edit action**  
+>>>>**Action type \***: "Assign value"  
+>>>>**Data element to assign to***: "Weekly preventive maintenance - count"  
+>>>>**Expression \***  
+>>>>>**Edit expression**: "1"  
 
 #### 3.5 Program rule variables
 **Name \***: "GS1 GIAI"  
