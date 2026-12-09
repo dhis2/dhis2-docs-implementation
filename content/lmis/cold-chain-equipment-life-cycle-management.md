@@ -1323,7 +1323,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Alarms reported - count"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "1"  
-
+>
 >**2 CCE - Appliance - assign 0 "Non-functional"**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Appliance - assign 0 "Non-functional""  
@@ -1337,7 +1337,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Appliance functional 0/1"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "0"  
-
+>
 >**3 CCE - Appliance - assign 0 "Functional"**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Appliance - assign 1 "Functional""  
@@ -1352,7 +1352,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Appliance functional 0/1"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "1"  
-
+>
 >**4 CCE - Corrective maintenance - count**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Corrective maintenance - count"  
@@ -1366,7 +1366,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Corrective action - count"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "1"  
-
+>
 >**5 CCE - Monthly preventive maintenance - count**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Monthly preventive maintenance - count"  
@@ -1380,7 +1380,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Monthly preventive maintenance - count"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "1"  
-
+>
 >**6 CCE - Repair request - count**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Repair request - count"  
@@ -1394,7 +1394,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>**Data element to assign to***: "Repair request - count"  
 >>>>**Expression \***  
 >>>>>**Edit expression**: "1"  
-
+>
 >**7 CCE - Weekly preventive maintenance - count**  
 >>**Basic information**  
 >>>**Name \***: "CCE - Weekly preventive maintenance - count"  
@@ -1413,62 +1413,70 @@ Programs rules are used to convert text options, for example "functional" into a
 >**1 CCE - Alarms reported - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Alarms reported - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Alarm cause"  
-
+>
 >**2 CCE - Appliance functional non-functional - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Appliance functional non-functional - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Appliance functional/non-functional"  
-
+>
 >**3 CCE - Appliance identifier**
 >>**Basic information**  
 >>>**Name \***: "CCE - Appliance identifier"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Appliance identifier"  
-
+>
 >**4 CCE - Clean the grill on the side of the refrigerator - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Clean the grill on the side of the refrigerator - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Clean the grill on the side of the refrigerator"  
-
+>
 >**5 CCE - Corrective action - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Corrective action - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Assessment of technical fault"  
-
+>
 >**6 CCE - Lid gasket checked for sealing when the lid is closed - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Lid gasket checked for sealing when the lid is closed - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Lid gasket checked for sealing when the lid is closed"  
-
+>
 >**7 CCE - Repair request - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Repair request - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
 >>>**Data element \***: "Reason for repair request"  
-
+>
 >**8 CCE - Temperature recording - current - PRV**
 >>**Basic information**  
 >>>**Name \***: "CCE - Temperature recording - current - PRV"  
+>>
 >>**Configuration**  
 >>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
 >>>**Source type \***: "Data element from current event"  
@@ -1476,37 +1484,439 @@ Programs rules are used to convert text options, for example "functional" into a
 
 ### 4 Option sets
 #### 4.1 Option sets
->**1 Alarm type**  
->>**Basic Information**  
->>>**Name**: "Alarm type"  
->>>**Value type**: "Text" 
->> 
->>**OPTIONS**  
->>>**1 Audible alarm**
->>>>**Name \***: "Audible alarm"  
->>>>**Code**: "Audible alarm"  
+>**1 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
 >>>
->>>**2 Visual alarm**
->>>>**Name \***: "Visual alarm"  
->>>>**Code**: "Visual alarm"  
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
 >>>
->>>**3 Mobile app notification**
->>>>**Name \***: "Mobile app notification"  
->>>>**Code**: "Mobile app notification"  
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
 >
->**2 Appliance functional / non-functional**  
->>**Basic Information**  
->>>**Name \***: "Appliance functional / non-functional"  
->>>**Value type**: "Text" 
->> 
->>**OPTIONS**  
->>>**1 Functional**
->>>>**Name \***: "Functional"  
->>>>**Code**: "Functional"  
+>**2 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
 >>>
->>>**2 Non-functional**
->>>>**Name \***: "Non-functional"  
->>>>**Code**: "Non-functional"  
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**3 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**4 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**6 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**7 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**8 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**9 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**10 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**11 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**12 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**13 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**14 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>
+>**15 Xx**
+>>**Basic information**  
+>>>**Name \***: "Xx"  
+>>>**Name**: "Value type"  
+>>
+>>**Options**  
+>>>**1 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**2 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**3 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**4 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
+>>>
+>>>**5 Xx**
+>>>>**Option**  
+>>>>>**Name \***: "Xx"  
+>>>>>**Code \***: "Xx"  
 
 ### 5 Other
 #### 5.1 Legends
