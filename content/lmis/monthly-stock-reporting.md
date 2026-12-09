@@ -211,9 +211,9 @@ Data elements represent the items (healthcare products) for which logistics data
 The creation of Data element groups is a DHIS2 best practice but also a precondition for using the "Group Predictor" functionality which allows using a placeholder and the Data element group ID for creating a single Predictor which is automatically applied to all Data elements in the respective Data element group. For example for calculating the stock coverage time.
 
 >**1 Stock item list - MSR**  
->**Name \(*)**: "Stock item list - MSR"  
->**Short name \(*)**: "Stock item list - MSR"  
->**Data elements \(*)**: *select all Data elements with the "MSR" suffix"*  
+>>**Name \(*)**: "Stock item list - MSR"  
+>>**Short name \(*)**: "Stock item list - MSR"  
+>>**Data elements \(*)**: *select all Data elements with the "MSR" suffix"*  
 
 ### 3 Data set
 
