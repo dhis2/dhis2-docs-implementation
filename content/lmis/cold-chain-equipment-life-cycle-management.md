@@ -219,8 +219,8 @@ This application is configured as a "Tracker program" which uses only simple, na
 ### 2 Organisation units
 #### 2.1 Organisation units
 In addition to the national health facility register and structure (which is assumed to be configured in the country and for details are not provided), one OU is configured for the PQS catalogue repository:  
->**Name \***: "World Health Organization PQS catalogue"  
->**Short name \***: "WHO PQS catalogue"
+**Name \***: "World Health Organization PQS catalogue"  
+**Short name \***: "WHO PQS catalogue"  
 
 ### 3 Programs
 #### 3.1 Program
@@ -1104,9 +1104,9 @@ In addition to the national health facility register and structure (which is ass
 >>**Notifications**: (none)
 >
 >**7 Access and Sharing**
->>**Access level**: "Open"
->>**Organisation unit access**: assign acces as needed but include "World Health Organization PQS catalogue"
->>**Role access**: (configure specifically if required)
+>>**Access level**: "Open"  
+>>**Organisation unit access**: assign acces as needed but include "World Health Organization PQS catalogue"  
+>>**Role access**: (configure specifically if required)  
 >
 >**8 Customization**: (none)
 
@@ -1364,9 +1364,9 @@ In addition to the national health facility register and structure (which is ass
 >>>>**Expression to evaluate and assign**: "d2:extractDataMatrixValue( 'serial number', A{GS1 GIAI})"
 
 #### 3.5 Program rule variables
->**Name \***: "GS1 GIAI"  
->**Source type \***: "Tracked entity attribute"  
->**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
+**Name \***: "GS1 GIAI"  
+**Source type \***: "Tracked entity attribute"  
+**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
 
 ### 4 Option sets
 #### 4.1 Option sets
