@@ -1410,9 +1410,69 @@ Programs rules are used to convert text options, for example "functional" into a
 >>>>>**Edit expression**: "1"  
 
 #### 3.5 Program rule variables
-**Name \***: "GS1 GIAI"  
-**Source type \***: "Tracked entity attribute"  
-**Tracked entity attribute**: "Cold chain appliance lifecycle management GS1 GIAI"
+>**1 CCE - Alarms reported - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Alarms reported - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Alarm cause"  
+
+>**2 CCE - Appliance functional non-functional - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Appliance functional non-functional - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Appliance functional/non-functional"  
+
+>**3 CCE - Appliance identifier**
+>>**Basic information**  
+>>>**Name \***: "CCE - Appliance identifier"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Appliance identifier"  
+
+>**4 CCE - Clean the grill on the side of the refrigerator - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Clean the grill on the side of the refrigerator - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Clean the grill on the side of the refrigerator"  
+
+>**5 CCE - Corrective action - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Corrective action - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Assessment of technical fault"  
+
+>**6 CCE - Lid gasket checked for sealing when the lid is closed - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Lid gasket checked for sealing when the lid is closed - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Lid gasket checked for sealing when the lid is closed"  
+
+>**7 CCE - Repair request - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Repair request - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Reason for repair request"  
+
+>**8 CCE - Temperature recording - current - PRV**
+>>**Basic information**  
+>>>**Name \***: "CCE - Temperature recording - current - PRV"  
+>>**Configuration**  
+>>>**Program \***: "Cold chain appliance lifecycle management - CCE"  
+>>>**Source type \***: "Data element from current event"  
+>>>**Data element \***: "Temperature recording - manual - MIN"  
 
 ### 4 Option sets
 #### 4.1 Option sets
