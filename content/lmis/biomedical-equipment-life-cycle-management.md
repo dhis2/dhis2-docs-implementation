@@ -60,10 +60,11 @@ The required metadata settings seetings are presented in the order in which it i
 >>**Category options**: "Xx"
 
 #### 1.1 Category combination
->**Name \(*)**: **Xx**  
->**Data dimension type \(*)**: "Disaggregation"  
->**Skip category total in reports**: tag
->**Categories**: "Xx" 
+>**1 Xx**  
+>>**Name \(*)**: **Xx**  
+>>**Data dimension type \(*)**: "Disaggregation"  
+>>**Skip category total in reports**: tag
+>>**Categories**: "Xx" 
 
 ### 2 DATA ELEMENT
 #### 2.1 Data element - "Aggregate"
@@ -106,14 +107,14 @@ The required metadata settings seetings are presented in the order in which it i
 The creation of Data element groups is a DHIS2 best practice but also a precondition for using the "Group Predictor" functionality which allows using a placeholder and the Data element group ID for creating a single Predictor which is automatically applied to all Data elements in the respective Data element group. For example for calculating the stock coverage time.
 
 >**1 Xx**  
->**Name \(*)**: "Xx"  
->**Short name \(*)**: "Xx"
->**Data elements \(*)**: *select all Data elements with the "DAY" suffix"*    
+>>**Name \(*)**: "Xx"  
+>>**Short name \(*)**: "Xx"
+>>**Data elements \(*)**: *select all Data elements with the "DAY" suffix"*    
 >****
 >**X**  
->**Name \(*)**: "X"  
->**Short name \(*)**: "Xx"
->**Data elements \(*)**: *select all Data elements with the "MTH" suffix"*    
+>>**Name \(*)**: "X"  
+>>**Short name \(*)**: "Xx"
+>>**Data elements \(*)**: *select all Data elements with the "MTH" suffix"*    
  
 ### 3 DATA SET
 #### 3.1 Data set
