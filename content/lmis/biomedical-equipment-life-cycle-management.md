@@ -499,20 +499,21 @@ The DHIS2-BLM uses the "Biomedical equipment" as the Trached entity type with va
 >>**Maximum number of tracked entity instances to return in search**: 0  
 >>**Feature type**: "None"  
 >>**Tracked entity type attributes**: assign the following Tracked entity attributes in this order:
->>>"Equipment image"
->>>"Type of equipment"
->>>"Brand name"
->>>"Equipment model"
->>>"Equipment code"
->>>"Manufacturer"
->>>"Country of Origin"
->>>"Department of installation"
->>>"Provided by"
->>>"Serial Number"
->>>"Warranty expiry date"
->>>"Unique identifier"
+>>>"Equipment image"  
+>>>"Type of equipment"  
+>>>"Brand name"  
+>>>"Equipment model"  
+>>>"Equipment code"  
+>>>"Manufacturer"  
+>>>"Country of Origin"  
+>>>"Department of installation"  
+>>>"Provided by"  
+>>>"Serial Number"  
+>>>"Warranty expiry date"  
+>>>"Unique identifier"  
+>>
 >>**Display in list**: tag all  
->>**Searchable**: tag all except for "Equipment image"
+>>**Searchable**: tag all except for "Equipment image"  
 
 # LL - Line Listing Web App - Transaction Analytics and Visualizations
 

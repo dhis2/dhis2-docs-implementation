@@ -52,8 +52,8 @@ This application is configured as a "Tracker program" which uses only simple, na
 
 ### 1 Data elements
 #### 1.1 Data elements - "Tracker"
->**Name \*:**
->>**Basic information**
+>**Basic information**
+>>**Name \*:**
 >>>"Absolute time in UTC (YYYYMMDDTHHMMSSZ)" / "Text"  
 >>>"AC current drawn by the appliance (A) - AVG" / "Number"  
 >>>"AC current drawn by the appliance (A) - MAX" / "Number"  
@@ -742,6 +742,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>**Scheduled days from reference date**: "0"  
 >>>>**Reference date for scheduling**: "Incident date"  
 >>>>**Hide scheduled date**: tag  
+>>>
 >>>**Data**  
 >>>>**Program stage data**  
 >>>>>"AC current drawn by the appliance (A) - AVG"  
@@ -843,12 +844,13 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
 >>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
->>>>>>"zdoor"  
->>>>>>"zsvd"  
->>>>>>"ztice"  
->>>>>>"ztlhialarm"  
->>>>>>"ztloalarm"  
->>>>>>"ztsur"  
+>>>>>"zdoor"  
+>>>>>"zsvd"  
+>>>>>"ztice"  
+>>>>>"ztlhialarm"  
+>>>>>"ztloalarm"  
+>>>>>"ztsur"  
+>>>
 >>>**Program stage form**  
 >>>>**Section form** 
 >>>>>**Compartment data** 
@@ -866,6 +868,7 @@ In addition to the national health facility register and structure (which is ass
 >>>>>>"Vaccine Compartment Temperature (°C / hrs) - 0 - 2° C - SUM"  
 >>>>>>"Vaccine Compartment Temperature (°C / hrs) - 2 - 8° C - SUM"  
 >>>>>>"Vaccine Compartment Temperature (°C / hrs) - > 8° C - SUM"  
+>>>>>
 >>>>>**Appliance power supply** 
 >>>>>>"AC current drawn by the appliance (A) - MIN"  
 >>>>>>"AC current drawn by the appliance (A) - AVG"  
