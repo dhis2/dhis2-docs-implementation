@@ -1303,10 +1303,10 @@ In addition to the national health facility register and structure (which is ass
 >**Data collection**
 >>**Values type**: please refer to the list just above
 >
->**Data handling**: (no settings)
->**Search performance**: (no settings)
->**Legends**: (no settings)
->**Attributes** please refer to the list just above
+>**Data handling**: (no settings)  
+>**Search performance**: (no settings)  
+>**Legends**: (no settings)  
+>**Attributes** please refer to the list just above  
 
 #### 3.4 Program rules
 Programs rules are used to convert text options, for example "functional" into a numeric value, for example "1" in order to use them for visualisations or for counting the number of event data items (for example counting the number of reported alarms) for showing in visualisations.
