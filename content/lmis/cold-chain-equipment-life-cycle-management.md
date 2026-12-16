@@ -902,7 +902,6 @@ In addition to the national health facility register and structure (which is ass
 >>>>>"Main ON/OFF switch (hrs) - ON - SUM"  
 >>>>>"Number of door/lid openings (freezer/other compartment) - CNT"  
 >>>>>"Number of door/lid openings (vaccine compartment) - CNT"  
->>>>>"Remaining battery life time"  
 >>>>>"Secondary Compressor Electronic Unit temperature (°C) - AVG"  
 >>>>>"Secondary Compressor Electronic Unit temperature (°C) - MAX"  
 >>>>>"Secondary Compressor Electronic Unit temperature (°C) - MIN"  
@@ -1484,165 +1483,223 @@ Programs rules are used to convert text options, for example "functional" into a
 
 ### 4 Option sets
 #### 4.1 Option sets
->**1 Xx**
+>**1 CCE - Alarm count 0/1**
 >>**Basic information**  
->>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Name \***: "CCE - Alarm count 0/1"  
+>>>**Value type**: "Number"  
 >>
 >>**Options**  
->>>**1 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>**0**
+>>>>**Options**  
+>>>>>**Name \***: "0"  
+>>>>>**Code \***: "0"  
 >>>
->>>**2 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**3 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**4 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>**1**
+>>>>**Options**  
+>>>>>**Name \***: "1"  
+>>>>>**Code \***: "1"  
 >
->**2 Xx**
+>**2 CCE - Alarm type**
 >>**Basic information**  
->>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Name \***: "CCE - Alarm type"  
+>>>**Value type**: "Text"  
 >>
 >>**Options**  
->>>**1 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>**Options**  
+>>>>>**1 Audible alarm**
+>>>>>>**Name \***: "Audible alarm"  
+>>>>>>**Code \***: "Audible alarm"  
+>>>>>
+>>>>>**2 Visual alarm**
+>>>>>>**Name \***: "Visual alarm"  
+>>>>>>**Code \***: "Visual alarm"  
 >>>
->>>**2 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**3 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**4 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**3 Mobile app notification**
+>>>>>>**Name \***: "Mobile app notification"  
+>>>>>>**Code \***: "Mobile app notification"  
 >
->**3 Xx**
+
+#######################
+
+
+>**3 CCE - Appliance functional / non-functional**
 >>**Basic information**  
->>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Name \***: "CCE - Appliance functional / non-functional"  
+>>>**Value type**: "Text"  
 >>
 >>**Options**  
->>>**1 Xx**
+>>>**1 Functional**
 >>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**Name \***: "Functional"  
+>>>>>**Code \***: "FUNCTIONAL"  
 >>>
->>>**2 Xx**
+>>>**2 Non-functional**
 >>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**3 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**4 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**Name \***: "Non-functional"  
+>>>>>**Code \***: "NON_FUNCTIONAL"  
 >
->**4 Xx**
+>**4 CCE - Appliance functional 0/1**
 >>**Basic information**  
->>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Name \***: "CCE - Appliance functional 0/1"  
+>>>**Value type**: "Number"  
 >>
 >>**Options**  
->>>**1 Xx**
+>>>**1 0**
 >>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**Name \***: "0"  
+>>>>>**Code \***: "0"  
 >>>
->>>**2 Xx**
+>>>**2 1**
 >>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**3 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**Name \***: "1"  
+>>>>>**Code \***: "1"  
 >
->**6 Xx**
+>**5 Appliance PQS code**
 >>**Basic information**  
->>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Name \***: "CCE - Appliance PQS code"  
+>>>**Value type**: "Text"  
 >>
 >>**Options**  
->>>**1 Xx**
 >>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**2 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**3 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**4 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
->>>
->>>**5 Xx**
->>>>**Option**  
->>>>>**Name \***: "Xx"  
->>>>>**Code \***: "Xx"  
+>>>>>**Name \***: "E003-023" / **Code \***: "E003-023"  
+>>>>>**Name \***: "E003-024" / **Code \***: "E003-024"
+>>>>>**Name \***: "E003-025" / **Code \***: "E003-025"
+>>>>>**Name \***: "E003-040" / **Code \***: "E003-040"
+>>>>>**Name \***: "E003-045" / **Code \***: "E003-045"
+>>>>>**Name \***: "E003-048" / **Code \***: "E003-048"
+>>>>>**Name \***: "E003-059" / **Code \***: "E003-059"
+>>>>>**Name \***: "E003-060" / **Code \***: "E003-060"
+>>>>>**Name \***: "E003-061" / **Code \***: "E003-061"
+>>>>>**Name \***: "E003-068" / **Code \***: "E003-068"
+>>>>>**Name \***: "E003-069e" / **Code \***: "E003-069e"
+>>>>>**Name \***: "E003-071" / **Code \***: "E003-071"
+>>>>>**Name \***: "E003-072" / **Code \***: "E003-072"
+>>>>>**Name \***: "E003-073" / **Code \***: "E003-073"
+>>>>>**Name \***: "E003-074e" / **Code \***: "E003-074e"
+>>>>>**Name \***: "E003-075e" / **Code \***: "E003-075e"
+>>>>>**Name \***: "E003-076e" / **Code \***: "E003-076e"
+>>>>>**Name \***: "E003-079e" / **Code \***: "E003-079e"
+>>>>>**Name \***: "E003-084" / **Code \***: "E003-084"
+>>>>>**Name \***: "E003-086" / **Code \***: "E003-086"
+>>>>>**Name \***: "E003-087e" / **Code \***: "E003-087e"
+>>>>>**Name \***: "E003-088e" / **Code \***: "E003-088e"
+>>>>>**Name \***: "E003-089e" / **Code \***: "E003-089e"
+>>>>>**Name \***: "E003-097e" / **Code \***: "E003-097e"
+>>>>>**Name \***: "E003-098e" / **Code \***: "E003-098e"
+>>>>>**Name \***: "E003-099" / **Code \***: "E003-099"
+>>>>>**Name \***: "E003-102e" / **Code \***: "E003-102e"
+>>>>>**Name \***: "E003-106e" / **Code \***: "E003-106e"
+>>>>>**Name \***: "E003-107e" / **Code \***: "E003-107e"
+>>>>>**Name \***: "E003-108e" / **Code \***: "E003-108e"
+>>>>>**Name \***: "E003-109e" / **Code \***: "E003-109e"
+>>>>>**Name \***: "E003-110e" / **Code \***: "E003-110e"
+>>>>>**Name \***: "E003-112e" / **Code \***: "E003-112e"
+>>>>>**Name \***: "E003-113e" / **Code \***: "E003-113e"
+>>>>>**Name \***: "E003-114e" / **Code \***: "E003-114e"
+>>>>>**Name \***: "E003-115e" / **Code \***: "E003-115e"
+>>>>>**Name \***: "E003-116e" / **Code \***: "E003-116e"
+>>>>>**Name \***: "E003-117e" / **Code \***: "E003-117e"
+>>>>>**Name \***: "E003-118e" / **Code \***: "E003-118e"
+>>>>>**Name \***: "E003-120e" / **Code \***: "E003-120e"
+>>>>>**Name \***: "E003-122e" / **Code \***: "E003-122e"
+>>>>>**Name \***: "E003-123" / **Code \***: "E003-123"
+>>>>>**Name \***: "E003-125" / **Code \***: "E003-125"
+>>>>>**Name \***: "E003-126" / **Code \***: "E003-126"
+>>>>>**Name \***: "E003-127" / **Code \***: "E003-127"
+>>>>>**Name \***: "E003-128" / **Code \***: "E003-128"
+>>>>>**Name \***: "E003-129e" / **Code \***: "E003-129e"
+>>>>>**Name \***: "E003-130" / **Code \***: "E003-130"
+>>>>>**Name \***: "E003-131e" / **Code \***: "E003-131e"
+>>>>>**Name \***: "E003-132e" / **Code \***: "E003-132e"
+>>>>>**Name \***: "E003-133" / **Code \***: "E003-133"
+>>>>>**Name \***: "E003-134" / **Code \***: "E003-134"
+>>>>>**Name \***: "E003-135e" / **Code \***: "E003-135e"
+>>>>>**Name \***: "E003-136e" / **Code \***: "E003-136e"
+>>>>>**Name \***: "E003-137e" / **Code \***: "E003-137e"
+>>>>>**Name \***: "E003-138" / **Code \***: "E003-138"
+>>>>>**Name \***: "E003-139e" / **Code \***: "E003-139e"
+>>>>>**Name \***: "E003-140" / **Code \***: "E003-140"
+>>>>>**Name \***: "E003-141" / **Code \***: "E003-141"
+>>>>>**Name \***: "E003-142" / **Code \***: "E003-142"
+>>>>>**Name \***: "E003-143" / **Code \***: "E003-143"
+>>>>>**Name \***: "E003-144" / **Code \***: "E003-144"
+>>>>>**Name \***: "E003-145e" / **Code \***: "E003-145e"
+>>>>>**Name \***: "E003-146" / **Code \***: "E003-146"
+>>>>>**Name \***: "E003-147" / **Code \***: "E003-147"
+>>>>>**Name \***: "E003-148" / **Code \***: "E003-148"
+>>>>>**Name \***: "E003-149" / **Code \***: "E003-149"
+>>>>>**Name \***: "E003-150" / **Code \***: "E003-150"
+>>>>>**Name \***: "E003-151" / **Code \***: "E003-151"
+>>>>>**Name \***: "E003-152" / **Code \***: "E003-152"
+>>>>>**Name \***: "E003-153" / **Code \***: "E003-153"
+>>>>>**Name \***: "E003-154" / **Code \***: "E003-154"
+>>>>>**Name \***: "E003-155" / **Code \***: "E003-155"
+>>>>>**Name \***: "E003-156" / **Code \***: "E003-156"
+>>>>>**Name \***: "E003-157" / **Code \***: "E003-157"
+>>>>>**Name \***: "E003-158" / **Code \***: "E003-158"
+>>>>>**Name \***: "E003-159" / **Code \***: "E003-159"
+>>>>>**Name \***: "E003-160" / **Code \***: "E003-160"
+>>>>>**Name \***: "E003-161" / **Code \***: "E003-161"
+>>>>>**Name \***: "E003-162" / **Code \***: "E003-162"
+>>>>>**Name \***: "E003-163" / **Code \***: "E003-163"
+>>>>>**Name \***: "E003-164" / **Code \***: "E003-164"
+>>>>>**Name \***: "E003-165" / **Code \***: "E003-165"
+>>>>>**Name \***: "E003-166" / **Code \***: "E003-166"
+>>>>>**Name \***: "E003-167" / **Code \***: "E003-167"
+>>>>>**Name \***: "E003-168" / **Code \***: "E003-168"
+>>>>>**Name \***: "E003-169" / **Code \***: "E003-169"
+>>>>>**Name \***: "E003-170" / **Code \***: "E003-170"
+>>>>>**Name \***: "non-PQS appliance" / **Code \***: "non-PQS"
 >
+>**6 CCE - Company**
+>>**Basic information**  
+>>>**Name \***: "CCE - Company"  
+>>>**Value type**: "Text"  
+>>
+>>**Options**  
+>>>**1 B Medical Systems Sarl (Dometic)**
+>>>>**Option**  
+>>>>>**Name \***: "B Medical Systems Sarl (Dometic)"  
+>>>>>**Code \***: "B_MEDICAL_SYSTEMS_SARL_DOMETIC"  
+>>>
+>>>**2 Dulas Ltd**
+>>>>**Option**  
+>>>>>**Name \***: "Dulas Ltd"  
+>>>>>**Code \***: "DULAS_LTD"  
+>>>
+>>>**3 Haier Medical and Laboratory Products Co., Ltd**
+>>>>**Option**  
+>>>>>**Name \***: "Haier Medical and Laboratory Products Co., Ltd"  
+>>>>>**Code \***: "HAIER_MEDICAL_LABORATORY_PRODUCTS_CO_LTD"  
+>>>
+>>>**4 Vestfrost Solutions**
+>>>>**Option**  
+>>>>>**Name \***: "Vestfrost Solutions"  
+>>>>>**Code \***: "VESTFROST_SOLUTIONS"  
+>>>
+>>>**5 Zero Appliances (Pty) Ltd**
+>>>>**Option**  
+>>>>>**Name \***: "Zero Appliances (Pty) Ltd"  
+>>>>>**Code \***: "ZERO_APPLIANCES_PTY_LTD"  
+>>>
+>>>**6 Godrej & Boyce MFG. Co. Ltd.**
+>>>>**Option**  
+>>>>>**Name \***: "Godrej & Boyce MFG. Co. Ltd."  
+>>>>>**Code \***: "GODREJ_BOYCE"  
+>>>
+>>>**7 Qingdao Aucma Global Medical Co.,Ltd.**
+>>>>**Option**  
+>>>>>**Name \***: "Qingdao Aucma Global Medical Co.,Ltd."  
+>>>>>**Code \***: "Qingdao Aucma Global Medical Co.,Ltd."  
+>>>
+
+
+##################
+
 >**7 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1673,7 +1730,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**8 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1704,7 +1761,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**9 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1735,7 +1792,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**10 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1766,7 +1823,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**11 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1797,7 +1854,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**12 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1828,7 +1885,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**13 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1859,7 +1916,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**14 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
@@ -1890,7 +1947,7 @@ Programs rules are used to convert text options, for example "functional" into a
 >**15 Xx**
 >>**Basic information**  
 >>>**Name \***: "Xx"  
->>>**Name**: "Value type"  
+>>>**Value type**: "Xx"  
 >>
 >>**Options**  
 >>>**1 Xx**
