@@ -45,7 +45,7 @@ Validation rules do not run when you work offline in the web-based Data entry ap
 
 ### Configuring validation rules
 
-This section shows how to create the validation rule from the previous example in the Metadata Management app. Malaria testing can use different methods, so this example rule is only for rapid diagnostic tests (RDT). The demo database has data elements for positive and negative RDT results, so the number of tests is the sum of the two.
+This section shows how to create the validation rule from the previous example in the Metadata Management app (DHIS2 v43). In v41 and v42, use the Maintenance app. Malaria testing can use different methods, so this example rule is only for rapid diagnostic tests (RDT). The demo database has data elements for positive and negative RDT results, so the number of tests is the sum of the two.
 
 In the **Metadata Management** app, go to **Validations** > **Validation rules** and click **New**. The form has three sections: **Basic information**, **Expressions and output**, and **Options**.
 
