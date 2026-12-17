@@ -247,9 +247,21 @@ The [configured data quality metrics](data-quality-03-analysis.md#configured-dat
 >
 > On DHIS2 v43 (2.43.0 to at least 2.43.3), a predictor job or a predictor group run with several predictors stops after the first predictor that writes values, and the job still ends as completed ([DHIS2-22657](https://dhis2.atlassian.net/browse/DHIS2-22657)). On v43, run the predictors one at a time: create one job for each predictor, give each job a different schedule, and put the jobs in a job queue. Check the progress of each job for errors. DHIS2 v41 and v42 are not affected.
 
-1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days. Each run then recalculates the thresholds of the last 11 to 12 complete months.
-2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start so that the window covers the periods where data are still being entered or edited. For example, with -122 days each run recalculates the last three to four complete months, depending on the day of the month: a run on 16 December recalculates September, October and November, and a run on 1 December recalculates August to November. All the flag predictors are in this one group, whatever the period type of their data set. If any of the configured data sets is quarterly, the window must include the last complete quarter: use -183 days.
-3. The *analytics tables update* job, which must run *after* both predictor jobs, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
+1. The *threshold job*, a predictor job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days. Each run then recalculates the thresholds of the last 11 to 12 complete months.
+2. The *flags job*, a predictor job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start so that the window covers the periods where data are still being entered or edited. For example, with -122 days each run recalculates the last three to four complete months, depending on the day of the month: a run on 16 December recalculates September, October and November, and a run on 1 December recalculates August to November. All the flag predictors are in this one group, whatever the period type of their data set. If any of the configured data sets is quarterly, the window must include the last complete quarter: use -183 days.
+3. The *analytics table job*, which must run *after* the threshold job and the flags job, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
+
+```mermaid
+flowchart LR
+    subgraph queue["Nightly job queue"]
+        direction LR
+        T["Threshold job<br/>Predictor group: DQ - Data quality predictors (thresholds)<br/>Relative start: -365 days"]
+        F["Flags job<br/>Predictor group: DQ - Data quality predictors (flags)<br/>Relative start: for example -122 days"]
+        A["Analytics table job"]
+        T -- "The outlier flags read the thresholds" --> F
+        F -- "The indicators read the flags" --> A
+    end
+```
 
 A predictor job calculates only the periods that start on or after its start date (today plus the relative start) and end on or before today. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)). The run time was measured with two configurations at about 8,800 facilities. Scaled up from that measurement, the nightly predictor run for about 20 configurations at 13,000 facilities takes roughly 30 to 40 minutes. This estimate has not been confirmed at that scale.
 
