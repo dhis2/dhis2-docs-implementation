@@ -16,7 +16,7 @@ For example, the following table shows the effect of a 10% error in the target p
 | 3 | 100 | 90–110 | 50 | 45–56 |
 | 4 | 100 | 90–110 | 80 | 73–89 |
 | 5 | 100 | 90–110 | 90 | 82–100 |
-| 6 | 100 | 90–110 | 95 | 86–105 |
+| 6 | 100 | 90–110 | 95 | 86–106 |
 
 For more background on denominators and how they can be assessed, please refer to the following resources:
 
