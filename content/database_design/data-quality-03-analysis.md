@@ -504,7 +504,7 @@ The predictor writes to this data element:
 
    The `if(count(#{DE}) >= 6, ..., 0)` wrapper writes a threshold only when at least 6 of the previous 12 months have a value. A threshold from fewer months rests on a handful of reports and flags many normal values: in one test, 22 % of the values were flagged with fewer than 6 months of history, against 4 % with 6 or more. The 0 is not stored, because the threshold data element does not store zero values. Until the facility has enough history, none of its values is an outlier.
 
-   The threshold data element stores whole numbers, so DHIS2 rounds the threshold to the nearest whole number. A threshold below 0.5 is not stored, and the values of that facility and period are not assessed.
+   The threshold data element stores whole numbers, also for decimal data, so DHIS2 rounds the threshold to the nearest whole number. A threshold below 0.5 is not stored, and the values of that facility and period are not assessed. The stored outlier values keep 4 significant digits, so for decimal data, such as rainfall, the outlier metrics are approximate.
 
 5. Set the *sequential sample count* to 12 (the previous 12 months are used to calculate the threshold), and annual sample count and sequential skip count to 0.
 
