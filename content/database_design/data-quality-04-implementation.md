@@ -268,7 +268,7 @@ Scheduled predictor jobs write values for all organisation units. When you run p
 
 ![Job queue in the Scheduler app](resources/images/dq_scheduler_queue_form.png){ .center width=65% }
 
-If you use validation rule notifications, add the *monitoring* job that evaluates validation rules to the end of the queue.
+If you use validation rule notifications, schedule the *monitoring* job that evaluates validation rules as a separate job, not in this queue.
 
 The analytics table job also has an outlier step. By default, after it updates the aggregate analytics tables, the job also generates the outlier data that the [outlier tables](data-quality-03-analysis.md#outlier-tables) in Data Visualizer use. (Outlier detection in the Data Quality app reads the raw data values and does not depend on this step.) On large databases, this step can take roughly as long as the update of the aggregate analytics tables. Include it in the nightly job only when the aggregate analytics update is fast enough that the job still finishes before users start work. Otherwise, skip outliers in the nightly job (with the **Skip outliers** parameter of the analytics table job) and run a separate analytics job with outliers less often, for example once a week.
 
