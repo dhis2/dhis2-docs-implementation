@@ -248,7 +248,7 @@ The [configured data quality metrics](data-quality-03-analysis.md#configured-dat
 > On DHIS2 v43 (2.43.0 to at least 2.43.3), a predictor job or a predictor group run with several predictors stops after the first predictor that writes values, and the job still ends as completed ([DHIS2-22657](https://dhis2.atlassian.net/browse/DHIS2-22657)). On v43, run the predictors one at a time: create one job for each predictor, give each job a different schedule, and put the jobs in a job queue. Check the progress of each job for errors. DHIS2 v41 and v42 are not affected.
 
 1. A *predictor* job for the threshold predictors. The Data Quality Configuration Tool adds them to the predictor group **DQ - Data quality predictors (thresholds)**. Set the relative start of the job to -365 days. Each run then recalculates the thresholds of the last 11 to 12 complete months.
-2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start to -92 days. Each run then recalculates the last two to three complete months, depending on the day of the month. All the flag predictors are in this one group, whatever the period type of their data set. If any of the configured data sets is quarterly, the window must include the last complete quarter: use -183 days.
+2. A *predictor* job for the flag predictors (outliers, reported in all, reported in any, and reported), which must run *after* the threshold job. The tool adds these predictors to the predictor group **DQ - Data quality predictors (flags)**. Set the relative start to -122 days. Each run then recalculates the last three to four complete months, depending on the day of the month. For example, a run on 16 December recalculates September, October and November, and a run on 1 December recalculates August to November. All the flag predictors are in this one group, whatever the period type of their data set. If any of the configured data sets is quarterly, the window must include the last complete quarter: use -183 days.
 3. The *analytics tables update* job, which must run *after* both predictor jobs, so that the new thresholds and flags are in analytics (and the indicator values that depend on them are updated).
 
 A predictor job calculates only the periods that start on or after its start date (today plus the relative start) and end on or before today. You can change these windows to match how late data arrive in your country. A longer window recalculates more past periods each night, so the job takes longer. Values for periods outside the window are not recalculated, even if the data change (see the [practical considerations](data-quality-03-analysis.md#practical-considerations)). The run time was measured with two configurations at about 8,800 facilities. Scaled up from that measurement, the nightly predictor run for about 20 configurations at 13,000 facilities takes roughly 30 to 40 minutes. This estimate has not been confirmed at that scale.
@@ -259,7 +259,7 @@ DHIS2 does not accept two jobs of the same type with the same schedule (error E7
 
 If a job in the queue fails, DHIS2 does not run the jobs after it, including the analytics table job. With one job for each predictor (v43), one failing predictor therefore stops all the predictors after it. Check the progress of the jobs in the Scheduler app, especially when analytics has not been updated.
 
-A predictor job writes values only for the organisation units of the user who runs the job, and the units below them. Assign this user to the top of the organisation unit hierarchy (data capture organisation units).
+Scheduled predictor jobs write values for all organisation units. When you run predictors yourself, for example to calculate values for past periods, they write values only within your data capture organisation units and the units below them. Use a user that is assigned to the top of the organisation unit hierarchy.
 
 ![Job queue in the Scheduler app](resources/images/dq_scheduler_queue_form.png){ .center width=65% }
 
@@ -276,6 +276,8 @@ If the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench
 #### Calculate values for past periods
 
 A new configuration has no stored flags for past periods. This is also true for a configuration that the Data Quality Configuration Tool has updated with **Update configuration**. Until you run the predictors for past periods, the outlier and consistency metrics show no value or a partial value for past months, quarters and years. Completeness based on a "reported" flag (any disaggregation) shows 0% for these periods where reports were expected. The nightly jobs fill only their own window.
+
+When you run predictors yourself, they write values only within your data capture organisation units and the units below them. Use a user that is assigned to the top of the organisation unit hierarchy, or some facilities get no values.
 
 > **Warning**
 >
