@@ -51,7 +51,7 @@ All the predictors use these settings:
 * *Missing value strategy*: **Skip if all values are missing**. The modified Z-score threshold is the exception (see [configuring the threshold predictor](#configuring-the-threshold-predictor)).
 * *Output category option combination*: default.
 
-The output data elements are aggregate data elements with value type Number (the threshold: Positive or zero integer), aggregation type Sum, and the default category combination. Do not store zero values (**Store zero data values** off): a predictor result of 0 is then not stored, so a flag exists only where the condition is true. The output data elements do not have to be in a data set.
+The output data elements are aggregate data elements with value type Number (the threshold: Positive or zero integer), aggregation type Sum, and the default category combination. Do not store zero values (**Store zero data values** off): a predictor result of 0 is then not stored, so a flag exists only where the condition is true. Predictors can write to data elements that are in no data set. However, we recommend adding the output data elements to a data set of their own, one for each period type, for example "DQ - flags (monthly)", that is not used for data entry. Do not add them to the data set of the source data element, because they then appear in its data entry form. The Data Quality Configuration Tool does not create this data set yet, so add the output data elements to it yourself.
 
 The indicators in this guide have a common approach for presenting missing data:
 
