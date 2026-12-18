@@ -157,6 +157,8 @@ There are certain cases where it may make sense to diverge from this general rul
 
 While manual checks are necessary for a number of issues, a [metadata assessment tool](https://github.com/dhis2/metadata-assessment) has also been developed to automate a number of data quality checks. This includes the possibility of getting the summary results (number of violations) of the built-in [Data integrity checks](#data_admin_data_integrity). The metadata assessment tool is currently not integrated in DHIS2 itself, but is a standalone tool based on [R](https://www.r-project.org). This section will discuss how to interpret and use the output of the assessment tool, whilst how to download, install and run the tool is described on the [GitHub repository](https://github.com/dhis2/metadata-assessment) of the tool. A list with descriptions of the metadata checks included in the tool are described in the [Annex A](#metadata_assessment_tool_annex_a).
 
+To follow the results of the built-in data integrity checks over time, you can use the [Data Quality Workbench](https://github.com/dhis2-utils/tool-dq-workbench). Its integrity stage stores the number of violations of each check as a daily value in DHIS2, so that you can chart the trend in Data Visualizer and put it on a dashboard.
+
 The metadata assessment tool is based primarily on DHIS2 SQL views: the tool imports a set of SQL views into the DHIS2 database being assessed (two for each data quality metric), and the accesses the outputs of those SQL views via the Web API and presents to the users. In addition, the tool presents certain outputs based directly on Web API queries (related to users), and can also show results of the built-in [Data integrity](#data_admin_data_integrity) checks.
 
 > **Warning**
